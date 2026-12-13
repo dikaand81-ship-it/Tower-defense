@@ -10,7 +10,7 @@
      * Recessed Stone Cave Alcove & Ornate Treasure Chest (inside tower wall!)
      * Alchemical Potion Flasks (HP Heal, 30s Trap Shield)
      * Dimensional Tower-to-Tower Portal Gate
-     * High-altitude Swinging Pendulum Blade & Wall Flame Jet Nozzle
+     * Wall Flame Jet Nozzle
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -1642,9 +1642,15 @@
       });
       chestAnchor.add(lidGroup);
 
-      // Subtle warm cavern point light illuminating the cave mouth & chest
-      const caveLight = new THREE.PointLight(0xfbbf24, 1.45, 5.5);
-      caveLight.position.set(wallR + 0.35, 0.65, 0);
+      // Lightweight warm glow halo (zero dynamic PointLight cost for silky 60 FPS!)
+      const caveGlowMat = new THREE.MeshBasicMaterial({
+        color: 0xfbbf24,
+        transparent: true,
+        opacity: 0.22,
+        depthWrite: false
+      });
+      const caveLight = new THREE.Mesh(new THREE.SphereGeometry(0.62, 8, 6), caveGlowMat);
+      caveLight.position.set(wallR + 0.25, 0.58, 0);
       group.add(caveLight);
 
       return { group, lidGroup, auraPool, caveLight };
@@ -1817,63 +1823,16 @@
       beam.position.y = 5.4;
       root.add(beam);
 
-      const portalLight = new THREE.PointLight(primaryHex, 2.6, 12);
-      portalLight.position.set(0, 1.3, 0.6);
-      root.add(portalLight);
+      // Lightweight portal glow ring (replaces expensive dynamic PointLight)
+      const portalLight = null;
 
       root.userData = { runeRing, innerRing, vortexDisc, shards, beam, portalLight };
       return root;
     },
 
     /* ------------------------------------------------------------------
-       15. EXTRA HIGH-ALTITUDE TRAPS: SWINGING BLADE & WALL FLAME JET
+       15. WALL DRAGON FLAME JET NOZZLE
        ------------------------------------------------------------------ */
-    createSwingBladeMesh() {
-      const steelTex = this.getSteelTexture();
-      const ironMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.78, roughness: 0.34 });
-      const bladeMat = new THREE.MeshStandardMaterial({
-        map: steelTex,
-        metalness: 0.90,
-        roughness: 0.18,
-        emissive: 0x7f1d1d,
-        emissiveIntensity: 0.22
-      });
-
-      const root = new THREE.Group();
-      // Wall bracket mount overhead
-      const mount = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.24, 0.95, 10), ironMat);
-      mount.rotation.z = Math.PI / 2;
-      mount.position.set(-0.35, 0, 0);
-      root.add(mount);
-
-      const hinge = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), ironMat);
-      root.add(hinge);
-
-      // Swinging pendulum arm pivot
-      const swingPivot = new THREE.Group();
-      root.add(swingPivot);
-
-      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 2.05, 8), ironMat);
-      rod.position.y = -1.02;
-      swingPivot.add(rod);
-
-      // Double-sided crescent axe blade
-      const bladeHub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.20, 10), ironMat);
-      bladeHub.rotation.z = Math.PI / 2;
-      bladeHub.position.y = -2.02;
-      swingPivot.add(bladeHub);
-
-      const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.06, 16, 1, false, 0, Math.PI), bladeMat);
-      blade.rotation.z = Math.PI / 2;
-      blade.rotation.x = Math.PI;
-      blade.position.y = -2.02;
-      blade.castShadow = true;
-      swingPivot.add(blade);
-
-      root.userData = { swingPivot };
-      return root;
-    },
-
     createFlameVentMesh() {
       const stoneMat = new THREE.MeshStandardMaterial({ color: 0x292524, roughness: 0.85, metalness: 0.25 });
       const emberMat = new THREE.MeshStandardMaterial({

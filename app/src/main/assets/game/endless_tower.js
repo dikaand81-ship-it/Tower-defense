@@ -10,14 +10,13 @@
      3. Monster Pelempar Batu (ROCK_THROWER — perched gargoyle hurling boulders!)
      4. Raksasa Penghembus Angin (WIND_ZONE — organic side colossus, auto-hides!)
      5. Tangan Raksasa Berjari Bergerak Muncul-Tenggelam (GIANT_HAND)
-     6. Kapak Bandul Ayun (SWING_BLADE — high-altitude swinging blade)
-     7. Semburan Api Dinding (FLAME_JET — wall dragon fire vent)
+     6. Semburan Api Dinding (FLAME_JET — wall dragon fire vent)
    - 2 Alchemical Potions: HP Heal (+1 Heart), Shield (30s)
    ========================================================================== */
 (function (global) {
   'use strict';
 
-  const STEP_Y = 1.98;
+  const STEP_Y = 1.90;
   const FLOORS_PER_TOWER = 15;
 
   const BIOMES = [
@@ -121,10 +120,10 @@
     rockThrowers: [],
     windZones: [],
     giantHands: [],
-    swingBlades: [],
     flameJets: [],
     potions: [],
     portal: null,
+    _tmpPlayerPos: new THREE.Vector3(),
     portalTriggered: false,
     bestFloor: 1,
     bestScore: 0,
@@ -256,7 +255,6 @@
         if (gh.handMesh) { scene.remove(gh.handMesh); cleanupMesh(gh.handMesh); }
         if (gh.warnMesh) { scene.remove(gh.warnMesh); cleanupMesh(gh.warnMesh); }
       });
-      this.swingBlades.forEach(sb => { if (sb.group) { scene.remove(sb.group); cleanupMesh(sb.group); } });
       this.flameJets.forEach(fj => { if (fj.group) { scene.remove(fj.group); cleanupMesh(fj.group); } });
       this.potions.forEach(pt => { if (pt.group) { scene.remove(pt.group); cleanupMesh(pt.group); } });
       if (this.portal && this.portal.group) {
@@ -269,7 +267,6 @@
       this.rockThrowers = [];
       this.windZones = [];
       this.giantHands = [];
-      this.swingBlades = [];
       this.flameJets = [];
       this.potions = [];
       this.portal = null;
@@ -358,18 +355,17 @@
       const wallBump = ctx.createStoneBumpMap();
       wallBump.repeat.set(9, Math.round(shaftHeight / 2.6));
 
-      const wallGeo = new THREE.CylinderGeometry(ctx.towerRadius - 0.18, ctx.towerRadius - 0.18, shaftHeight, 40, 8, false);
+      const wallGeo = new THREE.CylinderGeometry(ctx.towerRadius - 0.18, ctx.towerRadius - 0.18, shaftHeight, 28, 4, false);
       const wallMat = new THREE.MeshStandardMaterial({
         map: wallTex,
         bumpMap: wallBump,
-        bumpScale: 0.12,
-        roughness: 0.78,
+        bumpScale: 0.10,
+        roughness: 0.80,
         metalness: 0.08,
         side: THREE.DoubleSide
       });
       const wallMesh = new THREE.Mesh(wallGeo, wallMat);
       wallMesh.position.y = (shaftBottom + shaftTop) * 0.5;
-      wallMesh.receiveShadow = true;
       segGroup.add(wallMesh);
 
       // Sculpted stone cornice bands & arched stained-glass/glowing windows
@@ -377,16 +373,16 @@
       const winFrameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.82 });
       const winGlowMat = new THREE.MeshBasicMaterial({ color: biome.windowHex });
 
-      for (let cy = 4.5; cy < shaftTop - 6.0; cy += 8.8) {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(ctx.towerRadius - 0.10, 0.16, 7, 36), corniceMat);
+      for (let cy = 4.5; cy < shaftTop - 6.0; cy += 9.5) {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(ctx.towerRadius - 0.10, 0.16, 6, 26), corniceMat);
         ring.rotation.x = Math.PI / 2;
         ring.position.y = cy;
         segGroup.add(ring);
 
-        for (let w = 0; w < 4; w++) {
-          const wa = (w / 4) * Math.PI * 2 + cy * 0.19;
+        for (let w = 0; w < 3; w++) {
+          const wa = (w / 3) * Math.PI * 2 + cy * 0.19;
           const wg = new THREE.Group();
-          const frame = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.26, 10), winFrameMat);
+          const frame = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.26, 8), winFrameMat);
           frame.rotation.z = Math.PI / 2;
           frame.position.set(ctx.towerRadius - 0.16, cy + 3.0, 0);
           wg.add(frame);
@@ -435,11 +431,12 @@
       const floorY = f * STEP_Y;
       const totalFloor = (this.towerNumber - 1) * FLOORS_PER_TOWER + localFloor;
       const mats = this.materials;
-      // Progressive difficulty scales smoothly with height & tower count!
-      const difficulty = Math.min(1.0, (totalFloor - 1) / 42.0);
+      // Progressive difficulty scales smoothly and fairly with height & tower count
+      const difficulty = Math.min(1.0, (totalFloor - 1) / 50.0);
       const towerTier = this.towerNumber;
 
-      const angleStep = 0.44 + (Math.random() * 0.16 - 0.05) * (1 + difficulty * 0.25);
+      // Comfortable horizontal gap so EVERY platform is easily reachable at smooth walking speed!
+      const angleStep = 0.37 + Math.random() * 0.12;
       this.currentAngle -= angleStep;
 
       const isPortalSummit = (localFloor === FLOORS_PER_TOWER);
@@ -460,31 +457,33 @@
       } else if (isGiantHandFloor || isCaveChestFloor) {
         type = 'STONE';
         mat = mats.stone;
-      } else if (localFloor === 3 || (biome.id === 2 && rand < 0.34) || (rand < 0.16 + difficulty * 0.10)) {
+      } else if (localFloor === 3 || (biome.id === 2 && rand < 0.28) || (rand < 0.14 + difficulty * 0.08)) {
         type = 'ICE';
         mat = mats.ice;
-      } else if (rand < 0.34 + difficulty * 0.06 && localFloor > 2) {
+      } else if (rand < 0.28 && localFloor > 2) {
         type = 'FRAGILE';
         mat = mats.fragile;
-      } else if (rand < 0.48 + difficulty * 0.06 && localFloor > 3) {
+      } else if (rand < 0.42 && localFloor > 3) {
         type = 'CRACKED';
         mat = mats.cracked;
-      } else if (rand < 0.64 + difficulty * 0.06 && localFloor > 3) {
+      } else if (rand < 0.56 && localFloor > 3) {
         type = 'MOVING';
         mat = mats.moving;
-      } else if (rand < 0.74 && localFloor > 2) {
+      } else if (localFloor === 4 || (rand < 0.72 && localFloor > 2)) {
         type = 'BOUNCE';
         mat = mats.bounce;
       }
 
-      let arcWidth = 0.66;
-      if (isPortalSummit) arcWidth = 1.55;
-      else if (type === 'CHECKPOINT') arcWidth = 1.05;
-      else if (isCaveChestFloor) arcWidth = 1.02;
-      else if (isGiantHandFloor) arcWidth = 0.88;
-      else if (type === 'BOUNCE') arcWidth = 0.48;
-      else if (type === 'ICE') arcWidth = 0.76;
-      else if (difficulty > 0.35 && Math.random() < 0.40) arcWidth = 0.52;
+      // Generous walkable platform widths so every platform can be stood on cleanly!
+      let arcWidth = 0.78;
+      if (isPortalSummit) arcWidth = 1.62;
+      else if (type === 'CHECKPOINT') arcWidth = 1.14;
+      else if (isCaveChestFloor) arcWidth = 1.08;
+      else if (isGiantHandFloor) arcWidth = 0.94;
+      else if (type === 'BOUNCE') arcWidth = 0.72;
+      else if (type === 'ICE') arcWidth = 0.88;
+      else if (type === 'MOVING') arcWidth = 0.74;
+      else if (type === 'STONE') arcWidth = 0.86;
 
       const platObj = ctx.addPlatform({
         id: localFloor,
@@ -494,8 +493,8 @@
         arcWidth: arcWidth,
         type: isPortalSummit ? 'CHECKPOINT' : type,
         material: mat,
-        moveSpeed: type === 'MOVING' ? (0.70 + Math.random() * 0.55 * (1 + difficulty * 0.55)) : 0,
-        moveRange: 0.45,
+        moveSpeed: type === 'MOVING' ? (0.45 + Math.random() * 0.24) : 0,
+        moveRange: 0.34,
         isCheckpoint: isCheckpointFloor || isPortalSummit
       });
 
@@ -516,63 +515,53 @@
       }
 
       // ---------------------------------------------------------------
-      // ESCALATING TRAPS & MONSTERS (More frequent & varied at higher floors!)
+      // FAIR & PASSABLE TRAPS & MONSTERS (Max 1 hazard per floor so every floor is passable!)
       // ---------------------------------------------------------------
       let localTrapCount = 0;
-      const maxTrapsThisFloor = (difficulty > 0.45 || towerTier >= 2) ? 2 : 1;
+      const maxTrapsThisFloor = 1;
 
       // 1. GIANT TITAN HAND (Moving articulated fingers + Emerge & Submerge!)
       if (isGiantHandFloor && platObj) {
         this._addGiantHand(platObj, floorY, this.currentAngle, difficulty, ctx);
-        localTrapCount = 2;
+        localTrapCount = 1;
       }
 
-      // 2. ROCK-THROWING GARGOYLE MONSTER (replaces plain falling rocks!)
+      // 2. ROCK-THROWING GARGOYLE MONSTER (offset slightly so landing edge stays safe!)
       const forceThrower = (localFloor === 5) || (towerTier >= 2 && localFloor === 10);
-      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor &&
-          (forceThrower || (localFloor >= 4 && Math.random() < 0.22 + difficulty * 0.22))) {
-        this._addRockThrowerMonster(this.currentAngle, floorY + 0.17, mats.boulder, difficulty, ctx);
+      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && type !== 'BOUNCE' &&
+          (forceThrower || (localFloor >= 5 && Math.random() < 0.16 + difficulty * 0.14))) {
+        this._addRockThrowerMonster(this.currentAngle - 0.12, floorY + 0.17, mats.boulder, difficulty, ctx);
         localTrapCount++;
       }
 
-      // 3. SWINGING PENDULUM CRESCENT BLADE (high-altitude & escalating trap!)
-      const forceBlade = (localFloor === 9) || (towerTier >= 2 && localFloor === 4);
-      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && type !== 'MOVING' &&
-          (forceBlade || (totalFloor >= 7 && Math.random() < 0.18 + difficulty * 0.22))) {
-        this._addSwingBlade(this.currentAngle, floorY + 0.17, difficulty, ctx);
-        localTrapCount++;
-      }
-
-      // 4. WALL DRAGON FLAME JET (periodic telegraphed fire stream!)
-      const forceFlame = (localFloor === 12) || (biome.id === 3 && localFloor === 4);
-      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && type !== 'MOVING' &&
-          (forceFlame || (totalFloor >= 6 && Math.random() < 0.18 + difficulty * 0.20))) {
-        const flameOff = localTrapCount > 0 ? 0.18 : 0.0;
-        this._addFlameJet(this.currentAngle + flameOff, floorY + 0.17, difficulty, ctx);
-        localTrapCount++;
-      }
-
-      // 5. POP-UP RETRACTABLE STEEL SPIKES
-      const forceSpike = (localFloor === 4);
-      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && (type === 'STONE' || type === 'ICE') &&
-          (forceSpike || (localFloor >= 3 && Math.random() < 0.28 + difficulty * 0.24))) {
-        const offset = (localTrapCount > 0) ? -0.18 : (Math.random() < 0.5 ? 0.14 : -0.14);
-        this._addPopupSpike(this.currentAngle + offset, floorY + 0.17, mats.steel, difficulty, ctx);
-        localTrapCount++;
-      }
-
-      // 6. CLASSIC PATROL SPIKED ORB
+      // 3. WALL DRAGON FLAME JET (generous safe OFF window, telegraphed fire stream!)
+      const forceFlame = (localFloor === 12) || (biome.id === 3 && localFloor === 9);
       if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && type === 'STONE' &&
-          localFloor >= 5 && Math.random() < 0.20 + difficulty * 0.22) {
-        ctx.addPatrolTrap(this.currentAngle, floorY + 0.48, 0.36, 1.35 + difficulty * 0.95);
+          (forceFlame || (totalFloor >= 8 && Math.random() < 0.15 + difficulty * 0.14))) {
+        this._addFlameJet(this.currentAngle - 0.14, floorY + 0.17, difficulty, ctx);
         localTrapCount++;
       }
 
-      // 7. SIDE WIND-BREATHING COLOSSUS (Left or Right tower flank, appears -> blows -> vanishes!)
+      // 4. POP-UP RETRACTABLE STEEL SPIKES (offset to one side of wide stone/ice platform!)
+      const forceSpike = (localFloor === 9);
+      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && (type === 'STONE' || type === 'ICE') &&
+          (forceSpike || (localFloor >= 4 && Math.random() < 0.20 + difficulty * 0.16))) {
+        this._addPopupSpike(this.currentAngle - 0.16, floorY + 0.17, mats.steel, difficulty, ctx);
+        localTrapCount++;
+      }
+
+      // 5. CLASSIC PATROL SPIKED ORB (calm speed & fair spacing)
+      if (localTrapCount < maxTrapsThisFloor && !isCheckpointFloor && !isCaveChestFloor && type === 'STONE' &&
+          localFloor >= 6 && Math.random() < 0.14 + difficulty * 0.12) {
+        ctx.addPatrolTrap(this.currentAngle, floorY + 0.48, 0.28, 0.78 + difficulty * 0.32);
+        localTrapCount++;
+      }
+
+      // 6. SIDE WIND-BREATHING COLOSSUS (gentle controllable gust, hides after passing!)
       const isWindFloor = !isCheckpointFloor && !isGiantHandFloor && (localFloor === 7 || (towerTier >= 2 && localFloor === 14));
       if (isWindFloor) {
         const side = ((this.towerNumber + this.windZones.length) % 2 === 0) ? 1 : -1;
-        this._addWindZone(floorY + 0.85, this.currentAngle, side, 2.0 + difficulty * 1.15, ctx);
+        this._addWindZone(floorY + 0.85, this.currentAngle, side, 0.92 + difficulty * 0.28, ctx);
       }
 
       // ---------------------------------------------------------------
@@ -581,9 +570,9 @@
       let spawnedPotion = false;
       if (!isCaveChestFloor && !isGiantHandFloor && type !== 'CRACKED' && type !== 'FRAGILE') {
         if (localFloor === 7 || (localFloor === 14 && Math.random() < 0.5)) {
-          this._addPotion('SHIELD', this.currentAngle - 0.16, floorY + 0.78, ctx);
+          this._addPotion('SHIELD', this.currentAngle + 0.16, floorY + 0.78, ctx);
           spawnedPotion = true;
-        } else if (localFloor === 10 || (isCheckpointFloor && Math.random() < 0.55)) {
+        } else if (localFloor === 10 || (isCheckpointFloor && Math.random() < 0.65)) {
           this._addPotion('HP', this.currentAngle + 0.22, floorY + 0.78, ctx);
           spawnedPotion = true;
         }
@@ -591,7 +580,7 @@
 
       // Coins & Gems on safe spots
       if (!isCaveChestFloor && !spawnedPotion && type !== 'CRACKED' && type !== 'FRAGILE' && Math.random() < 0.78) {
-        const coinAngle = this.currentAngle + (localTrapCount > 0 ? -0.15 : 0);
+        const coinAngle = this.currentAngle + (localTrapCount > 0 ? 0.18 : 0);
         if (Math.random() < 0.30) {
           ctx.addGem(coinAngle, floorY + 0.74);
         } else {
@@ -599,7 +588,7 @@
         }
       }
 
-      if (localFloor % 3 === 0) {
+      if (localFloor % 4 === 0) {
         ctx.addTorch(this.currentAngle + 0.50, floorY + 1.25);
       }
 
@@ -691,7 +680,7 @@
         spikePivot: spikePivot,
         warnMat: warnMat,
         timer: Math.random() * 3.0,
-        cycleLength: Math.max(2.6, 4.1 - difficulty * 1.25),
+        cycleLength: Math.max(3.8, 4.8 - difficulty * 0.75),
         extendRatio: 0,
         cooldown: 0
       });
@@ -727,8 +716,7 @@
 
       // Thrown granite boulder projectile
       const rockGroup = new THREE.Group();
-      const rockMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.45, 1), boulderMat);
-      rockMesh.castShadow = true;
+      const rockMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.36, 0), boulderMat);
       rockGroup.add(rockMesh);
       rockGroup.visible = false;
       ctx.scene.add(rockGroup);
@@ -747,10 +735,10 @@
         warnGroup: warnGroup,
         warnMat: warnMat,
         state: 'IDLE', // 'IDLE' | 'WINDUP' | 'THROWING' | 'RECOVER'
-        timer: 1.0 + Math.random() * 1.4,
-        idleCadence: Math.max(1.25, 2.35 - difficulty * 0.95),
+        timer: 1.8 + Math.random() * 1.2,
+        idleCadence: Math.max(2.5, 3.5 - difficulty * 0.7),
         throwTime: 0,
-        throwDur: Math.max(0.58, 0.82 - difficulty * 0.18),
+        throwDur: Math.max(0.88, 1.08 - difficulty * 0.12),
         startPos: new THREE.Vector3(),
         endPos: new THREE.Vector3(),
         curRockAngle: angle,
@@ -774,12 +762,12 @@
         depthWrite: false
       });
 
-      for (let i = 0; i < 14; i++) {
-        const a = centerAngle + ((i / 14) - 0.5) * Math.PI * 1.4;
+      for (let i = 0; i < 8; i++) {
+        const a = centerAngle + ((i / 8) - 0.5) * Math.PI * 1.3;
         const sg = new THREE.Group();
-        const ribbon = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.9 + (i % 3) * 0.5, 5), streakMat);
+        const ribbon = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8 + (i % 3) * 0.4, 4), streakMat);
         ribbon.rotation.x = Math.PI / 2;
-        ribbon.position.set(ctx.towerRadius + 0.72 + (i % 3) * 0.36, y + ((i % 5) - 2) * 0.42, 0);
+        ribbon.position.set(ctx.towerRadius + 0.72 + (i % 3) * 0.34, y + ((i % 4) - 1.5) * 0.42, 0);
         sg.add(ribbon);
         sg.rotation.y = -a;
         group.add(sg);
@@ -867,8 +855,8 @@
         warnMat: warnMat,
         state: 'WAITING', // 'WAITING' | 'TELEGRAPH' | 'SMASHING' | 'BRIDGE_HOLD' | 'SUBMERGE_WARN' | 'SUBMERGING' | 'SUBMERGED' | 'REEMERGING'
         timer: 0,
-        holdDur: Math.max(3.2, 4.8 - difficulty * 1.1),
-        submergeDur: 2.2,
+        holdDur: Math.max(4.8, 5.8 - difficulty * 0.8),
+        submergeDur: 1.5,
         reachRadius: radius + 6.8,
         restRadius: radius + 0.10,
         bridgePlat: null
@@ -876,32 +864,7 @@
     },
 
     /* ------------------------------------------------------------------
-       TRAP 6: SWINGING PENDULUM CRESCENT BLADE
-       ------------------------------------------------------------------ */
-    _addSwingBlade(angle, floorTopY, difficulty, ctx) {
-      const group = new THREE.Group();
-      const bladeMesh = global.ProceduralAssets.createSwingBladeMesh();
-      bladeMesh.position.set(ctx.towerRadius + 0.58, floorTopY + 2.48, 0);
-      group.add(bladeMesh);
-      group.rotation.y = -angle;
-      ctx.scene.add(group);
-
-      this.swingBlades.push({
-        id: 'sblade_' + this.swingBlades.length,
-        type: 'SWING_BLADE',
-        angle: angle,
-        y: floorTopY,
-        group: group,
-        swingPivot: bladeMesh.userData.swingPivot,
-        speed: 2.0 + difficulty * 1.15,
-        phase: Math.random() * Math.PI * 2,
-        maxSwing: 0.78,
-        cooldown: 0
-      });
-    },
-
-    /* ------------------------------------------------------------------
-       TRAP 7: WALL DRAGON FLAME JET
+       TRAP 6: WALL DRAGON FLAME JET
        ------------------------------------------------------------------ */
     _addFlameJet(angle, floorTopY, difficulty, ctx) {
       const group = new THREE.Group();
@@ -919,7 +882,7 @@
         group: group,
         ud: ventMesh.userData,
         timer: Math.random() * 3.8,
-        cycleLength: Math.max(3.0, 4.4 - difficulty * 1.0),
+        cycleLength: Math.max(4.0, 5.0 - difficulty * 0.7),
         isFiring: false,
         cooldown: 0
       });
@@ -1018,13 +981,13 @@
 
         const frac = ps.timer / ps.cycleLength;
         let targetRatio = 0;
-        if (frac < 0.40) {
+        if (frac < 0.54) {
           targetRatio = 0;
-          ps.warnMat.opacity = 0.12;
+          ps.warnMat.opacity = 0.10;
           ps.warnMat.color.setHex(0x64748b);
-        } else if (frac < 0.56) {
+        } else if (frac < 0.68) {
           targetRatio = 0.14;
-          ps.warnMat.opacity = 0.55 + Math.sin(ctx.gameTime * 24) * 0.35;
+          ps.warnMat.opacity = 0.55 + Math.sin(ctx.gameTime * 22) * 0.35;
           ps.warnMat.color.setHex(0xf97316);
         } else if (frac < 0.88) {
           targetRatio = 1.0;
@@ -1032,20 +995,20 @@
           ps.warnMat.color.setHex(0xef4444);
         } else {
           targetRatio = 0;
-          ps.warnMat.opacity = 0.25;
+          ps.warnMat.opacity = 0.20;
           ps.warnMat.color.setHex(0xf59e0b);
         }
 
-        ps.extendRatio += (targetRatio - ps.extendRatio) * Math.min(1.0, 18.0 * dt);
-        ps.spikePivot.position.y = ps.y - 0.42 + ps.extendRatio * 0.45;
+        ps.extendRatio += (targetRatio - ps.extendRatio) * Math.min(1.0, 16.0 * dt);
+        ps.spikePivot.position.y = ps.y - 0.42 + ps.extendRatio * 0.44;
 
-        if (ps.extendRatio > 0.55 && ps.cooldown <= 0 && !ctx.player.isRespawning && (!isShielded || hasAegisShield)) {
-          const spikeTop = ps.y + 0.44 * ps.extendRatio;
+        if (ps.extendRatio > 0.70 && ps.cooldown <= 0 && !ctx.player.isRespawning && (!isShielded || hasAegisShield)) {
+          const spikeTop = ps.y + 0.38 * ps.extendRatio;
           if (!(charBottom > spikeTop || charTop < ps.y)) {
             const da = Math.abs(ctx.angularDistance(pAngleNorm, ctx.normalizeAngle(ps.angle)));
             const distArc = pR * da;
-            if (distArc <= charRadius + 0.20) {
-              ps.cooldown = 1.9;
+            if (distArc <= charRadius + 0.13) {
+              ps.cooldown = 2.0;
               handleOrDeflectTrap(ps, { distArc, distY: 0, da });
             }
           }
@@ -1085,19 +1048,19 @@
           }
           if (rt.timer <= 0) {
             rt.state = 'WINDUP';
-            rt.timer = 0.95;
+            rt.timer = 1.15;
           }
         } else if (rt.state === 'WINDUP') {
           rt.timer -= dt;
-          rt.warnMat.opacity = 0.35 + Math.abs(Math.sin(ctx.gameTime * 20)) * 0.55;
+          rt.warnMat.opacity = 0.35 + Math.abs(Math.sin(ctx.gameTime * 18)) * 0.55;
           if (ud) {
             // Monster hoists the massive boulder high overhead!
             ud.heldBoulder.visible = true;
-            const prog = 1.0 - Math.max(0, rt.timer / 0.95);
+            const prog = 1.0 - Math.max(0, rt.timer / 1.15);
             ud.heldBoulder.scale.setScalar(0.55 + prog * 0.45);
             ud.armsPivot.rotation.z += (1.75 - ud.armsPivot.rotation.z) * damp(10);
             ud.headGroup.rotation.z += (0.15 - ud.headGroup.rotation.z) * damp(10);
-            ud.eyeMat.emissiveIntensity = 2.8 + Math.sin(ctx.gameTime * 25) * 0.7;
+            ud.eyeMat.emissiveIntensity = 2.6 + Math.sin(ctx.gameTime * 20) * 0.6;
           }
           if (rt.timer <= 0) {
             rt.state = 'THROWING';
@@ -1144,23 +1107,22 @@
           rt.curRockAngle = Math.atan2(curZ, curX);
           rt.curRockY = curY;
 
-          // Physical thrown boulder collision
+          // Physical thrown boulder collision (fair tight hitbox)
           if (rt.cooldown <= 0 && !ctx.player.isRespawning && (!isShielded || hasAegisShield)) {
-            if (!(charBottom > curY + 0.44 || charTop < curY - 0.44)) {
+            if (!(charBottom > curY + 0.34 || charTop < curY - 0.34)) {
               const da = Math.abs(ctx.angularDistance(pAngleNorm, ctx.normalizeAngle(rt.curRockAngle)));
               const distArc = pR * da;
-              if (distArc <= charRadius + 0.42) {
-                rt.cooldown = 1.8;
+              if (distArc <= charRadius + 0.26) {
+                rt.cooldown = 2.0;
                 handleOrDeflectTrap(rt, { distArc, distY: 0, da });
               }
             }
           }
 
           if (t >= 1.0) {
-            ctx.spawnParticleBurst(rt.endPos.x, rt.targetY + 0.35, rt.endPos.z, 0x64748b, 12, 3.2);
-            ctx.spawnParticleBurst(rt.endPos.x, rt.targetY + 0.35, rt.endPos.z, 0xf97316, 5, 2.2);
+            ctx.spawnParticleBurst(rt.endPos.x, rt.targetY + 0.35, rt.endPos.z, 0x64748b, 8, 2.8);
             if (Math.abs(rt.targetY - pY) < 5.0) {
-              ctx.cameraState.shake = Math.max(ctx.cameraState.shake, 0.14);
+              ctx.cameraState.shake = Math.max(ctx.cameraState.shake, 0.12);
               ctx.sound.playImpact();
             }
             rt.rockGroup.visible = false;
@@ -1173,7 +1135,7 @@
 
       // 5. Update SIDE WIND-BREATHING COLOSSUS
       ctx.player.activeWindDir = 0;
-      const playerPos = new THREE.Vector3(
+      const playerPos = this._tmpPlayerPos.set(
         pR * Math.cos(ctx.player.angle),
         pY + 0.9,
         pR * Math.sin(ctx.player.angle)
@@ -1241,7 +1203,7 @@
           wz.isBlowing = false;
           if (wz.stateTimer <= 0) {
             wz.state = 'INHALE';
-            wz.stateTimer = 1.05;
+            wz.stateTimer = 1.20;
             wz.emerge = 1.0;
           }
         } else if (wz.state === 'INHALE') {
@@ -1250,7 +1212,7 @@
           wz.hasPlayedBlowSfx = false;
           if (wz.stateTimer <= 0) {
             wz.state = 'BLOW';
-            wz.stateTimer = 2.25;
+            wz.stateTimer = 1.70;
             wz.isBlowing = true;
           }
         } else if (wz.state === 'BLOW') {
@@ -1272,7 +1234,7 @@
             wz.giantGroup.visible = false;
             wz.streakMat.opacity = 0;
             wz.state = passedAbove ? 'DISMISSED' : 'COOLDOWN';
-            wz.stateTimer = 4.2;
+            wz.stateTimer = 5.2;
             continue;
           }
         }
@@ -1437,7 +1399,7 @@
               baseAngle: gh.angle,
               angle: gh.angle,
               y: gh.y,
-              arcWidth: 0.78,
+              arcWidth: 0.96,
               type: 'GIANT_HAND_BRIDGE',
               mesh: gh.handMesh,
               moveSpeed: 0,
@@ -1469,7 +1431,7 @@
 
           if (gh.timer <= 0) {
             gh.state = 'SUBMERGE_WARN';
-            gh.timer = 1.15;
+            gh.timer = 1.45;
           }
         } else if (gh.state === 'SUBMERGE_WARN') {
           // Trembles & curls fingers upward to warn player before submerging!
@@ -1531,31 +1493,7 @@
         }
       }
 
-      // 7. Update SWINGING PENDULUM CRESCENT BLADES
-      for (let i = 0; i < this.swingBlades.length; i++) {
-        const sb = this.swingBlades[i];
-        if (sb.cooldown > 0) sb.cooldown = Math.max(0, sb.cooldown - dt);
-        const swingAngle = Math.sin(ctx.gameTime * sb.speed + sb.phase) * sb.maxSwing;
-        sb.swingPivot.rotation.x = swingAngle;
-
-        if (sb.cooldown <= 0 && !ctx.player.isRespawning && (!isShielded || hasAegisShield)) {
-          // Blade tip position in angular-vertical space
-          const bladeOffsetArc = Math.sin(swingAngle) * 2.02;
-          const bladeY = (sb.y + 2.48) - Math.cos(swingAngle) * 2.02;
-          const bladeAngle = sb.angle + (bladeOffsetArc / pR);
-
-          if (!(charBottom > bladeY + 0.42 || charTop < bladeY - 0.42)) {
-            const da = Math.abs(ctx.angularDistance(pAngleNorm, ctx.normalizeAngle(bladeAngle)));
-            const distArc = pR * da;
-            if (distArc <= charRadius + 0.34) {
-              sb.cooldown = 1.8;
-              handleOrDeflectTrap(sb, { distArc, distY: 0, da });
-            }
-          }
-        }
-      }
-
-      // 8. Update WALL DRAGON FLAME JETS
+      // 7. Update WALL DRAGON FLAME JETS (generous safe OFF window & fair hitbox)
       for (let i = 0; i < this.flameJets.length; i++) {
         const fj = this.flameJets[i];
         if (fj.cooldown > 0) fj.cooldown = Math.max(0, fj.cooldown - dt);
@@ -1563,26 +1501,26 @@
         const frac = fj.timer / fj.cycleLength;
         const ud = fj.ud;
 
-        if (frac < 0.46) {
+        if (frac < 0.56) {
           fj.isFiring = false;
           ud.outerFlameMat.opacity = 0;
           ud.innerFlameMat.opacity = 0;
-          ud.emberMat.emissiveIntensity = 0.6;
-        } else if (frac < 0.62) {
+          ud.emberMat.emissiveIntensity = 0.55;
+        } else if (frac < 0.70) {
           // Telegraph: glowing hot nozzle
           fj.isFiring = false;
           ud.outerFlameMat.opacity = 0.14;
           ud.innerFlameMat.opacity = 0.10;
           ud.flameGroup.scale.set(0.22, 0.5, 0.5);
-          ud.emberMat.emissiveIntensity = 2.6 + Math.sin(ctx.gameTime * 28) * 1.0;
-        } else if (frac < 0.90) {
+          ud.emberMat.emissiveIntensity = 2.4 + Math.sin(ctx.gameTime * 24) * 0.9;
+        } else if (frac < 0.88) {
           // Active fire stream blasting across balcony!
           fj.isFiring = true;
-          const flick = 0.92 + Math.sin(ctx.gameTime * 36 + i) * 0.12;
+          const flick = 0.92 + Math.sin(ctx.gameTime * 30 + i) * 0.10;
           ud.flameGroup.scale.set(flick, flick, flick);
           ud.outerFlameMat.opacity = 0.78;
           ud.innerFlameMat.opacity = 0.88;
-          ud.emberMat.emissiveIntensity = 3.2;
+          ud.emberMat.emissiveIntensity = 3.0;
         } else {
           fj.isFiring = false;
           ud.outerFlameMat.opacity = Math.max(0, ud.outerFlameMat.opacity - dt * 4);
@@ -1590,11 +1528,11 @@
         }
 
         if (fj.isFiring && fj.cooldown <= 0 && !ctx.player.isRespawning && (!isShielded || hasAegisShield)) {
-          if (!(charBottom > fj.y + 0.34 || charTop < fj.y - 0.34)) {
+          if (!(charBottom > fj.y + 0.25 || charTop < fj.y - 0.25)) {
             const da = Math.abs(ctx.angularDistance(pAngleNorm, ctx.normalizeAngle(fj.angle)));
             const distArc = pR * da;
-            if (distArc <= charRadius + 0.28) {
-              fj.cooldown = 1.8;
+            if (distArc <= charRadius + 0.17) {
+              fj.cooldown = 2.0;
               handleOrDeflectTrap(fj, { distArc, distY: 0, da });
             }
           }
