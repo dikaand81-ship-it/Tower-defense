@@ -12,7 +12,7 @@
      5. Tangan Raksasa Berjari Bergerak Muncul-Tenggelam (GIANT_HAND)
      6. Kapak Bandul Ayun (SWING_BLADE — high-altitude swinging blade)
      7. Semburan Api Dinding (FLAME_JET — wall dragon fire vent)
-   - 3 Alchemical Potions: FPS Camera (60s), HP Heal (+1 Heart), Shield (30s)
+   - 2 Alchemical Potions: HP Heal (+1 Heart), Shield (30s)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -576,14 +576,11 @@
       }
 
       // ---------------------------------------------------------------
-      // 3 ALCHEMICAL POTIONS (FPS 60s, SHIELD 30s, HP HEAL)
+      // ALCHEMICAL POTIONS (SHIELD 30s, HP HEAL)
       // ---------------------------------------------------------------
       let spawnedPotion = false;
       if (!isCaveChestFloor && !isGiantHandFloor && type !== 'CRACKED' && type !== 'FRAGILE') {
-        if (localFloor === 3 || (towerTier >= 2 && localFloor === 10 && Math.random() < 0.55)) {
-          this._addPotion('FPS', this.currentAngle, floorY + 0.78, ctx);
-          spawnedPotion = true;
-        } else if (localFloor === 7 || (localFloor === 14 && Math.random() < 0.5)) {
+        if (localFloor === 7 || (localFloor === 14 && Math.random() < 0.5)) {
           this._addPotion('SHIELD', this.currentAngle - 0.16, floorY + 0.78, ctx);
           spawnedPotion = true;
         } else if (localFloor === 10 || (isCheckpointFloor && Math.random() < 0.55)) {
@@ -610,7 +607,7 @@
     },
 
     /* ------------------------------------------------------------------
-       POTIONS: FPS (60s), HP (+1 Heart), SHIELD (30s Trap Immunity)
+       POTIONS: HP (+1 Heart), SHIELD (30s Trap Immunity)
        ------------------------------------------------------------------ */
     _addPotion(potionType, angle, y, ctx) {
       const radius = ctx.towerRadius + 0.6;
@@ -962,7 +959,7 @@
         ctx.handleTrapDamage(trapObj, diagInfo);
       };
 
-      // 1. Update ALCHEMICAL POTIONS (FPS 60s, HP Heal, Shield 30s)
+      // 1. Update ALCHEMICAL POTIONS (HP Heal, Shield 30s)
       for (let i = this.potions.length - 1; i >= 0; i--) {
         const pt = this.potions[i];
         if (pt.collected) continue;

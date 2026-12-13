@@ -8,7 +8,7 @@
      * Sculpted Wind-Breathing Side Colossus
      * Rock-Throwing Tower Gargoyle Monster (perched on wall crag)
      * Recessed Stone Cave Alcove & Ornate Treasure Chest (inside tower wall!)
-     * Alchemical Potion Flasks (FPS 60s, HP Heal, 30s Trap Shield)
+     * Alchemical Potion Flasks (HP Heal, 30s Trap Shield)
      * Dimensional Tower-to-Tower Portal Gate
      * High-altitude Swinging Pendulum Blade & Wall Flame Jet Nozzle
    ========================================================================== */
@@ -1651,7 +1651,7 @@
     },
 
     /* ------------------------------------------------------------------
-       13. ALCHEMICAL POTION FLASKS (FPS 60s, HP HEAL, 30s TRAP SHIELD)
+       13. ALCHEMICAL POTION FLASKS (HP HEAL, 30s TRAP SHIELD)
        ------------------------------------------------------------------ */
     createPotionMesh(potionType = 'HP') {
       const group = new THREE.Group();
@@ -1659,11 +1659,7 @@
       let liquidColor = 0xef4444;
       let emissiveColor = 0xb91c1c;
       let ringColor = 0xfca5a5;
-      if (potionType === 'FPS') {
-        liquidColor = 0x06b6d4;
-        emissiveColor = 0x0891b2;
-        ringColor = 0x67e8f9;
-      } else if (potionType === 'SHIELD') {
+      if (potionType === 'SHIELD') {
         liquidColor = 0xf59e0b;
         emissiveColor = 0xd97706;
         ringColor = 0xfef08a;
@@ -1730,11 +1726,7 @@
       group.add(halo);
 
       // Unique emblem topper for instant readability
-      if (potionType === 'FPS') {
-        const eyeIris = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.028, 6, 16), haloMat);
-        eyeIris.position.set(0, 0, 0.30);
-        group.add(eyeIris);
-      } else if (potionType === 'SHIELD') {
+      if (potionType === 'SHIELD') {
         const shieldRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.026, 6, 6), haloMat);
         shieldRing.rotation.y = Math.PI / 3;
         group.add(shieldRing);
