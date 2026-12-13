@@ -369,6 +369,18 @@
       100% { opacity: 1; transform: translateX(0) scale(1); }
     }
 
+    /* Interactive FPS Free-Look Touch Drag Layer (active only during FPS mode) */
+    #fps-look-zone {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      touch-action: none;
+    }
+    #fps-look-zone.active {
+      pointer-events: auto;
+    }
+
     /* Subtle First-Person Perspective Visor Overlay */
     #fps-overlay {
       position: absolute;
@@ -386,12 +398,44 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 10px;
-      height: 10px;
-      margin: -5px 0 0 -5px;
+      width: 14px;
+      height: 14px;
+      margin: -7px 0 0 -7px;
       border-radius: 50%;
-      border: 1.5px solid rgba(165, 243, 252, 0.72);
-      box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+      border: 1.5px solid rgba(165, 243, 252, 0.78);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.75);
+    }
+    #fps-reticle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 3px;
+      margin: -1.5px 0 0 -1.5px;
+      border-radius: 50%;
+      background: #e0f2fe;
+    }
+    #fps-look-hint {
+      position: absolute;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(8, 22, 36, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.52);
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+      transition: opacity 0.45s ease;
+      white-space: nowrap;
+    }
+    #fps-look-hint.hidden {
+      opacity: 0;
     }
 
     /* Cinematic Scene & Portal Transition Overlay */
@@ -618,6 +662,113 @@
       background: rgba(15, 23, 42, 0.72);
       pointer-events: none;
       transition: height 0.05s linear;
+    }
+
+    /* FPS-Adapted Controls: Analog Virtual Thumbstick & Translucent Tactical Buttons */
+    .fps-pad {
+      display: none;
+      position: relative;
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(8, 35, 54, 0.56), rgba(6, 15, 28, 0.78));
+      border: 2px solid rgba(56, 189, 248, 0.56);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.52), inset 0 0 18px rgba(34, 211, 238, 0.18);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      pointer-events: auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .fps-pad-dir {
+      position: absolute;
+      font-size: 10px;
+      font-weight: 900;
+      color: rgba(186, 230, 253, 0.68);
+      letter-spacing: 0.6px;
+      pointer-events: none;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+    .fps-pad-dir.dir-up { top: 8px; left: 50%; transform: translateX(-50%); }
+    .fps-pad-dir.dir-down { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .fps-pad-dir.dir-left { left: 10px; top: 50%; transform: translateY(-50%); }
+    .fps-pad-dir.dir-right { right: 10px; top: 50%; transform: translateY(-50%); }
+    .fps-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 52px;
+      height: 52px;
+      margin: -26px 0 0 -26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(125, 211, 252, 0.92), rgba(2, 132, 199, 0.88));
+      border: 2px solid #e0f2fe;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+      transition: transform 0.04s linear;
+    }
+    .fps-pad.active .fps-knob {
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.92), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    }
+
+    .fps-recenter-btn {
+      display: none;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(14, 116, 144, 0.85), rgba(8, 35, 54, 0.90));
+      border: 2px solid rgba(125, 211, 252, 0.72);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 4px rgba(255, 255, 255, 0.28);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #e0f2fe;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      margin-bottom: 10px;
+      transition: transform 0.05s ease-out, box-shadow 0.08s ease-out;
+    }
+    .fps-recenter-btn .btn-sub {
+      font-size: 8px;
+      color: #bae6fd;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-top: -1px;
+    }
+    .fps-recenter-btn.pressed {
+      transform: scale(0.90);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.85);
+    }
+
+    /* Morph layout cleanly when entering FPS mode */
+    #touch-controls.fps-mode .dpad-container {
+      display: none;
+    }
+    #touch-controls.fps-mode .fps-pad {
+      display: block;
+    }
+    #touch-controls.fps-mode .fps-recenter-btn {
+      display: flex;
+    }
+    #touch-controls.fps-mode .action-container {
+      gap: 10px;
+    }
+    #touch-controls.fps-mode .jump-btn {
+      width: 82px;
+      height: 82px;
+      background: radial-gradient(circle at 35% 30%, rgba(16, 185, 129, 0.76), rgba(6, 78, 59, 0.82));
+      border-color: rgba(110, 231, 183, 0.82);
+    }
+    #touch-controls.fps-mode .smash-btn {
+      width: 68px;
+      height: 68px;
+      background: radial-gradient(circle at 35% 30%, rgba(234, 88, 12, 0.76), rgba(124, 45, 18, 0.82));
+      border-color: rgba(253, 186, 116, 0.82);
     }
 
     /* =====================================================================
@@ -1002,9 +1153,13 @@
 
     <canvas id="c3d"></canvas>
 
-    <!-- Atmospheric Vignette, FPS Visor, Tension & Damage Flash -->
+    <!-- Atmospheric Vignette, FPS Free-Look Touch Drag Zone, FPS Visor, Tension & Damage Flash -->
     <div id="bg-vignette"></div>
-    <div id="fps-overlay"><div id="fps-reticle"></div></div>
+    <div id="fps-look-zone"></div>
+    <div id="fps-overlay">
+      <div id="fps-reticle"></div>
+      <div id="fps-look-hint">GESER LAYAR UNTUK MENOLEH</div>
+    </div>
     <div id="aggro-vignette"></div>
     <div id="damage-flash"></div>
 
@@ -1074,7 +1229,7 @@
     <!-- Checkpoint Notification -->
     <div id="checkpoint-toast">CHECKPOINT AKTIF!</div>
 
-    <!-- Unified Slide-Responsive Touch Controls -->
+    <!-- Unified Slide-Responsive Touch Controls (Auto-Adapts to FPS Joystick Mode!) -->
     <div id="touch-controls">
       <div class="dpad-container" id="dpad-zone">
         <div class="touch-btn" id="btn-left">
@@ -1087,7 +1242,20 @@
         </div>
       </div>
 
+      <!-- FPS Analog Virtual Thumbpad (Shown automatically during 1-minute FPS Potion!) -->
+      <div class="fps-pad" id="fps-pad">
+        <span class="fps-pad-dir dir-up">▲ MAJU</span>
+        <span class="fps-pad-dir dir-down">▼</span>
+        <span class="fps-pad-dir dir-left">◀</span>
+        <span class="fps-pad-dir dir-right">▶</span>
+        <div class="fps-knob" id="fps-knob"></div>
+      </div>
+
       <div class="action-container">
+        <div class="fps-recenter-btn" id="btn-fps-recenter">
+          ◎
+          <span class="btn-sub">LURUS</span>
+        </div>
         <div class="smash-btn" id="btn-smash">
           ▼
           <span class="btn-sub">SMASH</span>
@@ -1183,7 +1351,7 @@
           <div><b>Kontrol Geser Responsif:</b> Geser ibu jari mulus antara KIRI dan KANAN tanpa perlu melepas jari. Tekan LOMPAT untuk naik, SMASH untuk menghancurkan batu retak.</div>
           <div><b>Portal Antar Menara:</b> Setiap mencapai Lantai 15, masuki Portal Dimensi bercahaya untuk bertransisi ke menara area baru dengan kesulitan lebih tinggi!</div>
           <div><b>Goa Peti Harta:</b> Cari lubang goa batu yang bercahaya di dinding menara untuk membuka peti harta karun rahasia.</div>
-          <div><b>Ramuan FPS (1 Menit):</b> Ramuan biru-cyan mengubah sudut pandang kamera menjadi First-Person selama 60 detik penuh tanpa mengubah kontrol.</div>
+          <div><b>Ramuan FPS (1 Menit):</b> Ramuan biru-cyan mengubah kamera ke mode First-Person selama 60 detik! Geser layar dengan jari untuk menoleh bebas 360°, gunakan analog FPS untuk bergerak sesuai arah pandang, dan tekan LURUS untuk meluruskan kamera.</div>
           <div><b>Ramuan HP Darah:</b> Ramuan merah ruby memulihkan +1 hati nyawa petualang (hingga maksimal 5 hati).</div>
           <div><b>Ramuan Kebal (30 Detik):</b> Ramuan emas menciptakan perisai pelindung yang membuatmu kebal dari SEMUA jebakan selama 30 detik!</div>
           <div><b>Monster &amp; Jebakan Bertingkat:</b> Waspadai Monster Pelempar Batu di tebing menara, Tangan Raksasa berjari bergerak yang muncul-tenggelam, Raksasa Penghembus Angin, Kapak Bandul Ayun, Semburan Api Dinding, Lantai Es, dan Duri Baja!</div>
@@ -2228,7 +2396,11 @@
       shake: 0,
       fpsBlend: 0,
       fpsLookDir: -1,
-      fpsLookPitch: 0
+      fpsYawOffset: 0,
+      fpsYawTarget: 0,
+      fpsLookPitch: 0,
+      fpsPitchTarget: 0,
+      fpsLookDragged: false
     };
 
     let currentLevel = LEVELS[0];
@@ -2241,6 +2413,11 @@
     const elHud = document.getElementById('hud');
     const elTouchControls = document.getElementById('touch-controls');
     const elDpadZone = document.getElementById('dpad-zone');
+    const elFpsLookZone = document.getElementById('fps-look-zone');
+    const elFpsLookHint = document.getElementById('fps-look-hint');
+    const elFpsPad = document.getElementById('fps-pad');
+    const elFpsKnob = document.getElementById('fps-knob');
+    const btnFpsRecenter = document.getElementById('btn-fps-recenter');
     const elScore = document.getElementById('hud-score');
     const elCoins = document.getElementById('hud-coins');
     const elFloor = document.getElementById('hud-floor');
@@ -2327,6 +2504,21 @@
       }
     };
 
+    let lastFpsUiActive = false;
+    function setFpsUiMode(active) {
+      const want = !!active;
+      if (elFpsOverlay) elFpsOverlay.classList.toggle('active', want);
+      if (elFpsLookZone) elFpsLookZone.classList.toggle('active', want);
+      if (elTouchControls) elTouchControls.classList.toggle('fps-mode', want);
+      if (lastFpsUiActive !== want) {
+        lastFpsUiActive = want;
+        if (typeof resetFpsTouchInputs === 'function') resetFpsTouchInputs();
+        if (want && elFpsLookHint && !cameraState.fpsLookDragged) {
+          elFpsLookHint.classList.remove('hidden');
+        }
+      }
+    }
+
     function syncPlayfieldVisibility(showGameplayUI) {
       if (elHud) {
         elHud.style.opacity = showGameplayUI ? '1' : '0';
@@ -2340,8 +2532,8 @@
       if (elPotionHud) {
         elPotionHud.style.visibility = showGameplayUI ? 'visible' : 'hidden';
       }
-      if (!showGameplayUI && elFpsOverlay) {
-        elFpsOverlay.classList.remove('active');
+      if (!showGameplayUI) {
+        setFpsUiMode(false);
       }
     }
 
@@ -3176,11 +3368,21 @@
     function onPotionCollected(type, wx, wy, wz) {
       player.collectTimer = 0.55;
       if (type === 'FPS') {
+        const wasFps = (player.fpsTimer > 0);
         player.fpsTimer = 60.0;
+        if (!wasFps) {
+          const initYaw = (player.lastMoveDir > 0) ? Math.PI : 0;
+          cameraState.fpsYawOffset = initYaw;
+          cameraState.fpsYawTarget = initYaw;
+          cameraState.fpsLookPitch = -0.04;
+          cameraState.fpsPitchTarget = -0.04;
+          cameraState.fpsLookDragged = false;
+        }
+        setFpsUiMode(true);
         sound.playPotion('FPS');
         spawnParticleBurst(wx, wy + 0.3, wz, 0x38bdf8, 16, 3.2);
         spawnFloatingText(wx, wy + 1.0, wz, 'RAMUAN FPS: 60 DETIK!', '#38bdf8');
-        showChestToast('MODE KAMERA FPS AKTIF (1 MENIT)!');
+        showChestToast('MODE FPS AKTIF (1 MENIT) • GESER LAYAR UNTUK MENOLEH!');
       } else if (type === 'SHIELD') {
         player.shieldTimer = 30.0;
         sound.playPotion('SHIELD');
@@ -4013,6 +4215,11 @@
         player.shieldTimer = 0;
         cameraState.fpsBlend = 0;
         cameraState.fpsLookDir = -1;
+        cameraState.fpsYawOffset = 0;
+        cameraState.fpsYawTarget = 0;
+        cameraState.fpsLookPitch = 0;
+        cameraState.fpsPitchTarget = 0;
+        cameraState.fpsLookDragged = false;
         gameTime = 0;
       }
 
@@ -4020,14 +4227,17 @@
       steerState.rightPointers.clear();
       steerState.keyLeft = false;
       steerState.keyRight = false;
+      steerState.keyUp = false;
+      steerState.keyDown = false;
+      if (typeof resetFpsTouchInputs === 'function') resetFpsTouchInputs();
       updateSteering();
 
       cameraState.angle = 0;
       cameraState.currentY = 3.2;
       cameraState.lookTargetY = 1.25;
       cameraState.shake = 0;
-      if (elFpsOverlay && player.fpsTimer <= 0) {
-        elFpsOverlay.classList.remove('active');
+      if (player.fpsTimer <= 0) {
+        setFpsUiMode(false);
       }
     }
 
@@ -6074,14 +6284,14 @@
       // Active Potion Timers (FPS 60s & Trap Immunity Shield 30s)
       if (player.fpsTimer > 0) {
         player.fpsTimer -= dt;
-        if (elFpsOverlay) elFpsOverlay.classList.add('active');
+        setFpsUiMode(true);
         if (player.fpsTimer <= 0) {
           player.fpsTimer = 0;
-          if (elFpsOverlay) elFpsOverlay.classList.remove('active');
+          setFpsUiMode(false);
           showChestToast('KAMERA KEMBALI KE MODE NORMAL');
         }
-      } else if (elFpsOverlay) {
-        elFpsOverlay.classList.remove('active');
+      } else {
+        setFpsUiMode(false);
       }
 
       if (player.shieldTimer > 0) {
@@ -6112,21 +6322,45 @@
         playerMesh.visible = true;
       }
 
-      // 1. Responsive, Non-Stiff Horizontal Steering Physics (with Slippery ICE support!)
+      // 1. Responsive Horizontal Steering Physics (3rd-Person Slide Rocker OR Camera-Relative FPS Analog!)
       const maxSteerSpeed = 1.82 * (currentLevel ? currentLevel.speed : 1.0);
-      const targetSteerVel = -player.steer * maxSteerSpeed;
+      let desiredAngularInput = -player.steer; // Normal 3rd-person: left (+dθ), right (-dθ)
+
+      if (player.fpsTimer > 0) {
+        // Combine FPS analog thumbstick + optional keyboard WASD/Arrows relative to FPS look yaw
+        let jx = fpsInputState.joyX;
+        let jy = fpsInputState.joyY;
+        if (steerState.keyLeft) jx -= 1;
+        if (steerState.keyRight) jx += 1;
+        if (steerState.keyUp) jy += 1;
+        if (steerState.keyDown) jy -= 1;
+        const mag = Math.hypot(jx, jy);
+        if (mag > 1) { jx /= mag; jy /= mag; }
+        if (mag > 0.08) {
+          // Exact camera-relative projection onto circular tower path:
+          // At fpsYawOffset = 0 (looking clockwise), MAJU (jy = +1) moves clockwise (-dθ)
+          const rawProj = (-Math.cos(cameraState.fpsYawOffset) * jy) + (Math.sin(cameraState.fpsYawOffset) * jx);
+          desiredAngularInput = Math.abs(rawProj) > 0.06
+            ? Math.max(-1, Math.min(1, rawProj * 1.32))
+            : 0;
+        } else {
+          desiredAngularInput = 0;
+        }
+      }
+
+      const targetSteerVel = desiredAngularInput * maxSteerSpeed;
       const isReversing = (targetSteerVel !== 0 && player.angularVel !== 0 && Math.sign(targetSteerVel) !== Math.sign(player.angularVel));
       let steerRate;
       if (player.onIce) {
-        steerRate = player.steer === 0 ? 2.0 : (isReversing ? 6.2 : 4.8);
+        steerRate = desiredAngularInput === 0 ? 2.0 : (isReversing ? 6.2 : 4.8);
       } else {
-        steerRate = player.steer === 0 ? 18.0 : (isReversing ? 34.0 : 24.0);
+        steerRate = desiredAngularInput === 0 ? 18.0 : (isReversing ? 34.0 : 24.0);
       }
       const steerDamp = 1 - Math.exp(-steerRate * dt);
       player.angularVel += (targetSteerVel - player.angularVel) * steerDamp;
-      if (Math.abs(player.angularVel) < 0.015 && player.steer === 0) player.angularVel = 0;
-      if (player.steer !== 0) {
-        player.lastMoveDir = -player.steer;
+      if (Math.abs(player.angularVel) < 0.015 && desiredAngularInput === 0) player.angularVel = 0;
+      if (desiredAngularInput !== 0) {
+        player.lastMoveDir = desiredAngularInput > 0 ? 1 : -1;
       } else if (Math.abs(player.angularVel) > 0.12) {
         player.lastMoveDir = player.angularVel > 0 ? 1 : -1;
       }
@@ -6839,22 +7073,25 @@
       const tpLookY = cameraState.lookTargetY;
       const tpLookZ = (towerRadius + 0.25) * Math.sin(targetLookAngle);
 
-      // --- First-Person Pose (Eye-Level along Curved Tower Balcony) ---
-      const desiredDir = player.lastMoveDir || -1;
-      cameraState.fpsLookDir += (desiredDir - cameraState.fpsLookDir) * (1 - Math.exp(-8.0 * dt));
+      // --- First-Person Pose (360° Free-Look Finger Drag + Curved Tower Eye Level) ---
+      const lookSmooth = 1 - Math.exp(-22.0 * dt);
+      cameraState.fpsYawOffset += (cameraState.fpsYawTarget - cameraState.fpsYawOffset) * lookSmooth;
+      cameraState.fpsLookPitch += (cameraState.fpsPitchTarget - cameraState.fpsLookPitch) * lookSmooth;
+
       const fpHeadBob = (player.isGrounded && Math.abs(player.angularVel) > 0.2)
-        ? Math.sin(player.runCycle * 2.0) * 0.045
-        : Math.sin(player.animTimer * 2.5) * 0.012;
+        ? Math.sin(player.runCycle * 2.0) * 0.042
+        : Math.sin(player.animTimer * 2.5) * 0.010;
       const fpEyeR = towerRadius + 0.72;
       const fpCamX = fpEyeR * Math.cos(player.angle);
-      const fpCamY = player.y + 1.16 + fpHeadBob;
+      const fpCamY = player.y + 1.18 + fpHeadBob;
       const fpCamZ = fpEyeR * Math.sin(player.angle);
 
-      const fpLookAng = player.angle + cameraState.fpsLookDir * 0.44;
-      const fpLookR = towerRadius + 0.62;
-      const fpLookX = fpLookR * Math.cos(fpLookAng);
-      const fpLookY = player.y + 1.06 + Math.max(-0.45, Math.min(0.65, player.vy * 0.032));
-      const fpLookZ = fpLookR * Math.sin(fpLookAng);
+      const lookPhi = player.angle + cameraState.fpsYawOffset;
+      const cosPitch = Math.cos(cameraState.fpsLookPitch);
+      const lookDist = 6.0;
+      const fpLookX = fpCamX + Math.sin(lookPhi) * cosPitch * lookDist;
+      const fpLookY = fpCamY + Math.sin(cameraState.fpsLookPitch) * lookDist;
+      const fpLookZ = fpCamZ - Math.cos(lookPhi) * cosPitch * lookDist;
 
       // Blend final camera position & look target
       camera.position.set(
@@ -7105,6 +7342,10 @@
       player.highestFloor = currentLevel.floors;
 
       isGameRunning = false;
+      player.fpsTimer = 0;
+      player.shieldTimer = 0;
+      if (heroRig.bodyRig) heroRig.bodyRig.visible = true;
+      setFpsUiMode(false);
 
       // Ensure win and loss are strictly mutually exclusive
       menuGameOver.classList.remove('active');
@@ -7237,7 +7478,9 @@
       leftPointers: new Set(),
       rightPointers: new Set(),
       keyLeft: false,
-      keyRight: false
+      keyRight: false,
+      keyUp: false,
+      keyDown: false
     };
 
     function pulseHaptic(ms = 6) {
@@ -7341,6 +7584,213 @@
       elDpadZone.addEventListener('touchcancel', onTouchEnd, { passive: false });
     }
 
+    // =========================================================================
+    // FPS-ADAPTED CONTROLS: 360° FINGER-DRAG CAMERA LOOK + VIRTUAL ANALOG PAD
+    // =========================================================================
+    const fpsInputState = {
+      joyPointerId: null,
+      joyX: 0,
+      joyY: 0,
+      lookPointerId: null,
+      lastLookX: 0,
+      lastLookY: 0,
+      lastTapTime: 0
+    };
+
+    function resetFpsTouchInputs() {
+      fpsInputState.joyPointerId = null;
+      fpsInputState.joyX = 0;
+      fpsInputState.joyY = 0;
+      fpsInputState.lookPointerId = null;
+      if (elFpsKnob) elFpsKnob.style.transform = 'translate3d(0px, 0px, 0px)';
+      if (elFpsPad) elFpsPad.classList.remove('active');
+    }
+
+    function recenterFpsCamera() {
+      const targetDir = (player.lastMoveDir > 0) ? Math.PI : 0;
+      // Pick closest equivalent angle so recentering takes the shortest rotation path
+      const diff = angularDistance(normalizeAngle(cameraState.fpsYawTarget), normalizeAngle(targetDir));
+      cameraState.fpsYawTarget += diff;
+      cameraState.fpsPitchTarget = -0.04;
+      pulseHaptic(8);
+    }
+
+    const supportsPointerEvents = ('PointerEvent' in window);
+
+    // 1. Free-Look Finger Drag on Open Screen (#fps-look-zone)
+    if (elFpsLookZone) {
+      const LOOK_SENSITIVITY_X = 0.0068;
+      const LOOK_SENSITIVITY_Y = 0.0056;
+      const MAX_PITCH = 1.05;
+      const MIN_PITCH = -0.95;
+
+      const onLookStart = (id, clientX, clientY, e) => {
+        if (!isGameRunning || isPaused || player.fpsTimer <= 0) return;
+        if (e && e.cancelable) e.preventDefault();
+        sound.init();
+        if (fpsInputState.lookPointerId !== null) return;
+        fpsInputState.lookPointerId = id;
+        fpsInputState.lastLookX = clientX;
+        fpsInputState.lastLookY = clientY;
+        const now = Date.now();
+        if (now - fpsInputState.lastTapTime < 280) {
+          recenterFpsCamera();
+        }
+        fpsInputState.lastTapTime = now;
+      };
+
+      const onLookMove = (id, clientX, clientY, e) => {
+        if (fpsInputState.lookPointerId !== id || !isGameRunning || isPaused) return;
+        if (e && e.cancelable) e.preventDefault();
+        const dx = clientX - fpsInputState.lastLookX;
+        const dy = clientY - fpsInputState.lastLookY;
+        fpsInputState.lastLookX = clientX;
+        fpsInputState.lastLookY = clientY;
+
+        if (Math.abs(dx) + Math.abs(dy) > 1.5 && !cameraState.fpsLookDragged) {
+          cameraState.fpsLookDragged = true;
+          if (elFpsLookHint) elFpsLookHint.classList.add('hidden');
+        }
+
+        cameraState.fpsYawTarget += dx * LOOK_SENSITIVITY_X;
+        cameraState.fpsPitchTarget = Math.max(
+          MIN_PITCH,
+          Math.min(MAX_PITCH, cameraState.fpsPitchTarget - dy * LOOK_SENSITIVITY_Y)
+        );
+      };
+
+      const onLookEnd = (id) => {
+        if (fpsInputState.lookPointerId === id) {
+          fpsInputState.lookPointerId = null;
+        }
+      };
+
+      if (supportsPointerEvents) {
+        elFpsLookZone.addEventListener('pointerdown', (e) => {
+          try { if (elFpsLookZone.setPointerCapture) elFpsLookZone.setPointerCapture(e.pointerId); } catch (err) {}
+          onLookStart(e.pointerId, e.clientX, e.clientY, e);
+        });
+        elFpsLookZone.addEventListener('pointermove', (e) => {
+          onLookMove(e.pointerId, e.clientX, e.clientY, e);
+        });
+        elFpsLookZone.addEventListener('pointerup', (e) => onLookEnd(e.pointerId));
+        elFpsLookZone.addEventListener('pointercancel', (e) => onLookEnd(e.pointerId));
+        elFpsLookZone.addEventListener('lostpointercapture', (e) => onLookEnd(e.pointerId));
+      } else {
+        elFpsLookZone.addEventListener('touchstart', (e) => {
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            const t = e.changedTouches[i];
+            onLookStart(`t_${t.identifier}`, t.clientX, t.clientY, e);
+          }
+        }, { passive: false });
+        elFpsLookZone.addEventListener('touchmove', (e) => {
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            const t = e.changedTouches[i];
+            onLookMove(`t_${t.identifier}`, t.clientX, t.clientY, e);
+          }
+        }, { passive: false });
+        const touchEndLook = (e) => {
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            onLookEnd(`t_${e.changedTouches[i].identifier}`);
+          }
+        };
+        elFpsLookZone.addEventListener('touchend', touchEndLook, { passive: false });
+        elFpsLookZone.addEventListener('touchcancel', touchEndLook, { passive: false });
+      }
+    }
+
+    // 2. FPS Virtual Analog Thumbpad (#fps-pad)
+    if (elFpsPad) {
+      const updateJoyFromPoint = (clientX, clientY) => {
+        const rect = elFpsPad.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const maxR = Math.max(24, rect.width * 0.34);
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxR) {
+          dx = (dx / dist) * maxR;
+          dy = (dy / dist) * maxR;
+        }
+        fpsInputState.joyX = dx / maxR;
+        fpsInputState.joyY = -dy / maxR; // Up on screen = +1 (MAJU)
+        if (elFpsKnob) {
+          elFpsKnob.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0px)`;
+        }
+      };
+
+      const startJoy = (id, clientX, clientY, e) => {
+        if (e && e.cancelable) e.preventDefault();
+        sound.init();
+        fpsInputState.joyPointerId = id;
+        elFpsPad.classList.add('active');
+        updateJoyFromPoint(clientX, clientY);
+        pulseHaptic(6);
+      };
+
+      const moveJoy = (id, clientX, clientY, e) => {
+        if (fpsInputState.joyPointerId !== id) return;
+        if (e && e.cancelable) e.preventDefault();
+        updateJoyFromPoint(clientX, clientY);
+      };
+
+      const endJoy = (id) => {
+        if (fpsInputState.joyPointerId === id) {
+          fpsInputState.joyPointerId = null;
+          fpsInputState.joyX = 0;
+          fpsInputState.joyY = 0;
+          elFpsPad.classList.remove('active');
+          if (elFpsKnob) elFpsKnob.style.transform = 'translate3d(0px, 0px, 0px)';
+        }
+      };
+
+      if (supportsPointerEvents) {
+        elFpsPad.addEventListener('pointerdown', (e) => {
+          try { if (elFpsPad.setPointerCapture) elFpsPad.setPointerCapture(e.pointerId); } catch (err) {}
+          startJoy(e.pointerId, e.clientX, e.clientY, e);
+        });
+        elFpsPad.addEventListener('pointermove', (e) => moveJoy(e.pointerId, e.clientX, e.clientY, e));
+        elFpsPad.addEventListener('pointerup', (e) => endJoy(e.pointerId));
+        elFpsPad.addEventListener('pointercancel', (e) => endJoy(e.pointerId));
+        elFpsPad.addEventListener('lostpointercapture', (e) => endJoy(e.pointerId));
+      } else {
+        elFpsPad.addEventListener('touchstart', (e) => {
+          const t = e.changedTouches[0];
+          if (t) startJoy(`t_${t.identifier}`, t.clientX, t.clientY, e);
+        }, { passive: false });
+        elFpsPad.addEventListener('touchmove', (e) => {
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            const t = e.changedTouches[i];
+            moveJoy(`t_${t.identifier}`, t.clientX, t.clientY, e);
+          }
+        }, { passive: false });
+        const touchEndJoy = (e) => {
+          for (let i = 0; i < e.changedTouches.length; i++) {
+            endJoy(`t_${e.changedTouches[i].identifier}`);
+          }
+        };
+        elFpsPad.addEventListener('touchend', touchEndJoy, { passive: false });
+        elFpsPad.addEventListener('touchcancel', touchEndJoy, { passive: false });
+      }
+    }
+
+    // 3. FPS Camera Recenter Button (#btn-fps-recenter)
+    if (btnFpsRecenter) {
+      const onRecenterDown = (e) => {
+        if (e && e.cancelable) e.preventDefault();
+        sound.init();
+        btnFpsRecenter.classList.add('pressed');
+        recenterFpsCamera();
+        setTimeout(() => btnFpsRecenter.classList.remove('pressed'), 160);
+      };
+      if (supportsPointerEvents) {
+        btnFpsRecenter.addEventListener('pointerdown', onRecenterDown);
+      } else {
+        btnFpsRecenter.addEventListener('touchstart', onRecenterDown, { passive: false });
+      }
+    }
+
     // JUMP Button: Responsive jump with 220ms input buffer + variable hold height
     const triggerJump = (e) => {
       if (e && e.cancelable) e.preventDefault();
@@ -7406,27 +7856,56 @@
 
     // Global Safety Window Listeners: guarantee no stuck pointers anywhere on screen
     window.addEventListener('pointerup', (e) => {
+      let consumedByFps = false;
       if (e.pointerId !== undefined) {
+        if (fpsInputState.lookPointerId === e.pointerId) {
+          fpsInputState.lookPointerId = null;
+          consumedByFps = true;
+        }
+        if (fpsInputState.joyPointerId === e.pointerId) {
+          fpsInputState.joyPointerId = null;
+          fpsInputState.joyX = 0;
+          fpsInputState.joyY = 0;
+          if (elFpsPad) elFpsPad.classList.remove('active');
+          if (elFpsKnob) elFpsKnob.style.transform = 'translate3d(0px, 0px, 0px)';
+          consumedByFps = true;
+        }
         steerState.leftPointers.delete(e.pointerId);
         steerState.rightPointers.delete(e.pointerId);
       }
       updateSteering();
-      releaseJump();
-      releaseSmash();
+      if (!consumedByFps) {
+        releaseJump();
+        releaseSmash();
+      }
     });
 
     window.addEventListener('pointercancel', () => {
       steerState.leftPointers.clear();
       steerState.rightPointers.clear();
+      resetFpsTouchInputs();
       updateSteering();
       releaseJump();
       releaseSmash();
     });
 
     window.addEventListener('touchend', (e) => {
+      let consumedByFps = false;
       if (e.changedTouches) {
         for (let i = 0; i < e.changedTouches.length; i++) {
           const id = `t_${e.changedTouches[i].identifier}`;
+          if (fpsInputState.lookPointerId === id) {
+            fpsInputState.lookPointerId = null;
+            consumedByFps = true;
+          }
+          if (fpsInputState.joyPointerId === id) {
+            fpsInputState.joyPointerId = null;
+            fpsInputState.joyX = 0;
+            fpsInputState.joyY = 0;
+            if (elFpsPad) elFpsPad.classList.remove('active');
+            if (elFpsKnob) elFpsKnob.style.transform = 'translate3d(0px, 0px, 0px)';
+            consumedByFps = true;
+          }
           steerState.leftPointers.delete(id);
           steerState.rightPointers.delete(id);
         }
@@ -7434,16 +7913,28 @@
       if (!e.touches || e.touches.length === 0) {
         steerState.leftPointers.clear();
         steerState.rightPointers.clear();
+        resetFpsTouchInputs();
+        consumedByFps = false;
       }
       updateSteering();
-      releaseJump();
-      releaseSmash();
+      if (!consumedByFps) {
+        releaseJump();
+        releaseSmash();
+      }
     });
 
     window.addEventListener('touchcancel', (e) => {
       if (e.changedTouches) {
         for (let i = 0; i < e.changedTouches.length; i++) {
           const id = `t_${e.changedTouches[i].identifier}`;
+          if (fpsInputState.lookPointerId === id) fpsInputState.lookPointerId = null;
+          if (fpsInputState.joyPointerId === id) {
+            fpsInputState.joyPointerId = null;
+            fpsInputState.joyX = 0;
+            fpsInputState.joyY = 0;
+            if (elFpsPad) elFpsPad.classList.remove('active');
+            if (elFpsKnob) elFpsKnob.style.transform = 'translate3d(0px, 0px, 0px)';
+          }
           steerState.leftPointers.delete(id);
           steerState.rightPointers.delete(id);
         }
@@ -7451,6 +7942,7 @@
       if (!e.touches || e.touches.length === 0) {
         steerState.leftPointers.clear();
         steerState.rightPointers.clear();
+        resetFpsTouchInputs();
       }
       updateSteering();
       releaseJump();
@@ -7462,6 +7954,9 @@
       steerState.rightPointers.clear();
       steerState.keyLeft = false;
       steerState.keyRight = false;
+      steerState.keyUp = false;
+      steerState.keyDown = false;
+      resetFpsTouchInputs();
       updateSteering();
       releaseJump();
       releaseSmash();
@@ -7475,10 +7970,16 @@
       } else if (e.code === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         steerState.keyRight = true;
         updateSteering();
+      } else if ((e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W') && player.fpsTimer > 0) {
+        steerState.keyUp = true;
+      } else if ((e.code === 'ArrowDown' || e.key === 's' || e.key === 'S') && player.fpsTimer > 0) {
+        steerState.keyDown = true;
       } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'j' || e.key === 'J') {
         triggerJump();
       } else if (e.code === 'ShiftLeft' || e.code === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'k' || e.key === 'K') {
         triggerSmash();
+      } else if (e.code === 'KeyR' && player.fpsTimer > 0) {
+        recenterFpsCamera();
       } else if (e.code === 'KeyP' || e.code === 'Escape') {
         togglePause();
       }
@@ -7491,9 +7992,15 @@
       } else if (e.code === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         steerState.keyRight = false;
         updateSteering();
-      } else if (e.code === 'Space' || e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W' || e.key === 'j' || e.key === 'J') {
+      } else if (e.code === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        steerState.keyUp = false;
         releaseJump();
-      } else if (e.code === 'ShiftLeft' || e.code === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'k' || e.key === 'K') {
+      } else if (e.code === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        steerState.keyDown = false;
+        releaseSmash();
+      } else if (e.code === 'Space' || e.key === 'j' || e.key === 'J') {
+        releaseJump();
+      } else if (e.code === 'ShiftLeft' || e.key === 'k' || e.key === 'K') {
         releaseSmash();
       }
     });
@@ -7505,6 +8012,12 @@
       if (!isGameRunning || isTransitioning) return;
       isPaused = !isPaused;
       if (isPaused) {
+        steerState.leftPointers.clear();
+        steerState.rightPointers.clear();
+        resetFpsTouchInputs();
+        updateSteering();
+        releaseJump();
+        releaseSmash();
         menuPause.classList.add('active');
       } else {
         menuPause.classList.remove('active');
