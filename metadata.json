@@ -1,0 +1,6 @@
+{
+  "name": "Treasure Tower 3D",
+  "description": "Endless 3D action-platformer adventure. Climb the infinite ancient stone tower across curved anchored balconies while braving storms from colossal side giants and deadly traps!",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
