@@ -928,6 +928,397 @@
       .sand-btn { padding: 8px 10px; min-height: 40px; font-size: 12px; }
       .modal-box { padding: 14px 16px; }
     }
+    /* ==========================================================================
+       EXPANSION UI: MODE PILLS, CAMPAIGN MAP, CAMP SHOP, MISSIONS, BOSS & LAVA
+       (Warm Handcrafted Parchment & Wood — Zero backdrop-filter for 60 FPS)
+       ========================================================================== */
+    .gold-chip {
+      background: #4e341f;
+      border: 2px solid #d4a14a;
+      color: #fde68a;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 #2a1a0d;
+    }
+
+    .mode-selector-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin: 4px 0 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      background: #3d2817;
+      border: 2px solid #8a643c;
+      color: #e8d8bc;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #22150b;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .mode-pill.active {
+      background: #b97524;
+      border-color: #fde68a;
+      color: #fffbeb;
+      transform: translateY(-1px);
+    }
+
+    .nav-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .badge-dot {
+      display: none;
+      background: #dc2626;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 99px;
+      margin-left: 4px;
+    }
+    .badge-dot.visible { display: inline-block; }
+
+    /* Boss HP Bar HUD */
+    #boss-hud {
+      position: fixed;
+      top: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(320px, 86vw);
+      background: #2b1a12;
+      border: 2px solid #d97706;
+      border-radius: 12px;
+      padding: 6px 10px;
+      z-index: 42;
+      display: none;
+      pointer-events: none;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    #boss-hud.active { display: block; }
+    .boss-hud-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fef3c7;
+      margin-bottom: 4px;
+    }
+    .boss-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #140b07;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #78350f;
+    }
+    .boss-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #dc2626, #f59e0b);
+      transition: width 0.2s ease;
+    }
+    .boss-hint {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #4ade80;
+      margin-top: 3px;
+      display: none;
+    }
+    .boss-hint.active { display: block; }
+
+    /* Rising Lava Distance HUD */
+    #lava-hud {
+      position: fixed;
+      top: 62px;
+      right: 12px;
+      background: #431407;
+      border: 2px solid #f97316;
+      color: #fed7aa;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      z-index: 41;
+      display: none;
+      pointer-events: none;
+    }
+    #lava-hud.active { display: block; }
+    #lava-hud.danger {
+      background: #7f1d1d;
+      border-color: #fde047;
+      color: #fef08a;
+    }
+
+    /* Extra Potion & Key Pills */
+    .magnet-pill {
+      background: #3b1d6e;
+      border-color: #a78bfa;
+      color: #ede9fe;
+    }
+    .magnet-pill .potion-bar-fill { background: #38bdf8; }
+    .djump-pill {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .djump-pill .potion-bar-fill { background: #34d399; }
+    .key-pill {
+      background: #5c3a0a;
+      border-color: #facc15;
+      color: #fef08a;
+    }
+
+    /* Compact Active Skill DASH Touch Button */
+    .dash-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #1d4e6b;
+      border: 2.5px solid #7dd3fc;
+      color: #f0f9ff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 0 #0f293a;
+      touch-action: none;
+      user-select: none;
+    }
+    .dash-btn.pressed { transform: translateY(2px) scale(0.95); }
+    .dash-cooldown-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0%;
+      background: rgba(15, 23, 42, 0.72);
+      pointer-events: none;
+    }
+
+    /* Parchment Campaign Map, Camp Shop & Missions Modals */
+    .modal-box.wide-modal {
+      width: min(460px, 94vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 16px 16px 14px 16px;
+    }
+
+    .campaign-map-canvas {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      background: linear-gradient(160deg, #ecd8b0 0%, #dcc08c 55%, #cbb07d 100%);
+      border: 2px solid #8a623c;
+      border-radius: 12px;
+      margin: 8px 0 10px 0;
+      overflow: hidden;
+      box-shadow: inset 0 0 18px rgba(87, 53, 21, 0.25);
+    }
+
+    .map-route-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .map-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: #6b4423;
+      border: 2px solid #f5d694;
+      color: #fffbeb;
+      border-radius: 10px;
+      padding: 4px 7px;
+      min-width: 66px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      box-shadow: 0 3px 0 #3a2210;
+    }
+    .map-node.selected {
+      background: #1f7a4c;
+      border-color: #fde047;
+      transform: translate(-50%, -54%) scale(1.06);
+    }
+    .map-node.locked {
+      background: #6c6258;
+      border-color: #a89f94;
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+    .map-node-num { font-size: 12px; font-weight: 900; line-height: 1.1; }
+    .map-node-label { font-size: 9px; font-weight: 800; white-space: nowrap; }
+    .map-node-stars { font-size: 9px; color: #fde047; line-height: 1; }
+
+    .map-info-card {
+      background: #f8eed7;
+      border: 1.5px solid #b89460;
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      margin-bottom: 10px;
+      color: #3c2614;
+    }
+    .map-info-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .map-info-boss { color: #9a3412; font-weight: 800; font-size: 11px; }
+    .map-info-desc { font-size: 11px; line-height: 1.35; color: #523821; margin-bottom: 4px; }
+    .map-info-meta { font-size: 11px; font-weight: 800; color: #92400e; }
+
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 6px 0 10px 0;
+    }
+    .modal-tab {
+      flex: 1;
+      background: #e5d2af;
+      border: 1.5px solid #9d7747;
+      color: #4a2f18;
+      padding: 7px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .modal-tab.active {
+      background: #6b4423;
+      border-color: #422712;
+      color: #fffbeb;
+    }
+
+    .shop-list, .mission-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 44vh;
+      overflow-y: auto;
+      padding-right: 2px;
+      margin-bottom: 10px;
+    }
+    .shop-section-title {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 900;
+      color: #7c4a1d;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .shop-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f9f0dc;
+      border: 1.5px solid #c3a16e;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .shop-card.equipped {
+      border-color: #1f7a4c;
+      background: #eef8f1;
+    }
+    .shop-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 3px solid #78350f;
+      flex-shrink: 0;
+    }
+    .shop-info { flex: 1; min-width: 0; }
+    .shop-name { font-size: 12px; font-weight: 800; color: #362111; }
+    .shop-pips { color: #d97706; font-size: 11px; margin-left: 4px; }
+    .shop-desc { font-size: 10.5px; color: #5f452d; line-height: 1.25; }
+    .shop-buy-btn {
+      background: #b97524;
+      border: 1.5px solid #78350f;
+      color: #fffbeb;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .shop-buy-btn.is-owned { background: #3b6e8c; border-color: #1e3a5f; }
+    .shop-buy-btn.is-equipped { background: #1f7a4c; border-color: #14532d; }
+
+    .mission-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9f0dc;
+      border: 1.5px solid #c3a16e;
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .mission-row.ready { border-color: #1f7a4c; background: #edf8f0; }
+    .mission-row.claimed { opacity: 0.72; }
+    .mission-main { flex: 1; min-width: 0; }
+    .mission-title { font-size: 12px; font-weight: 800; color: #362111; }
+    .mission-desc { font-size: 10px; color: #5f452d; margin-top: 1px; }
+    .mission-bar {
+      width: 100%;
+      height: 6px;
+      background: #dfcca8;
+      border-radius: 4px;
+      margin: 4px 0 3px 0;
+      overflow: hidden;
+    }
+    .mission-bar-fill {
+      height: 100%;
+      background: #1f7a4c;
+    }
+    .mission-prog { font-size: 10px; font-weight: 700; color: #7c4a1d; }
+    .mission-claim-btn {
+      background: #1f7a4c;
+      border: 1.5px solid #14532d;
+      color: #fffbeb;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mission-claim-btn:disabled {
+      background: #9c8f7e;
+      border-color: #786d5f;
+      cursor: default;
+    }
   </style>
 </head>
 <body>
@@ -989,12 +1380,38 @@
       </div>
     </div>
 
-    <!-- Active Potion Countdown Badges -->
+    <!-- Boss Health Bar HUD (Summit Floor 15) -->
+    <div id="boss-hud">
+      <div class="boss-hud-head">
+        <span id="boss-hud-name">GOLEM BATU PURBA</span>
+        <span id="boss-hud-phase">FASE 1</span>
+      </div>
+      <div class="boss-bar-track"><div class="boss-bar-fill" id="boss-hud-bar"></div></div>
+      <div class="boss-hint" id="boss-hud-hint">⚡ TITIK LEMAH TERBUKA — TEKAN SMASH!</div>
+    </div>
+
+    <!-- Rising Lava Distance Warning (Mode Lava Naik) -->
+    <div id="lava-hud">🔥 LAVA: <span id="lava-hud-dist">10m</span></div>
+
+    <!-- Active Potion & Key Countdown Badges -->
     <div id="potion-hud">
       <div class="potion-pill shield-pill" id="pill-shield">
         <span>KEBAL</span>
         <span id="pill-shield-time">30s</span>
         <div class="potion-bar-track"><div class="potion-bar-fill" id="pill-shield-bar"></div></div>
+      </div>
+      <div class="potion-pill magnet-pill" id="pill-magnet">
+        <span>MAGNET</span>
+        <span id="pill-magnet-time">20s</span>
+        <div class="potion-bar-track"><div class="potion-bar-fill" id="pill-magnet-bar"></div></div>
+      </div>
+      <div class="potion-pill djump-pill" id="pill-djump">
+        <span>2x LOMPAT</span>
+        <span id="pill-djump-time">20s</span>
+        <div class="potion-bar-track"><div class="potion-bar-fill" id="pill-djump-bar"></div></div>
+      </div>
+      <div class="potion-pill key-pill" id="pill-key">
+        <span>🔑 KUNCI EMAS</span>
       </div>
     </div>
 
@@ -1021,6 +1438,11 @@
       </div>
 
       <div class="action-container">
+        <div class="dash-btn" id="btn-dash">
+          »
+          <span class="btn-sub">DASH</span>
+          <div class="dash-cooldown-overlay" id="dash-cooldown"></div>
+        </div>
         <div class="smash-btn" id="btn-smash">
           ▼
           <span class="btn-sub">SMASH</span>
@@ -1036,6 +1458,7 @@
     <!-- Classic Handcrafted Main Title Screen -->
     <div class="menu-overlay active" id="menu-main">
       <div class="menu-top-utils">
+        <div class="gold-chip">🪙 <span id="menu-gold-wallet">160</span></div>
         <button class="wood-chip-btn" id="btn-toggle-sound">
           <span id="txt-main-sound">Suara: Nyala</span>
         </button>
@@ -1047,20 +1470,30 @@
       <div class="title-stage">
         <div class="title-logo">
           MENARA HARTA
-          <span>Petualangan Menara 3D</span>
+          <span id="menu-subtitle-info">Kerajaan I: Rimba Zamrud</span>
+        </div>
+
+        <div class="mode-selector-row">
+          <button class="mode-pill active" id="mode-btn-adventure" data-mode="ADVENTURE">Petualangan</button>
+          <button class="mode-pill" id="mode-btn-lava" data-mode="LAVA_RUSH">Lava Naik</button>
+          <button class="mode-pill" id="mode-btn-endless" data-mode="ENDLESS">Tanpa Akhir</button>
         </div>
 
         <button class="cta-primary" id="btn-start-game">
-          <span>MAIN</span>
+          <span id="btn-start-label">MAIN PETUALANGAN</span>
           <span class="cta-arrow">▶</span>
         </button>
 
         <div class="nav-secondary-row">
-          <button class="sand-btn" id="btn-open-levels">Pilih Area</button>
+          <button class="sand-btn" id="btn-open-map">Peta Ekspedisi</button>
+          <button class="sand-btn" id="btn-open-shop">Toko Kemah</button>
+          <button class="sand-btn" id="btn-open-missions">Misi<span class="badge-dot" id="mission-badge">0</span></button>
           <button class="sand-btn" id="btn-open-instructions">Panduan</button>
         </div>
 
         <div class="record-tag">
+          <span id="menu-rank-label">Pemula Menara</span>
+          <span class="record-dot">•</span>
           <span>Rekor <strong id="menu-best-floor">1F</strong></span>
           <span class="record-dot">•</span>
           <span>Skor <strong id="menu-best-score">0</strong></span>
@@ -1068,7 +1501,58 @@
       </div>
     </div>
 
-    <!-- Area Select Modal -->
+    <!-- Campaign Expedition Map Modal (5 Kingdoms) -->
+    <div class="menu-overlay" id="menu-map">
+      <div class="modal-box wide-modal">
+        <div class="modal-title">Peta Ekspedisi Menara</div>
+        <div class="modal-subtitle">Pilih kerajaan untuk didaki. Kalahkan Boss puncak untuk membuka kerajaan baru!</div>
+
+        <div class="campaign-map-canvas" id="campaign-map-canvas"></div>
+        <div class="map-info-card" id="campaign-map-info"></div>
+
+        <div class="btn-row-horiz">
+          <button class="game-btn secondary" id="btn-close-map">Kembali</button>
+          <button class="game-btn" id="btn-play-kingdom">Daki Kerajaan Ini</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adventurer Camp Shop Modal (4 Characters, Upgrades, Cosmetics) -->
+    <div class="menu-overlay" id="menu-shop">
+      <div class="modal-box wide-modal">
+        <div class="modal-title">Toko Kemah Petualang</div>
+        <div class="modal-subtitle">Koin Tersedia: 🪙 <strong id="shop-gold-display">160</strong></div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-shoptab="chars">Karakter</button>
+          <button class="modal-tab" data-shoptab="upgrades">Upgrade</button>
+          <button class="modal-tab" data-shoptab="cosmetics">Kostum</button>
+        </div>
+
+        <div class="shop-list" id="shop-items-grid"></div>
+
+        <button class="game-btn secondary" id="btn-close-shop">Tutup Toko</button>
+      </div>
+    </div>
+
+    <!-- Daily Missions & Achievements Modal -->
+    <div class="menu-overlay" id="menu-missions">
+      <div class="modal-box wide-modal">
+        <div class="modal-title">Misi &amp; Pencapaian</div>
+        <div class="modal-subtitle">Selesaikan tantangan untuk bonus koin! Saldo: 🪙 <strong id="missions-gold-display">160</strong></div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-missiontab="daily">Misi Harian</button>
+          <button class="modal-tab" data-missiontab="ach">Pencapaian</button>
+        </div>
+
+        <div class="mission-list" id="missions-list-container"></div>
+
+        <button class="game-btn secondary" id="btn-close-missions">Tutup</button>
+      </div>
+    </div>
+
+    <!-- Area Select Modal (Legacy fallback kept functional) -->
     <div class="menu-overlay" id="menu-levels">
       <div class="modal-box">
         <div class="modal-title">Pilih Area Menara</div>
@@ -1085,17 +1569,16 @@
 
     <!-- Instructions Modal -->
     <div class="menu-overlay" id="menu-instructions">
-      <div class="modal-box">
-        <div class="modal-title">Panduan Bermain</div>
-        <div class="modal-subtitle">Kenali pijakan, ramuan, dan rintangan di setiap lantai menara.</div>
+      <div class="modal-box wide-modal">
+        <div class="modal-title">Panduan Petualangan</div>
+        <div class="modal-subtitle">Kuasai kontrol, teka-teki rahasia, dan cara mengalahkan Boss Puncak.</div>
 
         <div class="guide-list">
-          <div><b>Kontrol:</b> Geser ibu jari antara tombol KIRI &amp; KANAN untuk berjalan, tekan LOMPAT untuk naik, dan SMASH untuk menghancurkan batu retak.</div>
-          <div><b>Trampolin Hijau:</b> Injak pijakan pegas hijau untuk langsung melompat tinggi melewati beberapa lantai sekaligus.</div>
-          <div><b>Portal Menara:</b> Capai Lantai 15 lalu masuk ke Portal bercahaya untuk pindah ke menara area berikutnya.</div>
-          <div><b>Goa Peti Harta:</b> Masuk ke lubang goa bercahaya di dinding menara untuk membuka peti harta rahasia.</div>
-          <div><b>Ramuan HP &amp; Kebal:</b> Ramuan merah menambah +1 hati (maksimal 5), ramuan emas memberi perisai kebal jebakan selama 30 detik.</div>
-          <div><b>Rintangan Menara:</b> Perhatikan ritme Duri Naik-Turun, Monster Pelempar Batu, Tangan Raksasa, Hembusan Angin, Semburan Api, Lantai Es, dan Bola Duri Berpatroli.</div>
+          <div><b>Kontrol:</b> Geser KIRI/KANAN untuk berjalan, tekan LOMPAT (bisa Lompat Ganda saat pakai Ninja/Ramuan), DASH untuk meluncur cepat menghindar, dan SMASH untuk menghancurkan batu &amp; menghantam Boss.</div>
+          <div><b>Boss Penjaga Puncak:</b> Di Lantai 15, hindari gelombang kejut &amp; lemparan Boss dengan melompat atau trampolin hijau. Saat Boss kelelahan dan cincin hijau menyala, tekan <b>SMASH</b> di dekatnya!</div>
+          <div><b>Teka-teki Goa &amp; Tuas:</b> Ambil <b>Kunci Emas</b> di lantai bawah untuk membuka Goa Peti Terkunci (+20 Koin), dan injak <b>Tuas Batu</b> biru untuk memunculkan Jembatan Rahasia penuh permata.</div>
+          <div><b>4 Ramuan Menara:</b> Merah (+1 Hati), Emas (Kebal Jebakan), Ungu (Magnet Koin otomatis), dan Hijau Toska (Lompat Ganda di udara).</div>
+          <div><b>3 Mode Permainan:</b> <b>Petualangan</b> (5 Kerajaan &amp; Boss), <b>Lava Naik</b> (dikejar lava dari bawah!), dan <b>Tanpa Akhir</b> (menara tanpa batas &amp; sistem pangkat).</div>
         </div>
 
         <button class="game-btn secondary" id="btn-close-instructions">Tutup</button>
@@ -1178,9 +1661,11 @@
       document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\\/script>');
     }
   </script>
-  <!-- Modular Procedural Canvas PBR Assets & Endless Tower Engine -->
+  <!-- Modular Procedural Canvas PBR Assets, Endless Tower, Progression & Adventure Systems -->
   <script src="textures.js"></script>
   <script src="endless_tower.js"></script>
+  <script src="progression_system.js"></script>
+  <script src="adventure_systems.js"></script>
 
   <script>
     /* ==========================================================================
@@ -1629,47 +2114,157 @@
         osc.stop(now + 0.4);
       }
 
+      playDash() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.14);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      }
+
+      playDoubleJump() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(420, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.16);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      playLever() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        [240, 360, 540, 720].forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + idx * 0.06 + 0.16);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.18);
+        });
+      }
+
+      playBossHit() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.28);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.008, now + 0.30);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.32);
+      }
+
+      playBossDefeat() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime;
+        [330, 440, 554.37, 659.25, 880].forEach((f, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.16, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.005, now + idx * 0.09 + 0.32);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.34);
+        });
+      }
+
+      setMusicContext(biomeId, urgentMode) {
+        const key = urgentMode || (`B${biomeId || 1}`);
+        if (this.musicKey === key) return;
+        this.musicKey = key;
+        if (this.bgmTimer) {
+          this.stopBGM();
+          if (this.enabled) this.startBGM();
+        }
+      }
+
       startBGM() {
         if (!this.enabled || this.bgmTimer) return;
         this.init();
-        const bassNotes = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83];
-        const leadNotes = [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440];
-        
+        const THEMES = {
+          B1: { ms: 225, bass: [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83], lead: [440, 0, 523.25, 587.33, 659.25, 587.33, 523.25, 440], wave: 'sine' },
+          B2: { ms: 240, bass: [130.81, 130.81, 146.83, 164.81, 130.81, 110, 146.83, 130.81], lead: [523.25, 659.25, 783.99, 0, 659.25, 587.33, 523.25, 0], wave: 'sine' },
+          B3: { ms: 180, bass: [98, 98, 116.54, 130.81, 98, 98, 146.83, 116.54], lead: [392, 0, 466.16, 523.25, 587.33, 523.25, 466.16, 392], wave: 'triangle' },
+          B4: { ms: 215, bass: [146.83, 146.83, 164.81, 196.0, 146.83, 164.81, 220, 196], lead: [587.33, 0, 659.25, 783.99, 880, 783.99, 659.25, 587.33], wave: 'sine' },
+          B5: { ms: 190, bass: [82.41, 82.41, 98, 110, 82.41, 92.5, 110, 98], lead: [329.63, 0, 392, 440, 493.88, 440, 392, 329.63], wave: 'triangle' },
+          BOSS: { ms: 150, bass: [82.41, 82.41, 98, 82.41, 110, 98, 92.5, 82.41], lead: [329.63, 392, 440, 392, 493.88, 440, 392, 329.63], wave: 'sawtooth' },
+          LAVA: { ms: 160, bass: [98, 110, 98, 130.81, 98, 116.54, 130.81, 146.83], lead: [392, 466.16, 523.25, 0, 587.33, 523.25, 466.16, 392], wave: 'triangle' }
+        };
+        const t = THEMES[this.musicKey || 'B1'] || THEMES.B1;
+
         this.bgmTimer = setInterval(() => {
           if (!this.enabled || !this.ctx || this.ctx.state !== 'running') return;
           const now = this.ctx.currentTime;
           const s = this.step % 8;
-          
-          const bFreq = bassNotes[s];
+
+          const bFreq = t.bass[s];
           if (bFreq > 0) {
             const bOsc = this.ctx.createOscillator();
             const bGain = this.ctx.createGain();
             bOsc.type = 'triangle';
             bOsc.frequency.setValueAtTime(bFreq, now);
-            bGain.gain.setValueAtTime(0.1, now);
-            bGain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+            bGain.gain.setValueAtTime(0.09, now);
+            bGain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
             bOsc.connect(bGain);
             bGain.connect(this.ctx.destination);
             bOsc.start(now);
-            bOsc.stop(now + 0.17);
+            bOsc.stop(now + 0.16);
           }
 
-          const lFreq = leadNotes[s];
-          if (lFreq > 0 && (s === 0 || s === 2 || s === 4 || s === 6)) {
+          const lFreq = t.lead[s];
+          if (lFreq > 0 && (s === 0 || s === 2 || s === 4 || s === 6 || this.musicKey === 'BOSS')) {
             const lOsc = this.ctx.createOscillator();
             const lGain = this.ctx.createGain();
-            lOsc.type = 'sine';
+            lOsc.type = t.wave;
             lOsc.frequency.setValueAtTime(lFreq, now);
-            lGain.gain.setValueAtTime(0.06, now);
-            lGain.gain.exponentialRampToValueAtTime(0.005, now + 0.13);
+            lGain.gain.setValueAtTime(this.musicKey === 'BOSS' ? 0.045 : 0.055, now);
+            lGain.gain.exponentialRampToValueAtTime(0.005, now + 0.12);
             lOsc.connect(lGain);
             lGain.connect(this.ctx.destination);
             lOsc.start(now);
-            lOsc.stop(now + 0.15);
+            lOsc.stop(now + 0.14);
           }
 
           this.step++;
-        }, 200);
+        }, t.ms);
       }
 
       stopBGM() {
@@ -2166,6 +2761,21 @@
     const elPillShield = document.getElementById('pill-shield');
     const elPillShieldTime = document.getElementById('pill-shield-time');
     const elPillShieldBar = document.getElementById('pill-shield-bar');
+    const elPillMagnet = document.getElementById('pill-magnet');
+    const elPillMagnetTime = document.getElementById('pill-magnet-time');
+    const elPillMagnetBar = document.getElementById('pill-magnet-bar');
+    const elPillDjump = document.getElementById('pill-djump');
+    const elPillDjumpTime = document.getElementById('pill-djump-time');
+    const elPillDjumpBar = document.getElementById('pill-djump-bar');
+    const elPillKey = document.getElementById('pill-key');
+    const elBossHud = document.getElementById('boss-hud');
+    const elBossName = document.getElementById('boss-hud-name');
+    const elBossPhase = document.getElementById('boss-hud-phase');
+    const elBossBar = document.getElementById('boss-hud-bar');
+    const elBossHint = document.getElementById('boss-hud-hint');
+    const elLavaHud = document.getElementById('lava-hud');
+    const elLavaDist = document.getElementById('lava-hud-dist');
+    const elDashCooldown = document.getElementById('dash-cooldown');
     const elSceneTrans = document.getElementById('scene-transition');
     const elTransKicker = document.getElementById('trans-kicker');
     const elTransTitle = document.getElementById('trans-title');
@@ -2175,10 +2785,15 @@
 
     const menuMain = document.getElementById('menu-main');
     const menuLevels = document.getElementById('menu-levels');
+    const menuMap = document.getElementById('menu-map');
+    const menuShop = document.getElementById('menu-shop');
+    const menuMissions = document.getElementById('menu-missions');
     const menuInstructions = document.getElementById('menu-instructions');
     const menuPause = document.getElementById('menu-pause');
     const menuGameOver = document.getElementById('menu-gameover');
     const menuVictory = document.getElementById('menu-victory');
+    let activePlayMode = 'ADVENTURE'; // 'ADVENTURE' | 'LAVA_RUSH' | 'ENDLESS'
+    let _lastAdvState = { lava: { active: false, distance: 99, danger: false }, boss: { visible: false } };
 
     // =========================================================================
     // CINEMATIC SCENE & PORTAL TRANSITION CHOREOGRAPHY
@@ -2242,6 +2857,10 @@
       const elPotionHud = document.getElementById('potion-hud');
       if (elPotionHud) {
         elPotionHud.style.visibility = showGameplayUI ? 'visible' : 'hidden';
+      }
+      if (!showGameplayUI) {
+        if (elBossHud) elBossHud.classList.remove('active');
+        if (elLavaHud) elLavaHud.classList.remove('active');
       }
     }
 
@@ -2333,10 +2952,16 @@
         _sharedDustGeo = new THREE.SphereGeometry(0.075, 5, 4);
         _sharedDustGeo.userData = { shared: true };
       }
+      const customTrailHex = (window.GameProgression && GameProgression.getPlayerStats)
+        ? GameProgression.getPlayerStats().trailHex
+        : null;
+      const dustColor = (customTrailHex && customTrailHex !== 0xe2e8f0)
+        ? customTrailHex
+        : (isIce ? 0xbae6fd : 0xe2e8f0);
       const dustMat = new THREE.MeshBasicMaterial({
-        color: isIce ? 0xbae6fd : 0xe2e8f0,
+        color: dustColor,
         transparent: true,
-        opacity: isIce ? 0.68 : 0.50
+        opacity: isIce ? 0.68 : 0.60
       });
       if (particles.length > 22) {
         const old = particles.shift();
@@ -2631,6 +3256,18 @@
       satchel.add(packClasp);
       torsoGroup.add(satchel);
 
+      // Flowing Cosmetic / Hero Cape (toggled by Knight, Wizard, or bought Cape)
+      const capeMat = new THREE.MeshStandardMaterial({
+        color: 0xeab308,
+        roughness: 0.68,
+        side: THREE.DoubleSide
+      });
+      const capeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.62, 1, 2), capeMat);
+      capeMesh.position.set(0, 0.46, -0.25);
+      capeMesh.rotation.x = 0.24;
+      capeMesh.visible = false;
+      torsoGroup.add(capeMesh);
+
       // 2. Sculpted Head & Organic Explorer Hat
       const headGroup = new THREE.Group();
       headGroup.position.set(0, 0.86, 0);
@@ -2726,6 +3363,10 @@
       feather.position.set(-0.26, 0.14, -0.04);
       feather.rotation.set(-0.25, 0.2, 0.42);
       hatGroup.add(feather);
+
+      const defaultHatParts = [hatBrim, hatCrown, hatBand, feather];
+      const customHatGroup = new THREE.Group();
+      hatGroup.add(customHatGroup);
 
       // 3. Articulated 2-Segment Arms (Upper Sleeve + Elbow + Forearm Bracer + Sculpted Glove Hand)
       function buildArticulatedArm(side) {
@@ -2834,7 +3475,16 @@
         shieldAura: shieldAuraGroup,
         shieldDomeMat,
         shieldRing1,
-        shieldRing2
+        shieldRing2,
+        tunicMat,
+        pantMat,
+        hatMat,
+        scarfMat,
+        leatherMat,
+        featherMat,
+        defaultHatParts,
+        customHatGroup,
+        capeMesh
       };
 
       playerGroup.traverse(child => {
@@ -2910,7 +3560,18 @@
       let tLLegX = 0, tRLegX = 0, tLShinX = 0.08, tRShinX = 0.08;
       let tHeadX = 0, tHeadY = 0, tHatX = -0.08;
 
-      if (player.collectTimer > 0) {
+      if (heroRig.capeMesh && heroRig.capeMesh.visible) {
+        const capeWave = 0.22 + Math.min(0.45, speedMag * 0.08) + Math.sin(player.animTimer * 8.5) * 0.08;
+        heroRig.capeMesh.rotation.x = capeWave;
+      }
+
+      if (player.celebrateTimer > 0) {
+        player.celebrateTimer -= dt;
+        tLArmX = -2.65; tRArmX = -2.65;
+        tLArmZ = 0.55; tRArmZ = -0.55;
+        tHeadX = -0.22;
+        heroRig.bodyRig.rotation.y += 10.5 * dt;
+      } else if (player.collectTimer > 0) {
         player.collectTimer -= dt;
         tLArmX = -2.35; tRArmX = -2.35;
         tLArmZ = 0.42; tRArmZ = -0.42;
@@ -3056,8 +3717,9 @@
       shockwaves = [];
       towerExtras = [];
 
-      // 2. Bersihkan modul Endless Tower
+      // 2. Bersihkan modul Endless Tower & Adventure Systems (Boss, Lava, Puzzles, Weather)
       if (window.EndlessTower) EndlessTower.clear(scene, cleanupMesh);
+      if (window.AdventureSystems) AdventureSystems.clear(scene);
 
       // 3. Bersihkan partikel
       particles.forEach(pt => { if (pt.mesh) scene.remove(pt.mesh); cleanupMesh(pt.mesh); });
@@ -3069,12 +3731,34 @@
        ========================================================================== */
     function onPotionCollected(type, wx, wy, wz) {
       player.collectTimer = 0.55;
+      const stats = (window.GameProgression && GameProgression.getPlayerStats) ? GameProgression.getPlayerStats() : {
+        shieldDuration: 30.0, magnetDuration: 20.0, doubleJumpDuration: 20.0
+      };
       if (type === 'SHIELD') {
-        player.shieldTimer = 30.0;
+        const dur = Math.round(stats.shieldDuration || 30.0);
+        player.shieldTimer = dur;
+        player.shieldMaxDur = dur;
         sound.playPotion('SHIELD');
         spawnParticleBurst(wx, wy + 0.3, wz, 0xfacc15, 16, 3.2);
-        spawnFloatingText(wx, wy + 1.0, wz, 'KEBAL SEMUA JEBAKAN 30s!', '#fde047');
-        showChestToast('PERISAI KEBAL JEBAKAN AKTIF (30 DETIK)!');
+        spawnFloatingText(wx, wy + 1.0, wz, `KEBAL JEBAKAN ${dur}s!`, '#fde047');
+        showChestToast(`PERISAI KEBAL JEBAKAN AKTIF (${dur} DETIK)!`);
+      } else if (type === 'MAGNET') {
+        const dur = Math.round(stats.magnetDuration || 20.0);
+        player.magnetTimer = dur;
+        player.magnetMaxDur = dur;
+        sound.playPotion('SHIELD');
+        spawnParticleBurst(wx, wy + 0.3, wz, 0x8b5cf6, 16, 3.2);
+        spawnFloatingText(wx, wy + 1.0, wz, `MAGNET KOIN ${dur}s!`, '#c4b5fd');
+        showChestToast(`RAMUAN MAGNET KOIN AKTIF (${dur} DETIK)!`);
+      } else if (type === 'DOUBLE_JUMP') {
+        const dur = Math.round(stats.doubleJumpDuration || 20.0);
+        player.doubleJumpTimer = dur;
+        player.doubleJumpMaxDur = dur;
+        player.airJumpsLeft = 1;
+        sound.playDoubleJump();
+        spawnParticleBurst(wx, wy + 0.3, wz, 0x10b981, 16, 3.2);
+        spawnFloatingText(wx, wy + 1.0, wz, `LOMPAT GANDA ${dur}s!`, '#6ee7b7');
+        showChestToast(`RAMUAN LOMPAT GANDA AKTIF (${dur} DETIK)!`);
       } else if (type === 'HP') {
         sound.playPotion('HP');
         spawnParticleBurst(wx, wy + 0.3, wz, 0xf43f5e, 16, 3.2);
@@ -3096,6 +3780,56 @@
       if (isTransitioning || !isGameRunning) return;
       sound.playPortalWarp();
       player.score += 2000;
+      player.celebrateTimer = 1.2;
+
+      // Mode Petualangan: completing a Kingdom awards stars, unlocks next Kingdom & shows Victory screen!
+      if (activePlayMode === 'ADVENTURE' && window.GameProgression) {
+        const kid = currentLevel ? currentLevel.id : 1;
+        const coinsThis = GameProgression.runStats.coinsThisTower || player.coins || 0;
+        const hitsThis = GameProgression.runStats.hitsTakenThisTower || 0;
+        const res = GameProgression.completeKingdom(kid, coinsThis, gameTime, hitsThis);
+        GameProgression.addGold(40);
+        player.coins += 40;
+
+        isGameRunning = false;
+        isPaused = false;
+        syncPlayfieldVisibility(false);
+
+        const kObj = GameProgression.getKingdomById(kid);
+        const starStr = '★'.repeat(res.stars) + '☆'.repeat(3 - res.stars);
+        const elVicStars = document.getElementById('victory-stars');
+        const elVicSub = document.getElementById('vic-sub');
+        const elVicScore = document.getElementById('vic-score');
+        const elVicCoins = document.getElementById('vic-coins');
+        const elVicBonus = document.getElementById('vic-time-bonus');
+        const elVicTime = document.getElementById('vic-time');
+        if (elVicStars) elVicStars.textContent = starStr;
+        if (elVicSub) {
+          elVicSub.textContent = res.unlockedNew
+            ? `Kerajaan ${kObj.name} ditaklukkan! Wilayah baru terbuka: ${res.unlockedNew.name}!`
+            : `Kerajaan ${kObj.name} selesai! +40 Koin hadiah ekspedisi!`;
+        }
+        if (elVicScore) elVicScore.textContent = player.score.toLocaleString();
+        if (elVicCoins) elVicCoins.textContent = `+${player.coins} 🪙`;
+        if (elVicBonus) elVicBonus.textContent = '+2000';
+        if (elVicTime) elVicTime.textContent = elTimer ? elTimer.textContent : '00:00';
+
+        if (res.unlockedNew) {
+          GameProgression.data.selectedKingdomId = res.unlockedNew.id;
+          GameProgression.save();
+        }
+        syncMainMenuMeta();
+        menuVictory.classList.add('active');
+        return;
+      }
+
+      // Endless & Lava Rush: seamless portal transition into the next higher tower!
+      if (window.GameProgression) {
+        GameProgression.recordEvent('TOWER_CLEAR', 1);
+        GameProgression.recordModeScore(activePlayMode, player.highestFloor || 15, player.score || 0);
+        GameProgression.resetTowerStats();
+      }
+
       const targetLevel = LEVELS.find(l => l.id === nextBiome.id) || LEVELS[(nextTowerNum - 1) % LEVELS.length];
       const nextNum = nextTowerNum || ((player.towerNumber || 1) + 1);
       const floorsPer = (window.EndlessTower && EndlessTower.floorsPerTower) ? EndlessTower.floorsPerTower : 15;
@@ -3140,7 +3874,9 @@
         spawnParticleBurst, spawnFloatingText, showChestToast, showCheckpointToast,
         handleTrapDamage, normalizeAngle, angularDistance,
         onPotionCollected, enterNextTowerPortal,
-        isPlayerTrapImmune: () => (player.invulnerableTimer > 0 || player.shieldTimer > 0),
+        isPortalLocked: () => (window.AdventureSystems && AdventureSystems.isPortalLocked()),
+        showPortalLockedHint: () => showChestToast('⚔️ KALAHKAN BOSS PUNCAK DULU UNTUK MEMBUKA PORTAL!'),
+        isPlayerTrapImmune: () => (player.invulnerableTimer > 0 || player.shieldTimer > 0 || player.dashTimer > 0),
         getGraphicsQuality: () => graphicsQuality
       };
     }
@@ -3159,6 +3895,39 @@
       }
 
       resetPlayer(preserveRun);
+
+      // Initialize Boss Battles, Rising Lava, Mini-Puzzles, Per-Area Weather & Live 3D Cosmetics
+      const biomeId = currentLevel ? currentLevel.id : 1;
+      const kData = (window.GameProgression && GameProgression.getKingdomById) ? GameProgression.getKingdomById(biomeId) : null;
+      const weatherType = kData ? kData.weatherType : 'LEAVES';
+      const floorsPer = (window.EndlessTower && EndlessTower.floorsPerTower) ? EndlessTower.floorsPerTower : 15;
+      const summitY = (window.EndlessTower && EndlessTower.portal) ? EndlessTower.portal.y : ((floorsPer - 1) * 1.90 + 0.17);
+      const portalAngle = (window.EndlessTower && EndlessTower.portal) ? EndlessTower.portal.angle : 0;
+
+      if (window.AdventureSystems) {
+        AdventureSystems.initForTower({
+          scene,
+          platforms,
+          mode: activePlayMode,
+          biomeId,
+          towerNum: player.towerNumber || 1,
+          weatherType,
+          quality: graphicsQuality === 'HIGH' ? 'high' : 'medium',
+          walkRadius: towerRadius + 0.6,
+          towerRadius,
+          stepY: 1.90,
+          summitY,
+          portalAngle
+        });
+        if (window.GameProgression) {
+          AdventureSystems.applyCharacterVisuals(heroRig, GameProgression.data, GameProgression);
+        }
+      }
+
+      if (sound && sound.setMusicContext) {
+        sound.setMusicContext(biomeId, activePlayMode === 'LAVA_RUSH' ? 'LAVA' : null);
+      }
+
       cameraState.anchorY = 0.17;
       cameraState.currentY = 3.67;
       cameraState.lookTargetY = 1.45;
@@ -3836,14 +4605,23 @@
       player.activeWindDir = 0;
       player.squash = 1.0;
       player.collectTimer = 0;
+      player.celebrateTimer = 0;
       player.animTimer = 0;
       player.runCycle = 0;
       player.coyoteTimer = 0;
       player.jumpBufferTimer = 0;
+      player.dashTimer = 0;
+      player.dashCooldown = 0;
+      player.dashDir = 1;
+      player.recentSmashTimer = 0;
+      player.hasGoldKey = false;
+
+      const pStats = (window.GameProgression && GameProgression.getPlayerStats) ? GameProgression.getPlayerStats() : null;
+      player.airJumpsLeft = (pStats && pStats.hasPermanentDoubleJump) ? 1 : 0;
 
       if (!preserveRun) {
-        player.lives = 3;
-        player.maxLives = 3;
+        player.lives = pStats ? pStats.startLives : 3;
+        player.maxLives = pStats ? pStats.maxLives : 3;
         player.score = 0;
         player.coins = 0;
         player.chestsFound = 0;
@@ -3852,6 +4630,11 @@
         player.towerNumber = 1;
         player.totalFloorOffset = 0;
         player.shieldTimer = 0;
+        player.shieldMaxDur = 30.0;
+        player.magnetTimer = 0;
+        player.magnetMaxDur = 20.0;
+        player.doubleJumpTimer = 0;
+        player.doubleJumpMaxDur = 20.0;
         gameTime = 0;
       }
 
@@ -4028,7 +4811,7 @@
         elTimer.textContent = timerText;
       }
 
-      // Active Potion Countdown Pill (dirty-checked)
+      // Active Potion & Gold Key Pills (dirty-checked)
       if (elPillShield) {
         const shieldOn = player.shieldTimer > 0;
         if (_hudCache.shieldActive !== shieldOn) {
@@ -4041,10 +4824,109 @@
             _hudCache.shieldTime = secText;
             elPillShieldTime.textContent = secText;
           }
-          const barPct = `${Math.round(Math.min(100, (player.shieldTimer / 30.0) * 100))}%`;
+          const barPct = `${Math.round(Math.min(100, (player.shieldTimer / (player.shieldMaxDur || 30.0)) * 100))}%`;
           if (elPillShieldBar && _hudCache.shieldBar !== barPct) {
             _hudCache.shieldBar = barPct;
             elPillShieldBar.style.width = barPct;
+          }
+        }
+      }
+
+      if (elPillMagnet) {
+        const magOn = (player.magnetTimer || 0) > 0;
+        if (_hudCache.magActive !== magOn) {
+          _hudCache.magActive = magOn;
+          elPillMagnet.classList.toggle('active', magOn);
+        }
+        if (magOn) {
+          const secText = `${Math.ceil(player.magnetTimer)}s`;
+          if (elPillMagnetTime && _hudCache.magTime !== secText) {
+            _hudCache.magTime = secText;
+            elPillMagnetTime.textContent = secText;
+          }
+          const barPct = `${Math.round(Math.min(100, (player.magnetTimer / (player.magnetMaxDur || 20.0)) * 100))}%`;
+          if (elPillMagnetBar && _hudCache.magBar !== barPct) {
+            _hudCache.magBar = barPct;
+            elPillMagnetBar.style.width = barPct;
+          }
+        }
+      }
+
+      if (elPillDjump) {
+        const djOn = (player.doubleJumpTimer || 0) > 0;
+        if (_hudCache.djActive !== djOn) {
+          _hudCache.djActive = djOn;
+          elPillDjump.classList.toggle('active', djOn);
+        }
+        if (djOn) {
+          const secText = `${Math.ceil(player.doubleJumpTimer)}s`;
+          if (elPillDjumpTime && _hudCache.djTime !== secText) {
+            _hudCache.djTime = secText;
+            elPillDjumpTime.textContent = secText;
+          }
+          const barPct = `${Math.round(Math.min(100, (player.doubleJumpTimer / (player.doubleJumpMaxDur || 20.0)) * 100))}%`;
+          if (elPillDjumpBar && _hudCache.djBar !== barPct) {
+            _hudCache.djBar = barPct;
+            elPillDjumpBar.style.width = barPct;
+          }
+        }
+      }
+
+      if (elPillKey) {
+        const hasKey = !!player.hasGoldKey;
+        if (_hudCache.hasKey !== hasKey) {
+          _hudCache.hasKey = hasKey;
+          elPillKey.classList.toggle('active', hasKey);
+        }
+      }
+
+      // Boss HP HUD Bar (dirty-checked)
+      if (elBossHud && _lastAdvState && _lastAdvState.boss) {
+        const bs = _lastAdvState.boss;
+        const showB = !!(bs.visible && isGameRunning);
+        if (_hudCache.bossVis !== showB) {
+          _hudCache.bossVis = showB;
+          elBossHud.classList.toggle('active', showB);
+        }
+        if (showB) {
+          if (elBossName && _hudCache.bossName !== bs.name) {
+            _hudCache.bossName = bs.name;
+            elBossName.textContent = bs.name.toUpperCase();
+          }
+          const phTxt = `FASE ${bs.phase} • HP ${bs.hp}/${bs.maxHp}`;
+          if (elBossPhase && _hudCache.bossPhase !== phTxt) {
+            _hudCache.bossPhase = phTxt;
+            elBossPhase.textContent = phTxt;
+          }
+          const hpPct = `${Math.round((bs.hp / Math.max(1, bs.maxHp)) * 100)}%`;
+          if (elBossBar && _hudCache.bossBar !== hpPct) {
+            _hudCache.bossBar = hpPct;
+            elBossBar.style.width = hpPct;
+          }
+          if (elBossHint && _hudCache.bossVuln !== bs.vulnerable) {
+            _hudCache.bossVuln = bs.vulnerable;
+            elBossHint.classList.toggle('active', bs.vulnerable);
+          }
+        }
+      }
+
+      // Rising Lava Distance HUD (dirty-checked)
+      if (elLavaHud && _lastAdvState && _lastAdvState.lava) {
+        const lv = _lastAdvState.lava;
+        const showL = !!(lv.active && isGameRunning);
+        if (_hudCache.lavaVis !== showL) {
+          _hudCache.lavaVis = showL;
+          elLavaHud.classList.toggle('active', showL);
+        }
+        if (showL) {
+          const distStr = `${lv.distance.toFixed(1)}m`;
+          if (elLavaDist && _hudCache.lavaDist !== distStr) {
+            _hudCache.lavaDist = distStr;
+            elLavaDist.textContent = distStr;
+          }
+          if (_hudCache.lavaDanger !== lv.danger) {
+            _hudCache.lavaDanger = lv.danger;
+            elLavaHud.classList.toggle('danger', lv.danger);
           }
         }
       }
@@ -5914,12 +6796,22 @@
     function startTowerClimbMode(useTransition = true) {
       if (isTransitioning) return;
       currentGameMode = 'TOWER_CLIMB';
+      if (window.GameProgression) {
+        GameProgression.resetRunStats();
+        if (activePlayMode === 'ADVENTURE') {
+          const kId = GameProgression.data.selectedKingdomId || 1;
+          currentLevel = LEVELS.find(l => l.id === kId) || LEVELS[0];
+        }
+      }
       sound.init();
       sound.startBGM();
 
       const beginRun = () => {
         menuMain.classList.remove('active');
         menuLevels.classList.remove('active');
+        if (menuMap) menuMap.classList.remove('active');
+        if (menuShop) menuShop.classList.remove('active');
+        if (menuMissions) menuMissions.classList.remove('active');
         menuInstructions.classList.remove('active');
         menuPause.classList.remove('active');
         menuGameOver.classList.remove('active');
@@ -5936,13 +6828,22 @@
         if (clock) clock.start();
       };
 
+      const modeKicker = activePlayMode === 'LAVA_RUSH'
+        ? 'MODE LAVA NAIK • BERTAHAN HIDUP'
+        : (activePlayMode === 'ENDLESS' ? 'MODE TANPA AKHIR • REKOR MENARA' : 'MODE PETUALANGAN • EKSPEDISI');
+      const modeSub = activePlayMode === 'LAVA_RUSH'
+        ? 'Lava panas terus naik dari dasar menara! Panjat cepat tanpa ragu!'
+        : (activePlayMode === 'ENDLESS'
+          ? 'Daki menara tanpa batas! Boss Penjaga muncul tiap 3 menara!'
+          : 'Kalahkan Boss Puncak di Lantai 15 untuk membuka Kerajaan berikutnya!');
+
       if (useTransition) {
         SceneTransition.play(
           {
             mode: 'curtain',
-            kicker: 'EKSPEDISI MENARA 1',
+            kicker: modeKicker,
             title: (currentLevel ? currentLevel.name : 'MENARA PURBA').toUpperCase(),
-            sub: 'Capai Lantai 15 untuk membuka Portal ke Menara Berikutnya',
+            sub: modeSub,
             holdMs: 360
           },
           beginRun
@@ -5958,13 +6859,30 @@
     function updateGame(dt) {
       if (!isGameRunning || isPaused) return;
 
-      // Active Potion Timer (Trap Immunity Shield 30s)
+      // Active Potion Timers (Shield, Coin Magnet, Double Jump)
       if (player.shieldTimer > 0) {
         player.shieldTimer -= dt;
         if (player.shieldTimer <= 0) {
           player.shieldTimer = 0;
           showChestToast('PERISAI KEBAL JEBAKAN BERAKHIR');
         }
+      }
+      if (player.magnetTimer > 0) {
+        player.magnetTimer -= dt;
+        if (player.magnetTimer <= 0) {
+          player.magnetTimer = 0;
+          showChestToast('MAGNET KOIN BERAKHIR');
+        }
+      }
+      if (player.doubleJumpTimer > 0) {
+        player.doubleJumpTimer -= dt;
+        if (player.doubleJumpTimer <= 0) {
+          player.doubleJumpTimer = 0;
+          showChestToast('RAMUAN LOMPAT GANDA BERAKHIR');
+        }
+      }
+      if (player.recentSmashTimer > 0) {
+        player.recentSmashTimer = Math.max(0, player.recentSmashTimer - dt);
       }
 
       if (player.smashCooldown > 0) {
@@ -5974,6 +6892,21 @@
       if (_hudCache.smashPct !== smashPctStr) {
         _hudCache.smashPct = smashPctStr;
         elSmashCooldown.style.height = smashPctStr;
+      }
+
+      // Active Skill: Air Dash Cooldown & Timer
+      if (player.dashCooldown > 0) {
+        player.dashCooldown = Math.max(0, player.dashCooldown - dt);
+      }
+      if (elDashCooldown) {
+        const dashPctStr = player.dashCooldown > 0 ? `${Math.round((player.dashCooldown / 3.2) * 100)}%` : '0%';
+        if (_hudCache.dashPct !== dashPctStr) {
+          _hudCache.dashPct = dashPctStr;
+          elDashCooldown.style.height = dashPctStr;
+        }
+      }
+      if (player.dashTimer > 0) {
+        player.dashTimer = Math.max(0, player.dashTimer - dt);
       }
 
       if (player.invulnerableTimer > 0) {
@@ -5988,23 +6921,29 @@
         playerMesh.visible = true;
       }
 
-      // 1. Calm, Controllable Horizontal Steering Physics (Slowed & Tamed Ice!)
+      // 1. Calm, Controllable Horizontal Steering Physics + Air Dash Burst!
       const levelSpeedScale = currentLevel ? Math.min(1.08, 0.96 + ((currentLevel.speed || 1.0) - 1.0) * 0.25) : 1.0;
       const maxSteerSpeed = 1.16 * levelSpeedScale;
       const desiredAngularInput = -player.steer; // Left (+dθ), right (-dθ)
 
-      const targetSteerVel = desiredAngularInput * maxSteerSpeed * (player.onIce ? 0.90 : 1.0);
-      const isReversing = (targetSteerVel !== 0 && player.angularVel !== 0 && Math.sign(targetSteerVel) !== Math.sign(player.angularVel));
-      let steerRate;
-      if (player.onIce) {
-        // Gentle frosty glide — controllable and never slides wildly off platforms
-        steerRate = desiredAngularInput === 0 ? 7.2 : (isReversing ? 13.0 : 10.5);
+      if (player.dashTimer > 0) {
+        player.angularVel = (player.dashDir || 1) * 2.85;
+        const dx = (towerRadius + 0.6) * Math.cos(player.angle);
+        const dz = (towerRadius + 0.6) * Math.sin(player.angle);
+        if (Math.random() > 0.35) spawnParticleBurst(dx, player.y + 0.55, dz, 0x7dd3fc, 2, 1.4);
       } else {
-        steerRate = desiredAngularInput === 0 ? 15.0 : (isReversing ? 22.0 : 16.0);
+        const targetSteerVel = desiredAngularInput * maxSteerSpeed * (player.onIce ? 0.90 : 1.0);
+        const isReversing = (targetSteerVel !== 0 && player.angularVel !== 0 && Math.sign(targetSteerVel) !== Math.sign(player.angularVel));
+        let steerRate;
+        if (player.onIce) {
+          steerRate = desiredAngularInput === 0 ? 7.2 : (isReversing ? 13.0 : 10.5);
+        } else {
+          steerRate = desiredAngularInput === 0 ? 15.0 : (isReversing ? 22.0 : 16.0);
+        }
+        const steerDamp = 1 - Math.exp(-steerRate * dt);
+        player.angularVel += (targetSteerVel - player.angularVel) * steerDamp;
+        if (Math.abs(player.angularVel) < 0.015 && desiredAngularInput === 0) player.angularVel = 0;
       }
-      const steerDamp = 1 - Math.exp(-steerRate * dt);
-      player.angularVel += (targetSteerVel - player.angularVel) * steerDamp;
-      if (Math.abs(player.angularVel) < 0.015 && desiredAngularInput === 0) player.angularVel = 0;
       if (desiredAngularInput !== 0) {
         player.lastMoveDir = desiredAngularInput > 0 ? 1 : -1;
       } else if (Math.abs(player.angularVel) > 0.12) {
@@ -6153,14 +7092,18 @@
       });
 
       // Helper: Launch super high from Green Trampoline (BOUNCE) pad!
+      const pStatsNow = (window.GameProgression && GameProgression.getPlayerStats) ? GameProgression.getPlayerStats() : null;
+      const hasDoubleJumpAvail = !!((pStatsNow && pStatsNow.hasPermanentDoubleJump) || (player.doubleJumpTimer > 0));
+
       const triggerBouncePadLaunch = (plat) => {
         const platTop = plat.y + 0.17;
         player.y = platTop + 0.05;
         player.prevY = platTop;
         player.lastGroundedY = platTop;
-        player.vy = 22.0;
+        player.vy = pStatsNow ? pStatsNow.bounceVelocity : 22.0;
         player.isGrounded = false;
         player.isBouncing = true;
+        player.airJumpsLeft = hasDoubleJumpAvail ? 1 : 0;
         player.groundPlatformId = null;
         player.isSmashing = false;
         player.coyoteTimer = 0;
@@ -6168,6 +7111,7 @@
         player.jumpCooldown = 0.08;
         player.squash = 1.48;
         sound.playBouncePad();
+        if (window.GameProgression) GameProgression.recordEvent('BOUNCE', 1);
         const bx = playerRadius * Math.cos(player.angle);
         const bz = playerRadius * Math.sin(player.angle);
         spawnParticleBurst(bx, platTop + 0.1, bz, 0x10b981, 10, 3.2);
@@ -6177,6 +7121,7 @@
 
       // Check if grounded character is still supported by current platform or ground
       if (player.isGrounded) {
+        player.airJumpsLeft = hasDoubleJumpAvail ? 1 : 0;
         let supported = false;
         let supportingPlat = null;
         if (player.y <= 0.20) {
@@ -6220,7 +7165,6 @@
         if (player.isGrounded) {
           player.onIce = !!(supported && supportingPlat && supportingPlat.type === 'ICE');
           if (!supported) {
-            // Walked off the edge! Start falling, grant generous coyote time
             player.isGrounded = false;
             player.groundPlatformId = null;
             player.onIce = false;
@@ -6238,21 +7182,37 @@
       if (player.coyoteTimer > 0) player.coyoteTimer -= dt;
       if (player.jumpCooldown > 0) player.jumpCooldown -= dt;
 
-      // Execute buffered manual jump if eligible
-      if (player.jumpBufferTimer > 0 && (player.isGrounded || player.coyoteTimer > 0) && player.jumpCooldown <= 0) {
-        player.vy = 14.8;
-        player.isGrounded = false;
-        player.isBouncing = false;
-        player.groundPlatformId = null;
-        player.coyoteTimer = 0;
-        player.jumpBufferTimer = 0;
-        player.jumpCooldown = 0.10;
-        player.squash = 0.80;
-        sound.playJump();
+      // Execute buffered manual jump (or Mid-Air Double Jump for Ninja / Double Jump Potion!)
+      if (player.jumpBufferTimer > 0 && player.jumpCooldown <= 0) {
+        if (player.isGrounded || player.coyoteTimer > 0) {
+          player.vy = pStatsNow ? pStatsNow.jumpVelocity : 14.8;
+          player.isGrounded = false;
+          player.isBouncing = false;
+          player.airJumpsLeft = hasDoubleJumpAvail ? 1 : 0;
+          player.groundPlatformId = null;
+          player.coyoteTimer = 0;
+          player.jumpBufferTimer = 0;
+          player.jumpCooldown = 0.12;
+          player.squash = 0.80;
+          sound.playJump();
 
-        const px = playerRadius * Math.cos(player.angle);
-        const pz = playerRadius * Math.sin(player.angle);
-        spawnParticleBurst(px, player.y, pz, 0x94a3b8, 5, 1.8);
+          const px = playerRadius * Math.cos(player.angle);
+          const pz = playerRadius * Math.sin(player.angle);
+          spawnParticleBurst(px, player.y, pz, 0x94a3b8, 5, 1.8);
+        } else if (hasDoubleJumpAvail && player.airJumpsLeft > 0) {
+          player.vy = (pStatsNow ? pStatsNow.jumpVelocity : 14.8) * 0.94;
+          player.airJumpsLeft -= 1;
+          player.isBouncing = false;
+          player.isSmashing = false;
+          player.jumpBufferTimer = 0;
+          player.jumpCooldown = 0.14;
+          player.squash = 0.78;
+          sound.playDoubleJump();
+          const px = playerRadius * Math.cos(player.angle);
+          const pz = playerRadius * Math.sin(player.angle);
+          spawnParticleBurst(px, player.y, pz, 0x34d399, 10, 2.4);
+          spawnFloatingText(px, player.y + 0.8, pz, '2x LOMPAT!', '#6ee7b7');
+        }
       }
 
       // If in the air (jumping, bouncing, falling, smashing) + responsive variable jump cut (NEVER cuts trampoline bounce!)
@@ -6393,8 +7353,10 @@
             }
 
             if (plat.floor > player.currentFloor) {
+              const deltaF = plat.floor - player.currentFloor;
               player.currentFloor = plat.floor;
               player.score += 50 * player.currentFloor;
+              if (window.GameProgression) GameProgression.recordEvent('FLOOR_CLIMBED', deltaF);
             }
             if (player.currentFloor > player.highestFloor) {
               player.highestFloor = player.currentFloor;
@@ -6470,7 +7432,12 @@
           player.score += 1500;
           player.chestsFound++;
           player.collectTimer = 0.6;
-          showChestToast('PETI GOA DIBUKA! +1500');
+          player.celebrateTimer = 0.75;
+          if (window.GameProgression) {
+            GameProgression.addGold(12);
+            GameProgression.recordEvent('CHEST', 1);
+          }
+          showChestToast('PETI GOA DIBUKA! +12 KOIN');
 
           const px = (towerRadius + 0.15) * Math.cos(ch.angle);
           const pz = (towerRadius + 0.15) * Math.sin(ch.angle);
@@ -6480,16 +7447,34 @@
         }
       });
 
-      // Check Collectibles Collision (Coins & Gems with continuous swept collision & single-claim guarantee)
+      // Check Collectibles Collision (Coins & Gems + Magnet Pull + Persistent Coin Banking)
       const pPrevNorm = normalizeAngle(player.prevAngle !== undefined ? player.prevAngle : player.angle);
       const playerBottom = Math.min(player.prevY !== undefined ? player.prevY : player.y, player.y);
       const playerTop = Math.max(player.prevY !== undefined ? player.prevY : player.y, player.y) + 1.35;
+      const activeMagnetRadius = (player.magnetTimer > 0 ? 5.2 : 0) + (pStatsNow ? (pStatsNow.baseMagnetRadius || 0) : 0);
+      const coinScoreMult = pStatsNow ? (pStatsNow.coinScoreMult || 1.0) : 1.0;
 
       for (let i = treasures.length - 1; i >= 0; i--) {
         const tr = treasures[i];
         if (!tr || tr.collected || tr.active === false) {
           treasures.splice(i, 1);
           continue;
+        }
+
+        // Smooth Coin Magnet pull when Magnet Potion, Upgrade, or Wizard passive is active!
+        if (activeMagnetRadius > 0) {
+          const daMag = angularDistance(normalizeAngle(tr.angle), playerAngleNorm);
+          const dyMag = (player.y + 0.75) - (tr.baseY !== undefined ? tr.baseY : tr.y);
+          const arcDist = Math.abs(daMag) * playerRadius;
+          if (arcDist < activeMagnetRadius && Math.abs(dyMag) < activeMagnetRadius * 0.85) {
+            const pullStep = Math.min(1.0, dt * 8.5);
+            tr.angle += daMag * pullStep;
+            const curY = (tr.baseY !== undefined ? tr.baseY : tr.y) + dyMag * pullStep;
+            tr.y = curY;
+            tr.baseY = curY;
+            if (tr.mesh) tr.mesh.rotation.y = -tr.angle;
+            if (tr.coinMesh) tr.coinMesh.position.y = curY;
+          }
         }
 
         // Idle visual animation: rotation & gentle floating bob
@@ -6527,15 +7512,19 @@
           }
           if (tr.coinMesh) tr.coinMesh.visible = false;
 
-          // STEP 3: Tambahkan skor dan koin tepat satu kali
+          // STEP 3: Tambahkan skor dan koin tepat satu kali (plus bank permanen ke Toko Kemah)
           player.collectTimer = (tr.type === 'COIN' ? 0.35 : 0.5);
           if (tr.type === 'COIN') {
+            const pts = Math.round((tr.points || 100) * coinScoreMult);
             player.coins = (player.coins || 0) + 1;
-            player.score = (player.score || 0) + (tr.points || 100);
+            player.score = (player.score || 0) + pts;
+            if (window.GameProgression) GameProgression.addGold(1);
             sound.playCoin();
           } else {
+            const pts = Math.round((tr.points || 500) * coinScoreMult);
             player.coins = (player.coins || 0) + 5;
-            player.score = (player.score || 0) + (tr.points || 500);
+            player.score = (player.score || 0) + pts;
+            if (window.GameProgression) GameProgression.addGold(5);
             sound.playGem();
           }
 
@@ -6762,6 +7751,101 @@
         EndlessTower.update(dt, getTowerContext());
       }
 
+      // Update Adventure Systems (Boss Fight, Rising Lava, Mini-Puzzles, Per-Area Weather)
+      if (window.AdventureSystems) {
+        _lastAdvState = AdventureSystems.update(dt, gameTime, {
+          scene,
+          player,
+          platforms,
+          walkRadius: towerRadius + 0.6,
+          hasGoldKey: !!player.hasGoldKey,
+          magnetRadius: activeMagnetRadius,
+          showToast: showChestToast,
+          onGoldKeyCollected: () => {
+            player.hasGoldKey = true;
+            player.collectTimer = 0.6;
+            sound.playGem();
+            spawnParticleBurst(charX, player.y + 0.9, charZ, 0xfacc15, 16, 3.0);
+            spawnFloatingText(charX, player.y + 1.5, charZ, '🔑 KUNCI EMAS!', '#fde047');
+            showChestToast('KUNCI EMAS DIDAPAT! BUKA GOA TERKUNCI DI LANTAI 10!');
+          },
+          onLockedVaultOpened: (ang, vy) => {
+            player.hasGoldKey = false;
+            player.coins += 20;
+            player.score += 2500;
+            player.celebrateTimer = 0.95;
+            sound.playBossDefeat();
+            if (window.GameProgression) {
+              GameProgression.addGold(20);
+              GameProgression.recordEvent('LOCKED_CHEST', 1);
+            }
+            const vx = (towerRadius + 0.4) * Math.cos(ang);
+            const vz = (towerRadius + 0.4) * Math.sin(ang);
+            spawnParticleBurst(vx, vy + 0.8, vz, 0xfacc15, 22, 3.8);
+            spawnFloatingText(vx, vy + 1.5, vz, '🔓 +20 KOIN!', '#fde047');
+            showChestToast('GOA HARTA TERKUNCI TERBUKA! +20 KOIN & +2500 SKOR!');
+          },
+          onLeverActivated: (ang, ly) => {
+            sound.playLever();
+            if (window.GameProgression) GameProgression.recordEvent('LEVER', 1);
+            const lx = (towerRadius + 0.5) * Math.cos(ang);
+            const lz = (towerRadius + 0.5) * Math.sin(ang);
+            spawnParticleBurst(lx, ly + 0.6, lz, 0x38bdf8, 16, 3.0);
+            spawnFloatingText(lx, ly + 1.4, lz, 'JEMBATAN RAHASIA!', '#7dd3fc');
+            showChestToast('TUAS BATU AKTIF! JEMBATAN RAHASIA MUNCUL!');
+          },
+          onSecretGemCollected: (cVal, sVal, pos) => {
+            player.coins += cVal;
+            player.score += sVal;
+            sound.playGem();
+            if (window.GameProgression) GameProgression.addGold(cVal);
+            spawnParticleBurst(pos.x, pos.y, pos.z, 0x38bdf8, 12, 2.6);
+            spawnFloatingText(pos.x, pos.y + 0.6, pos.z, `💎 +${cVal} KOIN`, '#7dd3fc');
+          },
+          onLavaBurn: () => {
+            handleTrapDamage({ type: 'LAVA', angle: player.angle, y: player.y }, { distArc: 0, distY: 0 });
+            showChestToast('🔥 TERKENA LAVA! CEPAT MEMANJAT KE ATAS!');
+          },
+          onBossHazardHit: (label) => {
+            handleTrapDamage({ type: 'BOSS', angle: player.angle, y: player.y }, { distArc: 0, distY: 0 });
+          },
+          onBossDamaged: (hpLeft, maxHp, pos) => {
+            sound.playBossHit();
+            cameraState.shake = 0.28;
+            player.score += 800;
+            spawnParticleBurst(pos.x, pos.y + 1.2, pos.z, 0xfacc15, 18, 3.6);
+            spawnFloatingText(pos.x, pos.y + 2.2, pos.z, `💥 SMASH! HP BOSS ${hpLeft}/${maxHp}`, '#4ade80');
+            showChestToast(`HANTAMAN TELAK! SISA HP BOSS: ${hpLeft}/${maxHp}`);
+          },
+          onBossDefeated: (def, pos) => {
+            sound.playBossDefeat();
+            cameraState.shake = 0.35;
+            player.score += 4000;
+            player.coins += 35;
+            player.celebrateTimer = 1.4;
+            if (window.GameProgression) {
+              GameProgression.addGold(35);
+              GameProgression.recordEvent('BOSS_DEFEAT', 1);
+            }
+            spawnParticleBurst(pos.x, pos.y + 1.4, pos.z, 0xfacc15, 28, 4.5);
+            spawnFloatingText(pos.x, pos.y + 2.4, pos.z, '🏆 BOSS TUMBANG! +35 KOIN', '#fde047');
+            showChestToast(`🏆 ${def.name.toUpperCase()} TUMBANG! PORTAL TERBUKA (+35 KOIN)!`);
+          }
+        });
+
+        // Adaptive Dynamic Music Context (Boss Fight > Urgent Lava > Kingdom Biome)
+        if (sound && sound.setMusicContext) {
+          const bId = currentLevel ? currentLevel.id : 1;
+          if (_lastAdvState.boss && _lastAdvState.boss.visible) {
+            sound.setMusicContext(bId, 'BOSS');
+          } else if (_lastAdvState.lava && _lastAdvState.lava.danger) {
+            sound.setMusicContext(bId, 'LAVA');
+          } else {
+            sound.setMusicContext(bId, activePlayMode === 'LAVA_RUSH' ? 'LAVA' : null);
+          }
+        }
+      }
+
       // Atmospheric glowing motes gently orbiting the ancient tower
       if (atmosphericMotes && atmosphericMotes.visible) {
         atmosphericMotes.rotation.y += 0.04 * dt;
@@ -6856,6 +7940,7 @@
 
       player.lives = Math.max(0, player.lives - 1);
       player.combo = 0;
+      if (window.GameProgression) GameProgression.recordEvent('HIT', 1);
       updateHUD();
 
       const eventDiag = {
@@ -6940,6 +8025,10 @@
       sound.playGameOver();
 
       const finalFloor = player.highestFloor || player.currentFloor;
+      if (window.GameProgression) {
+        GameProgression.recordModeScore(activePlayMode, finalFloor, player.score || 0);
+        syncMainMenuMeta();
+      }
       document.getElementById('go-score').textContent = player.score;
       document.getElementById('go-coins').textContent = player.coins;
       const bestF = window.EndlessTower ? Math.max(finalFloor, EndlessTower.bestFloor) : finalFloor;
@@ -7223,7 +8312,7 @@
       btnJump.addEventListener('touchcancel', releaseJump, { passive: false });
     }
 
-    // SMASH Button: Attacks and breaks breakable blocks/obstacles in air or on ground
+    // SMASH Button: Attacks, breaks cracked blocks & hits Boss weak point!
     const triggerSmash = (e) => {
       if (e && e.cancelable) e.preventDefault();
       sound.init();
@@ -7233,6 +8322,7 @@
       if (!isGameRunning || isPaused || player.smashCooldown > 0) return;
 
       player.isSmashing = true;
+      player.recentSmashTimer = 0.45;
       player.isBouncing = false;
       player.groundPlatformId = null;
       player.smashCooldown = 1.2;
@@ -7259,6 +8349,30 @@
       btnSmash.addEventListener('touchstart', triggerSmash, { passive: false });
       btnSmash.addEventListener('touchend', releaseSmash, { passive: false });
       btnSmash.addEventListener('touchcancel', releaseSmash, { passive: false });
+    }
+
+    // ACTIVE SKILL: AIR DASH Button (3.2s cooldown, dodges traps & boss attacks!)
+    const btnDash = document.getElementById('btn-dash');
+    const triggerDash = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+      sound.init();
+      if (btnDash) btnDash.classList.add('pressed');
+      setTimeout(() => { if (btnDash) btnDash.classList.remove('pressed'); }, 160);
+      if (!isGameRunning || isPaused || player.dashCooldown > 0) return;
+
+      player.dashDir = (player.steer !== 0) ? -player.steer : (player.lastMoveDir || 1);
+      player.dashTimer = 0.24;
+      player.dashCooldown = 3.2;
+      if (!player.isGrounded && player.vy < 1.5) player.vy = 2.4;
+      sound.playDash();
+      pulseHaptic(10);
+      const dx = (towerRadius + 0.6) * Math.cos(player.angle);
+      const dz = (towerRadius + 0.6) * Math.sin(player.angle);
+      spawnParticleBurst(dx, player.y + 0.6, dz, 0x7dd3fc, 10, 2.8);
+    };
+    if (btnDash) {
+      btnDash.addEventListener('pointerdown', triggerDash);
+      btnDash.addEventListener('touchstart', triggerDash, { passive: false });
     }
 
     // Global Safety Window Listeners: guarantee no stuck pointers anywhere on screen
@@ -7336,6 +8450,8 @@
         triggerJump();
       } else if (e.code === 'ShiftLeft' || e.code === 'ArrowDown' || e.key === 's' || e.key === 'S' || e.key === 'k' || e.key === 'K') {
         triggerSmash();
+      } else if (e.code === 'KeyE' || e.code === 'KeyX') {
+        triggerDash();
       } else if (e.code === 'KeyP' || e.code === 'Escape') {
         togglePause();
       }
@@ -7356,8 +8472,135 @@
     });
 
     /* ==========================================================================
-       MENU FLOW, TRANSITIONS & BUTTON HANDLERS
+       MENU FLOW, CAMPAIGN MAP, CAMP SHOP, MISSIONS & MODE SELECTOR
        ========================================================================== */
+    function syncMainMenuMeta() {
+      if (!window.GameProgression) return;
+      const d = GameProgression.data;
+      const elWallet = document.getElementById('menu-gold-wallet');
+      if (elWallet) elWallet.textContent = (d.gold || 0).toLocaleString();
+
+      const elRank = document.getElementById('menu-rank-label');
+      if (elRank) {
+        const rk = GameProgression.getEndlessRank(d.stats.bestEndlessFloor || 1);
+        elRank.textContent = rk.name;
+      }
+
+      const elBadge = document.getElementById('mission-badge');
+      if (elBadge) {
+        const cnt = GameProgression.getUnclaimedRewardCount();
+        elBadge.textContent = cnt;
+        elBadge.classList.toggle('visible', cnt > 0);
+      }
+
+      const elSub = document.getElementById('menu-subtitle-info');
+      const elStartLbl = document.getElementById('btn-start-label');
+      if (activePlayMode === 'ADVENTURE') {
+        const k = GameProgression.getKingdomById(d.selectedKingdomId || 1);
+        if (elSub) elSub.textContent = `${k.regionTag}: ${k.name} • Boss: ${k.bossName}`;
+        if (elStartLbl) elStartLbl.textContent = `DAKI ${k.name.toUpperCase()}`;
+      } else if (activePlayMode === 'LAVA_RUSH') {
+        if (elSub) elSub.textContent = `Mode Lava Naik • Rekor Lantai ${d.stats.bestLavaFloor || 1}F`;
+        if (elStartLbl) elStartLbl.textContent = 'MAIN LAVA NAIK';
+      } else {
+        if (elSub) elSub.textContent = `Mode Tanpa Akhir • Rekor Lantai ${d.stats.bestEndlessFloor || 1}F`;
+        if (elStartLbl) elStartLbl.textContent = 'MAIN TANPA AKHIR';
+      }
+
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-mode') === activePlayMode);
+      });
+    }
+
+    function selectPlayMode(mode) {
+      activePlayMode = mode || 'ADVENTURE';
+      if (window.GameProgression) {
+        GameProgression.data.selectedMode = activePlayMode;
+        GameProgression.save();
+      }
+      syncMainMenuMeta();
+    }
+
+    document.querySelectorAll('.mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.init();
+        selectPlayMode(btn.getAttribute('data-mode'));
+      });
+    });
+
+    function openCampaignMap() {
+      if (!menuMap || !window.GameProgression) return;
+      menuMain.classList.remove('active');
+      menuMap.classList.add('active');
+      GameProgression.renderCampaignMap(
+        document.getElementById('campaign-map-canvas'),
+        document.getElementById('campaign-map-info'),
+        (kObj) => {
+          currentLevel = LEVELS.find(l => l.id === kObj.id) || LEVELS[0];
+          syncMainMenuMeta();
+        }
+      );
+    }
+
+    function openCampShop() {
+      if (!menuShop || !window.GameProgression) return;
+      menuMain.classList.remove('active');
+      menuShop.classList.add('active');
+      const renderCurShop = () => {
+        GameProgression.renderShop(
+          document.getElementById('shop-items-grid'),
+          document.getElementById('shop-gold-display'),
+          (res) => {
+            if (!res.ok) {
+              if (res.reason) showChestToast(res.reason);
+              return;
+            }
+            sound.playCoin();
+            if (window.AdventureSystems) {
+              AdventureSystems.applyCharacterVisuals(heroRig, GameProgression.data, GameProgression);
+            }
+            syncMainMenuMeta();
+            showChestToast(res.action === 'bought' || res.action === 'upgraded'
+              ? `BERHASIL MEMBELI ${res.item.name.toUpperCase()}!`
+              : `${res.item.name.toUpperCase()} DIPAKAI!`);
+          }
+        );
+      };
+      renderCurShop();
+      menuShop.querySelectorAll('[data-shoptab]').forEach(tabBtn => {
+        tabBtn.onclick = () => {
+          GameProgression.activeShopTab = tabBtn.getAttribute('data-shoptab');
+          menuShop.querySelectorAll('[data-shoptab]').forEach(t => t.classList.toggle('active', t === tabBtn));
+          renderCurShop();
+        };
+      });
+    }
+
+    function openMissionsModal() {
+      if (!menuMissions || !window.GameProgression) return;
+      menuMain.classList.remove('active');
+      menuMissions.classList.add('active');
+      const renderCurMissions = () => {
+        GameProgression.renderMissions(
+          document.getElementById('missions-list-container'),
+          document.getElementById('missions-gold-display'),
+          (reward) => {
+            sound.playGem();
+            syncMainMenuMeta();
+            showChestToast(`🎁 HADIAH MISI +${reward} KOIN DITERIMA!`);
+          }
+        );
+      };
+      renderCurMissions();
+      menuMissions.querySelectorAll('[data-missiontab]').forEach(tabBtn => {
+        tabBtn.onclick = () => {
+          GameProgression.activeMissionTab = tabBtn.getAttribute('data-missiontab');
+          menuMissions.querySelectorAll('[data-missiontab]').forEach(t => t.classList.toggle('active', t === tabBtn));
+          renderCurMissions();
+        };
+      });
+    }
+
     function togglePause() {
       if (!isGameRunning || isTransitioning) return;
       isPaused = !isPaused;
@@ -7397,13 +8640,45 @@
       startTowerClimbMode(true);
     });
 
-    document.getElementById('btn-open-levels').addEventListener('click', () => {
-      renderLevelGrid();
-      menuMain.classList.remove('active');
-      menuLevels.classList.add('active');
+    const btnOpenMap = document.getElementById('btn-open-map');
+    if (btnOpenMap) btnOpenMap.addEventListener('click', openCampaignMap);
+    const btnCloseMap = document.getElementById('btn-close-map');
+    if (btnCloseMap) btnCloseMap.addEventListener('click', () => {
+      menuMap.classList.remove('active');
+      menuMain.classList.add('active');
+      syncMainMenuMeta();
+    });
+    const btnPlayKingdom = document.getElementById('btn-play-kingdom');
+    if (btnPlayKingdom) btnPlayKingdom.addEventListener('click', () => {
+      selectPlayMode('ADVENTURE');
+      if (window.GameProgression) {
+        const kId = GameProgression.data.selectedKingdomId || 1;
+        currentLevel = LEVELS.find(l => l.id === kId) || LEVELS[0];
+      }
+      menuMap.classList.remove('active');
+      startTowerClimbMode(true);
     });
 
-    document.getElementById('btn-back-from-levels').addEventListener('click', () => {
+    const btnOpenShop = document.getElementById('btn-open-shop');
+    if (btnOpenShop) btnOpenShop.addEventListener('click', openCampShop);
+    const btnCloseShop = document.getElementById('btn-close-shop');
+    if (btnCloseShop) btnCloseShop.addEventListener('click', () => {
+      menuShop.classList.remove('active');
+      menuMain.classList.add('active');
+      syncMainMenuMeta();
+    });
+
+    const btnOpenMissions = document.getElementById('btn-open-missions');
+    if (btnOpenMissions) btnOpenMissions.addEventListener('click', openMissionsModal);
+    const btnCloseMissions = document.getElementById('btn-close-missions');
+    if (btnCloseMissions) btnCloseMissions.addEventListener('click', () => {
+      menuMissions.classList.remove('active');
+      menuMain.classList.add('active');
+      syncMainMenuMeta();
+    });
+
+    const btnBackLevels = document.getElementById('btn-back-from-levels');
+    if (btnBackLevels) btnBackLevels.addEventListener('click', () => {
       menuLevels.classList.remove('active');
       menuMain.classList.add('active');
     });
@@ -7432,7 +8707,8 @@
       });
     }
 
-    document.getElementById('btn-play-selected-level').addEventListener('click', () => {
+    const btnPlaySelLevel = document.getElementById('btn-play-selected-level');
+    if (btnPlaySelLevel) btnPlaySelLevel.addEventListener('click', () => {
       const targetLvl = LEVELS.find(l => l.id === selectedLevelId) || LEVELS[0];
       currentLevel = targetLvl;
       menuLevels.classList.remove('active');
@@ -7481,7 +8757,7 @@
       SceneTransition.play(
         {
           mode: 'curtain',
-          kicker: 'TREASURE TOWER 3D',
+          kicker: 'MENARA HARTA 3D',
           title: 'KEMBALI KE GERBANG UTAMA',
           sub: '',
           holdMs: 220
@@ -7502,6 +8778,7 @@
           }
           buildLevel(currentLevel, 1, false);
           isGameRunning = false;
+          syncMainMenuMeta();
           updateHUD();
         }
       );
@@ -7518,15 +8795,27 @@
     document.getElementById('btn-next-level').addEventListener('click', () => {
       menuVictory.classList.remove('active');
       menuGameOver.classList.remove('active');
-      const nextIdx = (LEVELS.findIndex(l => l.id === currentLevel.id) + 1) % LEVELS.length;
-      currentLevel = LEVELS[nextIdx];
+      if (activePlayMode === 'ADVENTURE' && window.GameProgression) {
+        const nextK = GameProgression.data.selectedKingdomId || 1;
+        currentLevel = LEVELS.find(l => l.id === nextK) || LEVELS[0];
+      } else {
+        const nextIdx = (LEVELS.findIndex(l => l.id === currentLevel.id) + 1) % LEVELS.length;
+        currentLevel = LEVELS[nextIdx];
+      }
       startTowerClimbMode(true);
     });
 
     function launchGame() {
+      if (window.GameProgression) {
+        GameProgression.init();
+        activePlayMode = GameProgression.data.selectedMode || 'ADVENTURE';
+        const kId = GameProgression.data.selectedKingdomId || 1;
+        currentLevel = LEVELS.find(l => l.id === kId) || LEVELS[0];
+      }
       initThree();
       syncPlayfieldVisibility(false);
       buildLevel(currentLevel, 1, false);
+      syncMainMenuMeta();
       updateHUD();
       lastFrameTime = performance.now();
       animate();

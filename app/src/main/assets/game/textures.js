@@ -1669,6 +1669,14 @@
         liquidColor = 0xf59e0b;
         emissiveColor = 0xd97706;
         ringColor = 0xfef08a;
+      } else if (potionType === 'MAGNET') {
+        liquidColor = 0x8b5cf6;
+        emissiveColor = 0x6d28d9;
+        ringColor = 0x67e8f9;
+      } else if (potionType === 'DOUBLE_JUMP') {
+        liquidColor = 0x10b981;
+        emissiveColor = 0x047857;
+        ringColor = 0x7dd3fc;
       }
 
       // Glowing elixir core liquid inside round alchemical flask
@@ -1732,10 +1740,11 @@
       group.add(halo);
 
       // Unique emblem topper for instant readability
-      if (potionType === 'SHIELD') {
-        const shieldRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.026, 6, 6), haloMat);
-        shieldRing.rotation.y = Math.PI / 3;
-        group.add(shieldRing);
+      if (potionType === 'SHIELD' || potionType === 'MAGNET' || potionType === 'DOUBLE_JUMP') {
+        const extraRing = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.026, 6, potionType === 'SHIELD' ? 6 : 16), haloMat);
+        extraRing.rotation.y = Math.PI / 3;
+        if (potionType === 'DOUBLE_JUMP') extraRing.rotation.x = -Math.PI * 0.35;
+        group.add(extraRing);
       }
 
       group.userData = { halo, liquid, potionType };

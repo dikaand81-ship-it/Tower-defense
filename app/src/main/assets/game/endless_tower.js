@@ -476,7 +476,7 @@
 
       // Generous walkable platform widths so every platform can be stood on cleanly!
       let arcWidth = 0.78;
-      if (isPortalSummit) arcWidth = 1.62;
+      if (isPortalSummit) arcWidth = 2.45; // Wide Summit Boss Arena + Portal Sanctuary!
       else if (type === 'CHECKPOINT') arcWidth = 1.14;
       else if (isCaveChestFloor) arcWidth = 1.08;
       else if (isGiantHandFloor) arcWidth = 0.94;
@@ -502,9 +502,24 @@
         ctx.addCheckpointAltar(this.currentAngle, floorY + 0.3, localFloor);
       }
 
-      // SUMMIT DIMENSIONAL PORTAL to the Next Tower Area!
+      // SUMMIT DIMENSIONAL PORTAL + FLANKING BOUNCE PADS FOR BOSS ARENA!
       if (isPortalSummit) {
         this._addPortalGate(this.currentAngle, floorY + 0.17, nextBiome, ctx);
+        // Add flanking green trampoline pads near the summit arena for dodging & aerial SMASH against the Boss!
+        [-1.42, 1.42].forEach((offsetAng, idx) => {
+          ctx.addPlatform({
+            id: 100 + idx,
+            floor: localFloor,
+            angle: this.currentAngle + offsetAng,
+            y: floorY,
+            arcWidth: 0.62,
+            type: 'BOUNCE',
+            material: mats.bounce,
+            moveSpeed: 0,
+            moveRange: 0,
+            isCheckpoint: false
+          });
+        });
         this.highestLocalFloor = localFloor;
         return;
       }
@@ -565,15 +580,21 @@
       }
 
       // ---------------------------------------------------------------
-      // ALCHEMICAL POTIONS (SHIELD 30s, HP HEAL)
+      // ALCHEMICAL POTIONS (SHIELD, HP HEAL, COIN MAGNET, DOUBLE JUMP)
       // ---------------------------------------------------------------
       let spawnedPotion = false;
       if (!isCaveChestFloor && !isGiantHandFloor && type !== 'CRACKED' && type !== 'FRAGILE') {
-        if (localFloor === 7 || (localFloor === 14 && Math.random() < 0.5)) {
+        if (localFloor === 3) {
+          this._addPotion('MAGNET', this.currentAngle + 0.18, floorY + 0.78, ctx);
+          spawnedPotion = true;
+        } else if (localFloor === 7 || (localFloor === 14 && Math.random() < 0.5)) {
           this._addPotion('SHIELD', this.currentAngle + 0.16, floorY + 0.78, ctx);
           spawnedPotion = true;
         } else if (localFloor === 10 || (isCheckpointFloor && Math.random() < 0.65)) {
           this._addPotion('HP', this.currentAngle + 0.22, floorY + 0.78, ctx);
+          spawnedPotion = true;
+        } else if (localFloor === 12) {
+          this._addPotion('DOUBLE_JUMP', this.currentAngle + 0.18, floorY + 0.78, ctx);
           spawnedPotion = true;
         }
       }
@@ -959,16 +980,23 @@
           }
         }
 
-        // Trigger Portal Transition when player enters the glowing summit portal!
+        // Trigger Portal Transition when player enters the glowing summit portal (only if Boss defeated)!
         if (!this.portalTriggered && !ctx.player.isRespawning) {
           const da = Math.abs(ctx.angularDistance(pAngleNorm, ctx.normalizeAngle(this.portal.angle)));
           const dy = Math.abs(pY - this.portal.y);
           if (da < 0.28 && dy < 1.85) {
-            this.portalTriggered = true;
-            if (ctx.enterNextTowerPortal) {
-              ctx.enterNextTowerPortal(this.portal.nextBiome, this.towerNumber + 1);
+            if (ctx.isPortalLocked && ctx.isPortalLocked()) {
+              if (!this._portalLockToastCd || ctx.gameTime - this._portalLockToastCd > 2.6) {
+                this._portalLockToastCd = ctx.gameTime;
+                if (ctx.showPortalLockedHint) ctx.showPortalLockedHint();
+              }
+            } else {
+              this.portalTriggered = true;
+              if (ctx.enterNextTowerPortal) {
+                ctx.enterNextTowerPortal(this.portal.nextBiome, this.towerNumber + 1);
+              }
+              return;
             }
-            return;
           }
         }
       }
