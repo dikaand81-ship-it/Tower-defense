@@ -309,7 +309,167 @@
       opacity: 1;
     }
 
-    /* Onscreen Touch Controls (Landscape & Portrait responsive) */
+    /* Active Potion Buff Timers HUD */
+    #potion-hud {
+      position: absolute;
+      top: 52px;
+      left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 16;
+      pointer-events: none;
+    }
+    .potion-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(10, 16, 28, 0.86);
+      border: 1.5px solid rgba(255,255,255,0.22);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .potion-pill.active {
+      display: flex;
+      animation: pillPop 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .potion-pill.fps-pill {
+      border-color: #22d3ee;
+      color: #a5f3fc;
+      box-shadow: 0 0 16px rgba(6, 182, 212, 0.45);
+    }
+    .potion-pill.shield-pill {
+      border-color: #facc15;
+      color: #fef08a;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+    }
+    .potion-bar-track {
+      width: 58px;
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.14);
+      overflow: hidden;
+    }
+    .potion-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 3px;
+      transition: width 0.1s linear;
+    }
+    .fps-pill .potion-bar-fill { background: linear-gradient(90deg, #06b6d4, #67e8f9); }
+    .shield-pill .potion-bar-fill { background: linear-gradient(90deg, #d97706, #fde047); }
+    @keyframes pillPop {
+      0% { opacity: 0; transform: translateX(-14px) scale(0.9); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Subtle First-Person Perspective Visor Overlay */
+    #fps-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(6,182,212,0) 58%, rgba(8,47,73,0.42) 100%);
+    }
+    #fps-overlay.active {
+      opacity: 1;
+    }
+    #fps-reticle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      margin: -5px 0 0 -5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(165, 243, 252, 0.72);
+      box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+    }
+
+    /* Cinematic Scene & Portal Transition Overlay */
+    #scene-transition {
+      position: absolute;
+      inset: 0;
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at 50% 50%, #1b2234 0%, #070a12 82%);
+      transition: opacity 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+    #scene-transition.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #scene-transition.portal-mode {
+      background: radial-gradient(circle at 50% 50%, #1d2f52 0%, #0b1124 45%, #04060d 100%);
+    }
+    #scene-transition.respawn-mode {
+      background: radial-gradient(circle at 50% 50%, rgba(14,116,144,0.42) 0%, rgba(7,12,24,0.92) 78%);
+    }
+    .trans-vortex {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      border: 2px solid rgba(217, 170, 99, 0.55);
+      border-top-color: #f6d38b;
+      border-bottom-color: #38bdf8;
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.26), inset 0 0 28px rgba(246, 211, 139, 0.16);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: transSpin 1.4s linear infinite;
+      margin-bottom: 16px;
+    }
+    .trans-vortex-inner {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px dashed rgba(246, 211, 139, 0.72);
+      animation: transSpinRev 1.9s linear infinite;
+    }
+    @keyframes transSpin { to { transform: rotate(360deg); } }
+    @keyframes transSpinRev { to { transform: rotate(-360deg); } }
+    #trans-kicker {
+      font-size: 11px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #d9aa63;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    #trans-title {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #f8f0dc;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.85);
+      text-align: center;
+      padding: 0 24px;
+    }
+    #trans-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+      letter-spacing: 0.4px;
+      text-align: center;
+      padding: 0 28px;
+    }
+
+    /* Onscreen Touch Controls (Zero-gap Responsive Slide Rocker Pad) */
     #touch-controls {
       position: absolute;
       bottom: 0;
@@ -318,13 +478,24 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      padding: 0 max(16px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      padding: 0 max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
       pointer-events: none;
       z-index: 25;
+      transition: opacity 0.25s ease;
+    }
+    #touch-controls.hidden {
+      opacity: 0;
+      pointer-events: none;
     }
     .dpad-container {
       display: flex;
-      gap: 16px;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 48px;
+      background: rgba(9, 14, 24, 0.42);
+      border: 1.5px solid rgba(217, 170, 99, 0.28);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       pointer-events: auto;
       touch-action: none;
     }
@@ -332,39 +503,41 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #475569, #1e293b);
-      border: 3px solid #94a3b8;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.6), inset 0 2px 4px rgba(255,255,255,0.3);
+      background: radial-gradient(circle at 35% 30%, rgba(58, 72, 92, 0.92), rgba(20, 28, 42, 0.94));
+      border: 2.5px solid rgba(203, 213, 225, 0.55);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.55), inset 0 2px 4px rgba(255,255,255,0.22);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: #fff;
+      color: #f8fafc;
       font-weight: 900;
-      font-size: 24px;
+      font-size: 23px;
       cursor: pointer;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.08s, border-color 0.1s;
+      transition: transform 0.04s ease-out, border-color 0.06s ease-out, box-shadow 0.06s ease-out;
+      pointer-events: none;
     }
-    .touch-btn:active, .touch-btn.pressed {
-      transform: scale(0.92);
-      border-color: #fbbf24;
-      background: radial-gradient(circle at 35% 35%, #3b82f6, #1d4ed8);
+    .touch-btn.pressed {
+      transform: scale(0.91);
+      border-color: #f6d38b;
+      background: radial-gradient(circle at 35% 30%, #d97706, #92400e);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.65), inset 0 2px 5px rgba(255,255,255,0.35);
     }
     .touch-btn .btn-sub {
-      font-size: 10px;
+      font-size: 9px;
       color: #cbd5e1;
-      font-weight: bold;
-      letter-spacing: 0.5px;
-      margin-top: -2px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      margin-top: -1px;
     }
 
     .action-container {
       display: flex;
       align-items: flex-end;
-      gap: 16px;
+      gap: 14px;
       pointer-events: auto;
       touch-action: none;
     }
@@ -372,43 +545,43 @@
       width: 90px;
       height: 90px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #10b981, #047857);
-      border: 3px solid #6ee7b7;
-      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5), inset 0 2px 5px rgba(255,255,255,0.4);
+      background: radial-gradient(circle at 35% 30%, #10b981, #065f46);
+      border: 2.5px solid #6ee7b7;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45), inset 0 2px 5px rgba(255,255,255,0.38);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       color: #fff;
       font-weight: 900;
-      font-size: 26px;
+      font-size: 25px;
       cursor: pointer;
       position: relative;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.08s, box-shadow 0.15s;
+      transition: transform 0.04s ease-out, box-shadow 0.06s ease-out;
     }
-    .jump-btn:active, .jump-btn.pressed {
-      transform: scale(0.92);
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.8);
-      background: radial-gradient(circle at 35% 35%, #059669, #065f46);
+    .jump-btn.pressed {
+      transform: scale(0.90);
+      box-shadow: 0 0 22px rgba(52, 211, 153, 0.85);
+      background: radial-gradient(circle at 35% 30%, #34d399, #047857);
     }
     .jump-btn .btn-sub {
-      font-size: 11px;
+      font-size: 10px;
       color: #d1fae5;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
       margin-top: -2px;
     }
 
     .smash-btn {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #f97316, #c2410c);
-      border: 3px solid #fdba74;
-      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.6), inset 0 2px 4px rgba(255,255,255,0.4);
+      background: radial-gradient(circle at 35% 30%, #ea580c, #9a3412);
+      border: 2.5px solid #fdba74;
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.5), inset 0 2px 4px rgba(255,255,255,0.34);
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -422,20 +595,19 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      transition: transform 0.08s, box-shadow 0.15s;
-      margin-bottom: 6px;
+      transition: transform 0.04s ease-out, box-shadow 0.06s ease-out;
+      margin-bottom: 5px;
     }
-    .smash-btn:active, .smash-btn.pressed {
-      transform: scale(0.92);
-      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.9);
-      background: radial-gradient(circle at 35% 35%, #ea580c, #9a3412);
+    .smash-btn.pressed {
+      transform: scale(0.90);
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.85);
     }
     .smash-btn .btn-sub {
-      font-size: 10px;
+      font-size: 9px;
       color: #fed7aa;
       font-weight: 900;
-      letter-spacing: 0.5px;
-      margin-top: -2px;
+      letter-spacing: 0.8px;
+      margin-top: -1px;
     }
     .smash-cooldown-overlay {
       position: absolute;
@@ -448,58 +620,240 @@
       transition: height 0.05s linear;
     }
 
-    /* Modal / Menus Overlay */
+    /* =====================================================================
+       HANDCRAFTED EXPEDITION TITLE SCREEN & CARVED-STONE OVERLAYS
+       (Asymmetric live-3D title view — NOT a generic centered AI card!)
+       ===================================================================== */
     .menu-overlay {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(10, 15, 28, 0.85);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      inset: 0;
       display: flex;
       justify-content: center;
       align-items: center;
       z-index: 50;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      background: rgba(7, 11, 19, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
     }
     .menu-overlay.active {
       opacity: 1;
       pointer-events: auto;
     }
+
+    /* Full-bleed Live 3D Title Overlay */
+    #menu-main {
+      justify-content: flex-start;
+      align-items: stretch;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: linear-gradient(
+        102deg,
+        rgba(8, 12, 18, 0.94) 0%,
+        rgba(12, 18, 26, 0.82) 38%,
+        rgba(12, 18, 26, 0.24) 68%,
+        rgba(8, 12, 18, 0.06) 100%
+      );
+    }
+    .title-stage {
+      width: 54%;
+      max-width: 470px;
+      min-width: 310px;
+      height: 100%;
+      padding: max(18px, env(safe-area-inset-top)) 22px max(16px, env(safe-area-inset-bottom)) max(26px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      transform: translateX(-18px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #menu-main.active .title-stage {
+      transform: translateX(0);
+    }
+    .title-emblem-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .title-crest {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 8px rgba(217, 170, 99, 0.45));
+    }
+    .title-kicker {
+      font-size: 10px;
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      color: #d9aa63;
+      font-weight: 800;
+    }
+    .title-logo {
+      font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+      font-size: clamp(26px, 4.4vw, 40px);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #f9eed4;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 1px 0 #8a5e22;
+    }
+    .title-logo span {
+      display: block;
+      font-size: 0.44em;
+      letter-spacing: 5px;
+      color: #d9aa63;
+      margin-top: 3px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+    .title-tagline {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      max-width: 360px;
+      border-left: 2px solid rgba(217, 170, 99, 0.55);
+      padding-left: 10px;
+    }
+    .record-strip {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 7px 12px;
+      border-radius: 6px;
+      background: rgba(15, 22, 34, 0.65);
+      border: 1px solid rgba(217, 170, 99, 0.25);
+      width: fit-content;
+    }
+    .record-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .record-lbl {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .record-val {
+      font-size: 14px;
+      font-weight: 900;
+      color: #f6d38b;
+      font-family: monospace;
+    }
+    .record-div {
+      width: 1px;
+      height: 24px;
+      background: rgba(217, 170, 99, 0.25);
+    }
+
+    .cta-primary {
+      touch-action: manipulation;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 20px;
+      border-radius: 6px;
+      border: 1.5px solid #f6d38b;
+      background: linear-gradient(180deg, #c98a2e 0%, #8f5714 100%);
+      color: #fffaf0;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 245, 215, 0.45);
+      transition: transform 0.08s ease-out, filter 0.12s ease;
+    }
+    .cta-primary:active {
+      transform: scale(0.96);
+      filter: brightness(1.1);
+    }
+    .cta-arrow {
+      font-size: 16px;
+      color: #fef08a;
+    }
+
+    .nav-utility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      width: 100%;
+      max-width: 340px;
+    }
+    .stone-pill-btn {
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: 5px;
+      background: rgba(18, 25, 36, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.45);
+      transition: transform 0.07s ease-out, border-color 0.12s ease, background 0.12s ease;
+    }
+    .stone-pill-btn:active {
+      transform: scale(0.95);
+      border-color: #d9aa63;
+      background: rgba(34, 44, 62, 0.92);
+    }
+    .stone-pill-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      stroke: #d9aa63;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    /* Sub-Modals (Carved Stone & Antique Brass Journal Aesthetic) */
     .modal-box {
       width: 92%;
       max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
-      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
-      border: 3px solid #eab308;
-      border-radius: 16px;
-      padding: 20px;
+      background: linear-gradient(168deg, #171f2e 0%, #0c111b 100%);
+      border: 1.5px solid rgba(217, 170, 99, 0.65);
+      border-radius: 10px;
+      padding: 20px 22px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 25px rgba(234, 179, 8, 0.25);
+      box-shadow: 0 18px 46px rgba(0,0,0,0.86), inset 0 1px 0 rgba(255,240,200,0.12);
       position: relative;
+      transform: translateY(12px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-overlay.active .modal-box {
+      transform: translateY(0) scale(1);
     }
     .modal-title {
-      font-size: 22px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 21px;
       font-weight: 900;
-      color: #fef08a;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8), 0 0 10px rgba(234, 179, 8, 0.4);
+      color: #f6d38b;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
       margin-bottom: 4px;
       letter-spacing: 1px;
     }
     .modal-subtitle {
       font-size: 12px;
       color: #94a3b8;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .btn-row {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       margin-top: 12px;
     }
     .btn-row-horiz {
@@ -510,50 +864,50 @@
     }
     .game-btn {
       touch-action: manipulation;
-      background: linear-gradient(180deg, #eab308 0%, #ca8a04 100%);
-      border: 2px solid #fef08a;
-      color: #1e1b4b;
-      padding: 10px 20px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 900;
+      background: linear-gradient(180deg, #c98a2e 0%, #8f5714 100%);
+      border: 1.5px solid #f6d38b;
+      color: #fffaf0;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.4);
-      transition: transform 0.1s, box-shadow 0.1s;
-      letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      transition: transform 0.08s ease-out;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
     }
     .game-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
     .game-btn.secondary {
-      background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
-      border: 2px solid #64748b;
-      color: #f8fafc;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      background: linear-gradient(180deg, #253045 0%, #151c29 100%);
+      border: 1px solid rgba(148, 163, 184, 0.42);
+      color: #e2e8f0;
     }
     .game-btn.accent {
-      background: linear-gradient(180deg, #06b6d4 0%, #0284c7 100%);
-      border: 2px solid #bae6fd;
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      border: 1.5px solid #7dd3fc;
       color: #fff;
     }
 
-    /* 5-Level Select Grid */
+    /* 5-Biome Select Grid */
     .level-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
       gap: 8px;
-      margin: 12px 0;
-      max-height: 230px;
+      margin: 10px 0;
+      max-height: 220px;
       overflow-y: auto;
     }
     .level-card {
       touch-action: manipulation;
-      background: #1e293b;
-      border: 2px solid #475569;
-      border-radius: 10px;
+      background: rgba(20, 28, 42, 0.9);
+      border: 1.5px solid #334155;
+      border-radius: 7px;
       padding: 10px 6px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -563,33 +917,22 @@
       transform: scale(0.95);
     }
     .level-card.selected {
-      border-color: #eab308;
-      background: #334155;
-      box-shadow: 0 0 14px rgba(234, 179, 8, 0.45);
-    }
-    .level-card.locked {
-      opacity: 0.45;
-      filter: grayscale(0.8);
-      cursor: not-allowed;
+      border-color: #d9aa63;
+      background: rgba(54, 42, 22, 0.65);
+      box-shadow: 0 0 14px rgba(217, 170, 99, 0.35);
     }
     .level-num {
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 900;
-      color: #fef08a;
+      color: #f6d38b;
+      letter-spacing: 0.6px;
     }
     .level-name {
       font-size: 10px;
-      font-weight: bold;
-      color: #94a3b8;
+      font-weight: 700;
+      color: #cbd5e1;
       text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 90px;
-    }
-    .level-stars {
-      color: #eab308;
-      font-size: 12px;
+      line-height: 1.25;
     }
 
     /* Stats Grid on End Game */
@@ -597,8 +940,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.6);
-      border-radius: 10px;
+      background: rgba(10, 15, 25, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 8px;
       padding: 12px;
       margin-bottom: 12px;
       text-align: left;
@@ -611,73 +955,39 @@
       font-size: 10px;
       color: #94a3b8;
       text-transform: uppercase;
+      letter-spacing: 0.8px;
     }
     .stat-val {
       font-size: 16px;
       font-weight: 900;
-      color: #fef08a;
+      color: #f6d38b;
       font-family: monospace;
     }
-
-    .retro-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #0284c7, #0ea5e9);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      box-shadow: 0 2px 8px rgba(2,132,199,0.55);
-    }
-
-    /* Main Menu Hero Banner */
-    .hero-banner {
-      position: relative;
-      width: 100%;
-      height: 118px;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 10px;
-      border: 2px solid rgba(250, 204, 21, 0.65);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+    .guide-list {
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.52;
+      color: #cbd5e1;
+      margin: 10px 0;
+      background: rgba(10, 15, 25, 0.72);
+      border: 1px solid rgba(217, 170, 99, 0.22);
+      padding: 12px 14px;
+      border-radius: 7px;
+      max-height: 225px;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      align-items: center;
-      padding: 10px 14px;
+      gap: 6px;
     }
-    .hero-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
+    .guide-list b {
+      color: #f6d38b;
     }
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(15,23,42,0.12) 0%, rgba(15,23,42,0.55) 55%, rgba(15,23,42,0.92) 100%);
-      z-index: 1;
-    }
-    .hero-banner-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-    }
-    .menu-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    @media (max-height: 440px) {
-      .hero-banner { height: 88px; padding: 6px 10px; margin-bottom: 8px; }
-      .modal-box { padding: 14px 16px; }
-      .game-btn { padding: 8px 12px; font-size: 13px; }
+    @media (max-height: 430px) {
+      .title-stage { gap: 8px; padding-left: 20px; }
+      .title-tagline { font-size: 11px; }
+      .cta-primary { padding: 10px 16px; font-size: 13px; }
+      .stone-pill-btn { padding: 7px 9px; font-size: 10px; }
+      .modal-box { padding: 14px 18px; }
     }
   </style>
 </head>
@@ -692,15 +1002,24 @@
 
     <canvas id="c3d"></canvas>
 
-    <!-- Atmospheric Vignette, Aggro Tension & Damage Flash -->
+    <!-- Atmospheric Vignette, FPS Visor, Tension & Damage Flash -->
     <div id="bg-vignette"></div>
+    <div id="fps-overlay"><div id="fps-reticle"></div></div>
     <div id="aggro-vignette"></div>
     <div id="damage-flash"></div>
+
+    <!-- Cinematic Full-Screen Scene & Portal Transition Curtain -->
+    <div id="scene-transition">
+      <div class="trans-vortex"><div class="trans-vortex-inner"></div></div>
+      <div id="trans-kicker">EKSPEDISI MENARA</div>
+      <div id="trans-title">MENARA RIMBA ZAMRUD</div>
+      <div id="trans-sub">Menyiapkan gerbang batu kuno...</div>
+    </div>
 
     <!-- Floating 3D-projected Score Popups -->
     <div id="floating-scores"></div>
 
-    <!-- Top Edge Climb/Chase Progress Bar -->
+    <!-- Top Edge Climb Progress Bar toward Portal Summit -->
     <div id="hud-progress-track">
       <div id="hud-progress-fill"></div>
     </div>
@@ -713,37 +1032,51 @@
           <span class="value" id="hud-score">0</span>
         </div>
         <div class="hud-card">
-          <span class="label">🪙</span>
+          <span class="label">KOIN</span>
           <span class="value" id="hud-coins">0</span>
         </div>
         <div class="hud-card" id="hud-progress-card">
-          <span class="label" id="hud-progress-label">LANTAI ∞</span>
-          <span class="value" id="hud-floor">1F</span>
+          <span class="label" id="hud-progress-label">MENARA 1</span>
+          <span class="value" id="hud-floor">1/15F</span>
         </div>
       </div>
 
       <div class="hud-group">
         <div class="hud-card hearts-box" id="hud-hearts"></div>
         <div class="hud-card">
-          <span class="label">⏱️</span>
+          <span class="label">WAKTU</span>
           <span class="value" id="hud-timer">00:00</span>
         </div>
-        <button class="hud-btn" id="btn-pause">⏸️ JEDA</button>
+        <button class="hud-btn" id="btn-pause">JEDA</button>
+      </div>
+    </div>
+
+    <!-- Active Potion Countdown Badges -->
+    <div id="potion-hud">
+      <div class="potion-pill fps-pill" id="pill-fps">
+        <span>FPS</span>
+        <span id="pill-fps-time">01:00</span>
+        <div class="potion-bar-track"><div class="potion-bar-fill" id="pill-fps-bar"></div></div>
+      </div>
+      <div class="potion-pill shield-pill" id="pill-shield">
+        <span>KEBAL</span>
+        <span id="pill-shield-time">30s</span>
+        <div class="potion-bar-track"><div class="potion-bar-fill" id="pill-shield-bar"></div></div>
       </div>
     </div>
 
     <!-- Combo Popup -->
     <div id="combo-tag">COMBO x2!</div>
 
-    <!-- Chest Toast -->
-    <div id="chest-toast">👑 PETI HARTA DIBUKA! +1500</div>
+    <!-- Chest / Event Toast -->
+    <div id="chest-toast">PETI GOA DIBUKA! +1500</div>
 
     <!-- Checkpoint Notification -->
-    <div id="checkpoint-toast">✨ CHECKPOINT AKTIF! ✨</div>
+    <div id="checkpoint-toast">CHECKPOINT AKTIF!</div>
 
-    <!-- Touch Controls (Landscape Left/Right + Smash Button) -->
+    <!-- Unified Slide-Responsive Touch Controls -->
     <div id="touch-controls">
-      <div class="dpad-container">
+      <div class="dpad-container" id="dpad-zone">
         <div class="touch-btn" id="btn-left">
           ◀
           <span class="btn-sub">KIRI</span>
@@ -756,52 +1089,86 @@
 
       <div class="action-container">
         <div class="smash-btn" id="btn-smash">
-          💥
+          ▼
           <span class="btn-sub">SMASH</span>
           <div class="smash-cooldown-overlay" id="smash-cooldown"></div>
         </div>
         <div class="jump-btn" id="btn-jump">
-          ⬆️
+          ▲
           <span class="btn-sub">LOMPAT</span>
         </div>
       </div>
     </div>
 
-    <!-- Main Menu Overlay -->
+    <!-- Handcrafted Asymmetric Live-3D Main Title Screen -->
     <div class="menu-overlay active" id="menu-main">
-      <div class="modal-box">
-        <div class="hero-banner">
-          <img src="bg_hero_menu.jpg" alt="Treasure Tower 3D" />
-          <div class="hero-banner-content">
-            <div class="retro-badge">ENDLESS 3D TOWER ADVENTURE</div>
-            <div class="modal-title" style="margin-bottom: 2px;">TREASURE TOWER 3D</div>
-            <div class="modal-subtitle" style="margin-bottom: 0; color: #e2e8f0;">Daki menara batu tak terbatas &amp; taklukkan raksasa penjaga badai!</div>
+      <div class="title-stage">
+        <div class="title-emblem-row">
+          <svg class="title-crest" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,2 36,12 36,28 20,38 4,28 4,12" fill="rgba(217,170,99,0.14)" stroke="#d9aa63" stroke-width="2"/>
+            <path d="M13 28V16l7-6 7 6v12M17 28v-6h6v6" stroke="#f6d38b" stroke-width="2" fill="none" stroke-linejoin="round"/>
+          </svg>
+          <div class="title-kicker">EKSPEDISI MENARA PURBA</div>
+        </div>
+
+        <div class="title-logo">
+          TREASURE TOWER
+          <span>CHRONICLES 3D</span>
+        </div>
+
+        <div class="title-tagline">
+          Daki menara batu purba, jelajahi goa harta karun, hindari lemparan monster &amp; masuki portal menuju puncak berikutnya.
+        </div>
+
+        <div class="record-strip">
+          <div class="record-item">
+            <span class="record-lbl">Rekor Lantai</span>
+            <span class="record-val" id="menu-best-floor">1F</span>
+          </div>
+          <div class="record-div"></div>
+          <div class="record-item">
+            <span class="record-lbl">Skor Tertinggi</span>
+            <span class="record-val" id="menu-best-score">0</span>
           </div>
         </div>
 
-        <div class="btn-row" style="margin-top: 8px; gap: 8px;">
-          <button class="game-btn" id="btn-start-game" style="background: linear-gradient(135deg, #d97706, #eab308); border-color: #fde047; color: #1e1b08; box-shadow: 0 0 18px rgba(234,179,8,0.45); font-size: 14px; font-weight: 900;">🏰 MULAI MENDAKI MENARA (TAK TERBATAS)</button>
-          <div class="menu-grid-2">
-            <button class="game-btn secondary" id="btn-open-levels">🗺️ PILIH ZONA AWAL</button>
-            <button class="game-btn secondary" id="btn-open-instructions">📖 PANDUAN</button>
-            <button class="game-btn secondary" id="btn-toggle-sound">🔊 SUARA: NYALA</button>
-            <button class="game-btn secondary" id="btn-main-gfx-toggle">✨ GRAFIK: TINGGI</button>
-          </div>
+        <button class="cta-primary" id="btn-start-game">
+          <span>MULAI MENDAKI</span>
+          <span class="cta-arrow">▶</span>
+        </button>
+
+        <div class="nav-utility-grid">
+          <button class="stone-pill-btn" id="btn-open-levels">
+            <svg viewBox="0 0 24 24"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z"/><path d="M9 4v13M15 7v13"/></svg>
+            <span>Pilih Area</span>
+          </button>
+          <button class="stone-pill-btn" id="btn-open-instructions">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>Panduan</span>
+          </button>
+          <button class="stone-pill-btn" id="btn-toggle-sound">
+            <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span id="txt-main-sound">Suara: Nyala</span>
+          </button>
+          <button class="stone-pill-btn" id="btn-main-gfx-toggle">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4"/></svg>
+            <span id="txt-main-gfx">Grafik: Tinggi</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Level Select Modal (5 Starting Biomes) -->
+    <!-- Zone Select Modal (5 Distinct Realistic Tower Realms) -->
     <div class="menu-overlay" id="menu-levels">
       <div class="modal-box">
-        <div class="modal-title">PILIH ZONA AWAL MENARA</div>
-        <div class="modal-subtitle">Menara tak terbatas! Zona berganti otomatis setiap 15 lantai.</div>
+        <div class="modal-title">PILIH AREA MENARA AWAL</div>
+        <div class="modal-subtitle">Capai lantai 15 dan masuki Portal Dimensi untuk berpindah ke menara berikutnya!</div>
 
         <div class="level-grid" id="level-selection-grid"></div>
 
         <div class="btn-row-horiz">
-          <button class="game-btn secondary" id="btn-back-from-levels">KEMBALI</button>
-          <button class="game-btn" id="btn-play-selected-level">MULAI MENDAKI</button>
+          <button class="game-btn secondary" id="btn-back-from-levels">Kembali</button>
+          <button class="game-btn" id="btn-play-selected-level">Mulai Mendaki</button>
         </div>
       </div>
     </div>
@@ -809,45 +1176,44 @@
     <!-- Instructions Modal -->
     <div class="menu-overlay" id="menu-instructions">
       <div class="modal-box">
-        <div class="modal-title">PANDUAN MENDAKI MENARA</div>
-        <div class="modal-subtitle">Kuasai semua jebakan menara tak terbatas &amp; pecahkan rekor lantai tertinggi!</div>
+        <div class="modal-title">CATATAN EKSPEDISI MENARA</div>
+        <div class="modal-subtitle">Pelajari ramuan, portal dimensi, serta seluruh jebakan monster!</div>
 
-        <div style="text-align: left; font-size: 12px; line-height: 1.55; color: #cbd5e1; margin: 10px 0; background: rgba(15,23,42,0.6); padding: 12px; border-radius: 8px; max-height: 240px; overflow-y: auto;">
-          <p style="color: #38bdf8; font-weight: bold; margin-bottom: 4px;">🏰 TOWER CLIMB 3D (TAK TERBATAS)</p>
-          <p>🦘 <b>Kontrol Halus:</b> KIRI/KANAN bergerak mengelilingi balkon melengkung menara, LOMPAT untuk naik, SMASH untuk menghancurkan pijakan retak!</p>
-          <p>🌬️ <b>Raksasa Penghembus Angin:</b> Monster batu raksasa muncul di sisi kanan atau kiri menara di tengah rintangan. Saat ia menarik napas, bersiaplah melawan hembusan badai dari mulutnya!</p>
-          <p>🖐️ <b>Tangan Raksasa Penghancur Tower:</b> Tangan Titan menghancurkan pijakan menara lalu menahan telapaknya — pijak tangannya untuk menyeberang!</p>
-          <p>🧊 <b>Lantai Licin (Es):</b> Balkon es kristal membuat karakter meluncur dengan momentum licin — jaga keseimbangan!</p>
-          <p>🗡️ <b>Duri Muncul &amp; Tenggelam:</b> Perhatikan kilatan peringatan sebelum duri baja mencuat dari jeruji besi.</p>
-          <p>🪨 <b>Batu Jatuh:</b> Hindari lingkaran target merah sebelum batu granit menghantam dari langit.</p>
-          <p>✨ <b>Checkpoint Otomatis:</b> Altar api biru muncul rutin setiap 8 lantai agar kamu bisa menembus rekor tertinggi!</p>
+        <div class="guide-list">
+          <div><b>Kontrol Geser Responsif:</b> Geser ibu jari mulus antara KIRI dan KANAN tanpa perlu melepas jari. Tekan LOMPAT untuk naik, SMASH untuk menghancurkan batu retak.</div>
+          <div><b>Portal Antar Menara:</b> Setiap mencapai Lantai 15, masuki Portal Dimensi bercahaya untuk bertransisi ke menara area baru dengan kesulitan lebih tinggi!</div>
+          <div><b>Goa Peti Harta:</b> Cari lubang goa batu yang bercahaya di dinding menara untuk membuka peti harta karun rahasia.</div>
+          <div><b>Ramuan FPS (1 Menit):</b> Ramuan biru-cyan mengubah sudut pandang kamera menjadi First-Person selama 60 detik penuh tanpa mengubah kontrol.</div>
+          <div><b>Ramuan HP Darah:</b> Ramuan merah ruby memulihkan +1 hati nyawa petualang (hingga maksimal 5 hati).</div>
+          <div><b>Ramuan Kebal (30 Detik):</b> Ramuan emas menciptakan perisai pelindung yang membuatmu kebal dari SEMUA jebakan selama 30 detik!</div>
+          <div><b>Monster &amp; Jebakan Bertingkat:</b> Waspadai Monster Pelempar Batu di tebing menara, Tangan Raksasa berjari bergerak yang muncul-tenggelam, Raksasa Penghembus Angin, Kapak Bandul Ayun, Semburan Api Dinding, Lantai Es, dan Duri Baja!</div>
         </div>
 
-        <button class="game-btn secondary" id="btn-close-instructions">SAYA MENGERTI</button>
+        <button class="game-btn secondary" id="btn-close-instructions">Tutup Catatan</button>
       </div>
     </div>
 
     <!-- Pause Modal -->
     <div class="menu-overlay" id="menu-pause">
       <div class="modal-box">
-        <div class="modal-title">PERMAINAN DIJEDA</div>
-        <div class="modal-subtitle">Istirahat sejenak dari pendakian</div>
+        <div class="modal-title">EKSPEDISI DIJEDA</div>
+        <div class="modal-subtitle">Atur napas sebelum melanjutkan pendakian menara</div>
 
         <div class="btn-row">
-          <button class="game-btn" id="btn-resume">LANJUTKAN</button>
-          <button class="game-btn secondary" id="btn-restart-level">ULANGI LEVEL</button>
-          <button class="game-btn secondary" id="btn-pause-sound-toggle">🔊 SUARA: NYALA</button>
-          <button class="game-btn secondary" id="btn-pause-gfx-toggle">✨ GRAFIK: TINGGI (HIGH)</button>
-          <button class="game-btn secondary" id="btn-exit-to-main">MENU UTAMA</button>
+          <button class="game-btn" id="btn-resume">Lanjutkan Mendaki</button>
+          <button class="game-btn secondary" id="btn-restart-level">Ulangi Dari Awal</button>
+          <button class="game-btn secondary" id="btn-pause-sound-toggle">Suara: Nyala</button>
+          <button class="game-btn secondary" id="btn-pause-gfx-toggle">Grafik: Tinggi</button>
+          <button class="game-btn secondary" id="btn-exit-to-main">Kembali ke Menu Utama</button>
         </div>
       </div>
     </div>
 
     <!-- Game Over Modal -->
     <div class="menu-overlay" id="menu-gameover">
-      <div class="modal-box" style="border-color: #ef4444;">
-        <div class="modal-title" style="color: #f87171; text-shadow: 0 0 12px rgba(239,68,68,0.6);">GAME OVER</div>
-        <div class="modal-subtitle">Nyawa petualang telah habis di kedalaman menara. Coba daki lagi!</div>
+      <div class="modal-box" style="border-color: rgba(239, 68, 68, 0.72);">
+        <div class="modal-title" style="color: #fca5a5;">EKSPEDISI BERAKHIR</div>
+        <div class="modal-subtitle">Nyawa petualang telah habis. Bangkit dan taklukkan menara lebih tinggi!</div>
 
         <div class="stats-summary">
           <div class="stat-item">
@@ -860,7 +1226,7 @@
           </div>
           <div class="stat-item">
             <span class="stat-label">Lantai Tertinggi</span>
-            <span class="stat-val" id="go-floor">0F</span>
+            <span class="stat-val" id="go-floor">1F</span>
           </div>
           <div class="stat-item">
             <span class="stat-label">Waktu Tempuh</span>
@@ -869,44 +1235,28 @@
         </div>
 
         <div class="btn-row-horiz">
-          <button class="game-btn" id="btn-retry-game">MAIN LAGI</button>
-          <button class="game-btn secondary" id="btn-gameover-menu">MENU UTAMA</button>
+          <button class="game-btn" id="btn-retry-game">Daki Lagi</button>
+          <button class="game-btn secondary" id="btn-gameover-menu">Menu Utama</button>
         </div>
       </div>
     </div>
 
-    <!-- Victory Modal -->
+    <!-- Victory Modal (kept for compatibility) -->
     <div class="menu-overlay" id="menu-victory">
       <div class="modal-box" style="border-color: #10b981;">
-        <div class="retro-badge" style="background: #10b981;">LANTAI 30 TERCAPAI!</div>
-        <div class="modal-title" style="color: #6ee7b7; text-shadow: 0 0 14px rgba(16,185,129,0.7);">MENARA DITAKLUKKAN!</div>
-        <div class="modal-subtitle" id="vic-sub">Selamat! Kamu berhasil menaklukkan puncak menara legendaris!</div>
-
-        <div style="font-size: 26px; color: #fbbf24; margin: 6px 0 12px 0;" id="victory-stars">⭐⭐⭐</div>
-
+        <div class="modal-title" style="color: #6ee7b7;">MENARA DITAKLUKKAN!</div>
+        <div class="modal-subtitle" id="vic-sub">Selamat! Kamu menaklukkan menara legendaris!</div>
+        <div style="font-size: 24px; color: #fbbf24; margin: 6px 0 12px 0;" id="victory-stars">★★★</div>
         <div class="stats-summary">
-          <div class="stat-item">
-            <span class="stat-label">Total Skor</span>
-            <span class="stat-val" id="vic-score">0</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Koin Didapat</span>
-            <span class="stat-val" id="vic-coins">0</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Bonus Waktu</span>
-            <span class="stat-val" id="vic-time-bonus">+1500</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">Waktu Selesai</span>
-            <span class="stat-val" id="vic-time">01:23</span>
-          </div>
+          <div class="stat-item"><span class="stat-label">Total Skor</span><span class="stat-val" id="vic-score">0</span></div>
+          <div class="stat-item"><span class="stat-label">Koin Didapat</span><span class="stat-val" id="vic-coins">0</span></div>
+          <div class="stat-item"><span class="stat-label">Bonus Waktu</span><span class="stat-val" id="vic-time-bonus">+1500</span></div>
+          <div class="stat-item"><span class="stat-label">Waktu Selesai</span><span class="stat-val" id="vic-time">01:23</span></div>
         </div>
-
         <div class="btn-row-horiz">
-          <button class="game-btn accent" id="btn-next-level">LEVEL BERIKUTNYA</button>
-          <button class="game-btn secondary" id="btn-victory-replay">MAINKAN ULANG</button>
-          <button class="game-btn secondary" id="btn-victory-menu">MENU UTAMA</button>
+          <button class="game-btn accent" id="btn-next-level">Menara Berikutnya</button>
+          <button class="game-btn secondary" id="btn-victory-replay">Main Ulang</button>
+          <button class="game-btn secondary" id="btn-victory-menu">Menu Utama</button>
         </div>
       </div>
     </div>
@@ -1174,6 +1524,61 @@
           gain.connect(this.ctx.destination);
           osc.start(now + idx * 0.08);
           osc.stop(now + idx * 0.08 + 0.35);
+        });
+      }
+
+      playPotion(type = 'HP') {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const notes = type === 'FPS'
+          ? [440, 659.25, 880, 1318.51]
+          : (type === 'SHIELD' ? [392, 523.25, 783.99, 1046.5] : [349.23, 440, 587.33, 880]);
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type === 'SHIELD' ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.12, now + idx * 0.065 + 0.24);
+          gain.gain.setValueAtTime(0.22, now + idx * 0.065);
+          gain.gain.exponentialRampToValueAtTime(0.008, now + idx * 0.065 + 0.28);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.065);
+          osc.stop(now + idx * 0.065 + 0.30);
+        });
+      }
+
+      playShieldDeflect() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(740, now);
+        osc.frequency.exponentialRampToValueAtTime(1480, now + 0.14);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.008, now + 0.18);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+
+      playPortalWarp() {
+        if (!this.enabled || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        [220, 330, 440, 660, 880].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.65, now + 0.72);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.006, now + 0.78);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + 0.82);
         });
       }
 
@@ -1610,15 +2015,15 @@
     const LEVELS = [
       {
         id: 1,
-        name: "Catacomb Ruins",
-        desc: "Reruntuhan lumut hijau ramah pemula dengan peti permulaan.",
-        floors: 30,
+        name: "Menara Rimba Zamrud",
+        desc: "Ngarai air terjun & batu lumut purba. Gerbang awal ekspedisi.",
+        floors: 15,
         towerColor1: '#64748b',
         towerColor2: '#334155',
         mortar: '#1e293b',
         hasMoss: true,
-        ambient: 0x475569,
-        skyColor: 0x09101d,
+        ambient: 0x5c726a,
+        skyColor: 0x0b161b,
         speed: 1.0,
         unlocked: true,
         highScore: 0,
@@ -1626,64 +2031,64 @@
       },
       {
         id: 2,
-        name: "Sunken Aqueduct",
-        desc: "Kuil air purba dengan platform rapuh yang runtuh sekejap.",
-        floors: 38,
+        name: "Menara Glasier Aurora",
+        desc: "Puncak es berkilau di bawah aurora dengan lantai licin & angin dingin.",
+        floors: 15,
         towerColor1: '#0e7490',
         towerColor2: '#164e63',
         mortar: '#083344',
-        hasMoss: true,
-        ambient: 0x0891b2,
-        skyColor: 0x041824,
-        speed: 1.1,
+        hasMoss: false,
+        ambient: 0x38bdf8,
+        skyColor: 0x061926,
+        speed: 1.08,
         unlocked: true,
         highScore: 0,
         stars: 0
       },
       {
         id: 3,
-        name: "Magma Citadel",
-        desc: "Menara lahar membara dengan bola api berpatroli & duri waktu.",
-        floors: 46,
+        name: "Benteng Magma Purba",
+        desc: "Menara gunung berapi membara dengan semburan api & lemparan batu.",
+        floors: 15,
         towerColor1: '#991b1b',
         towerColor2: '#450a0a',
         mortar: '#260404',
         hasMoss: false,
-        ambient: 0xb91c1c,
-        skyColor: 0x1f0606,
-        speed: 1.2,
+        ambient: 0xd97706,
+        skyColor: 0x1f0806,
+        speed: 1.15,
         unlocked: true,
         highScore: 0,
         stars: 0
       },
       {
         id: 4,
-        name: "Celestial Spire",
-        desc: "Menara angin emas dengan pegas super cepat & ayunan gada.",
-        floors: 54,
+        name: "Kuil Langit Emas",
+        desc: "Menara awan megah dengan kapak bandul raksasa & jembatan tangan titan.",
+        floors: 15,
         towerColor1: '#d97706',
         towerColor2: '#78350f',
         mortar: '#451a03',
         hasMoss: false,
-        ambient: 0xb45309,
-        skyColor: 0x101a33,
-        speed: 1.32,
+        ambient: 0xf59e0b,
+        skyColor: 0x131d36,
+        speed: 1.22,
         unlocked: true,
         highScore: 0,
         stars: 0
       },
       {
         id: 5,
-        name: "Shadow Throne",
-        desc: "Takhta kegelapan obsidian. Gabungan rintangan puncak & Mahkota Raja!",
-        floors: 65,
+        name: "Takhta Gerhana Obsidian",
+        desc: "Puncak tergelap di bawah gerhana bulan. Seluruh jebakan monster bersatu!",
+        floors: 15,
         towerColor1: '#581c87',
         towerColor2: '#2e1065',
         mortar: '#17072b',
         hasMoss: false,
-        ambient: 0x6b21a8,
-        skyColor: 0x0d031c,
-        speed: 1.45,
+        ambient: 0x9333ea,
+        skyColor: 0x0d041c,
+        speed: 1.30,
         unlocked: true,
         highScore: 0,
         stars: 0
@@ -1786,6 +2191,8 @@
       prevY: 0.17,
       vy: 0,
       steer: 0,
+      lastMoveDir: -1,
+      jumpHeld: false,
       isSmashing: false,
       smashCooldown: 0,
       jumpCooldown: 0.1,
@@ -1799,8 +2206,12 @@
       lastPlatformId: -1,
       currentFloor: 1,
       highestFloor: 1,
+      towerNumber: 1,
+      totalFloorOffset: 0,
       checkpoint: activeCheckpoint,
       invulnerableTimer: 0,
+      fpsTimer: 0,
+      shieldTimer: 0,
       isRespawning: false,
       isGrounded: true,
       squash: 1.0,
@@ -1814,15 +2225,22 @@
       angle: 0,
       currentY: 3.2,
       lookTargetY: 1.25,
-      shake: 0
+      shake: 0,
+      fpsBlend: 0,
+      fpsLookDir: -1,
+      fpsLookPitch: 0
     };
 
     let currentLevel = LEVELS[0];
     let isGameRunning = false;
     let isPaused = false;
+    let isTransitioning = false;
     let gameTime = 0;
     let clock = new THREE.Clock();
 
+    const elHud = document.getElementById('hud');
+    const elTouchControls = document.getElementById('touch-controls');
+    const elDpadZone = document.getElementById('dpad-zone');
     const elScore = document.getElementById('hud-score');
     const elCoins = document.getElementById('hud-coins');
     const elFloor = document.getElementById('hud-floor');
@@ -1838,6 +2256,19 @@
     const elAggroVignette = document.getElementById('aggro-vignette');
     const elProgressFill = document.getElementById('hud-progress-fill');
     const elFloatingScores = document.getElementById('floating-scores');
+    const elFpsOverlay = document.getElementById('fps-overlay');
+    const elPillFps = document.getElementById('pill-fps');
+    const elPillFpsTime = document.getElementById('pill-fps-time');
+    const elPillFpsBar = document.getElementById('pill-fps-bar');
+    const elPillShield = document.getElementById('pill-shield');
+    const elPillShieldTime = document.getElementById('pill-shield-time');
+    const elPillShieldBar = document.getElementById('pill-shield-bar');
+    const elSceneTrans = document.getElementById('scene-transition');
+    const elTransKicker = document.getElementById('trans-kicker');
+    const elTransTitle = document.getElementById('trans-title');
+    const elTransSub = document.getElementById('trans-sub');
+    const elMenuBestFloor = document.getElementById('menu-best-floor');
+    const elMenuBestScore = document.getElementById('menu-best-score');
 
     const menuMain = document.getElementById('menu-main');
     const menuLevels = document.getElementById('menu-levels');
@@ -1845,6 +2276,74 @@
     const menuPause = document.getElementById('menu-pause');
     const menuGameOver = document.getElementById('menu-gameover');
     const menuVictory = document.getElementById('menu-victory');
+
+    // =========================================================================
+    // CINEMATIC SCENE & PORTAL TRANSITION CHOREOGRAPHY
+    // =========================================================================
+    const SceneTransition = {
+      timers: [],
+      clearTimers() {
+        this.timers.forEach(t => clearTimeout(t));
+        this.timers = [];
+      },
+      play(opts, midCallback, endCallback) {
+        if (!elSceneTrans) {
+          if (midCallback) midCallback();
+          if (endCallback) endCallback();
+          return;
+        }
+        this.clearTimers();
+        isTransitioning = true;
+        const mode = (opts && opts.mode) || 'curtain';
+        const holdMs = (opts && opts.holdMs) || (mode === 'portal' ? 680 : (mode === 'respawn' ? 140 : 260));
+        const inMs = mode === 'respawn' ? 140 : 280;
+        const outMs = mode === 'respawn' ? 220 : 380;
+
+        elSceneTrans.classList.remove('portal-mode', 'respawn-mode', 'active');
+        if (mode === 'portal') elSceneTrans.classList.add('portal-mode');
+        if (mode === 'respawn') elSceneTrans.classList.add('respawn-mode');
+
+        if (elTransKicker) elTransKicker.textContent = (opts && opts.kicker) || 'EKSPEDISI MENARA';
+        if (elTransTitle) elTransTitle.textContent = (opts && opts.title) || 'MEMUAT AREA...';
+        if (elTransSub) elTransSub.textContent = (opts && opts.sub) || '';
+
+        // Trigger reflow then animate in
+        void elSceneTrans.offsetWidth;
+        elSceneTrans.classList.add('active');
+
+        this.timers.push(setTimeout(() => {
+          try { if (midCallback) midCallback(); } catch (e) { console.error(e); }
+        }, inMs));
+
+        this.timers.push(setTimeout(() => {
+          elSceneTrans.classList.remove('active');
+        }, inMs + holdMs));
+
+        this.timers.push(setTimeout(() => {
+          isTransitioning = false;
+          elSceneTrans.classList.remove('portal-mode', 'respawn-mode');
+          try { if (endCallback) endCallback(); } catch (e) { console.error(e); }
+        }, inMs + holdMs + outMs));
+      }
+    };
+
+    function syncPlayfieldVisibility(showGameplayUI) {
+      if (elHud) {
+        elHud.style.opacity = showGameplayUI ? '1' : '0';
+        elHud.style.visibility = showGameplayUI ? 'visible' : 'hidden';
+      }
+      if (elTouchControls) {
+        elTouchControls.style.opacity = showGameplayUI ? '1' : '0';
+        elTouchControls.style.visibility = showGameplayUI ? 'visible' : 'hidden';
+      }
+      const elPotionHud = document.getElementById('potion-hud');
+      if (elPotionHud) {
+        elPotionHud.style.visibility = showGameplayUI ? 'visible' : 'hidden';
+      }
+      if (!showGameplayUI && elFpsOverlay) {
+        elFpsOverlay.classList.remove('active');
+      }
+    }
 
     // =========================================================================
     // SCENIC PARALLAX BACKDROP & VISUAL FEEDBACK HELPERS
@@ -1855,30 +2354,32 @@
     function setSceneBackdrop(mode, levelId) {
       if (!elBgImg || !elBgTint) return;
       let targetSrc = 'bg_tower_forest.jpg';
-      let filterCss = 'brightness(0.86) contrast(1.06)';
-      let tintCss = 'linear-gradient(180deg, rgba(11,15,25,0.25) 0%, rgba(11,15,25,0.10) 55%, rgba(11,15,25,0.52) 100%)';
+      let filterCss = 'brightness(0.88) contrast(1.06) saturate(1.06)';
+      let tintCss = 'linear-gradient(180deg, rgba(10,18,22,0.22) 0%, rgba(10,18,22,0.08) 55%, rgba(10,18,22,0.52) 100%)';
 
       if (levelId === 2) {
-        targetSrc = 'bg_tower_celestial.jpg';
-        filterCss = 'brightness(0.84) saturate(1.12) hue-rotate(-14deg)';
-        tintCss = 'linear-gradient(180deg, rgba(6,24,38,0.26) 0%, rgba(8,47,73,0.10) 55%, rgba(6,24,38,0.52) 100%)';
+        targetSrc = 'bg_tower_ice.jpg';
+        filterCss = 'brightness(0.90) contrast(1.05) saturate(1.08)';
+        tintCss = 'linear-gradient(180deg, rgba(6,24,38,0.20) 0%, rgba(8,47,73,0.08) 55%, rgba(6,24,38,0.48) 100%)';
       } else if (levelId === 3) {
         targetSrc = 'bg_tower_citadel.jpg';
-        filterCss = 'brightness(0.84) saturate(1.15) contrast(1.06)';
-        tintCss = 'linear-gradient(180deg, rgba(28,8,8,0.26) 0%, rgba(69,10,10,0.12) 55%, rgba(28,8,8,0.56) 100%)';
+        filterCss = 'brightness(0.84) saturate(1.14) contrast(1.06)';
+        tintCss = 'linear-gradient(180deg, rgba(28,8,8,0.24) 0%, rgba(69,10,10,0.10) 55%, rgba(24,6,6,0.54) 100%)';
       } else if (levelId === 4) {
         targetSrc = 'bg_tower_celestial.jpg';
-        filterCss = 'brightness(0.92) saturate(1.18) hue-rotate(18deg)';
-        tintCss = 'linear-gradient(180deg, rgba(15,23,50,0.22) 0%, rgba(180,83,9,0.10) 55%, rgba(15,23,42,0.50) 100%)';
+        filterCss = 'brightness(0.92) saturate(1.12) contrast(1.04)';
+        tintCss = 'linear-gradient(180deg, rgba(15,23,50,0.18) 0%, rgba(180,83,9,0.08) 55%, rgba(15,23,42,0.48) 100%)';
       } else if (levelId === 5) {
-        targetSrc = 'bg_tower_citadel.jpg';
-        filterCss = 'brightness(0.76) saturate(1.22) hue-rotate(248deg)';
-        tintCss = 'linear-gradient(180deg, rgba(19,6,34,0.34) 0%, rgba(59,7,100,0.16) 55%, rgba(15,4,28,0.62) 100%)';
+        targetSrc = 'bg_tower_shadow.jpg';
+        filterCss = 'brightness(0.88) saturate(1.12) contrast(1.08)';
+        tintCss = 'linear-gradient(180deg, rgba(16,6,30,0.24) 0%, rgba(45,10,75,0.10) 55%, rgba(12,4,24,0.58) 100%)';
       }
 
       if (currentBackdropSrc !== targetSrc) {
         currentBackdropSrc = targetSrc;
+        elBgImg.style.opacity = '0.35';
         elBgImg.src = targetSrc;
+        setTimeout(() => { if (elBgImg) elBgImg.style.opacity = '1'; }, 120);
       }
       elBgImg.style.filter = filterCss;
       elBgTint.style.background = tintCss;
@@ -2090,11 +2591,12 @@
     }
 
     function updateGfxButtons() {
-      const label = graphicsQuality === 'HIGH' ? '✨ GRAFIK: TINGGI (HIGH 60FPS)' : '⚡ GRAFIK: SEDANG (HEMAT BATERAI)';
-      const btnMain = document.getElementById('btn-main-gfx-toggle');
+      const mainLabel = graphicsQuality === 'HIGH' ? 'Grafik: Tinggi' : 'Grafik: Hemat';
+      const pauseLabel = graphicsQuality === 'HIGH' ? 'Grafik: Tinggi (60 FPS)' : 'Grafik: Sedang (Hemat Baterai)';
+      const txtMainGfx = document.getElementById('txt-main-gfx');
       const btnPause = document.getElementById('btn-pause-gfx-toggle');
-      if (btnMain) btnMain.textContent = label;
-      if (btnPause) btnPause.textContent = label;
+      if (txtMainGfx) txtMainGfx.textContent = mainLabel;
+      if (btnPause) btnPause.textContent = pauseLabel;
     }
 
     function onWindowResize() {
@@ -2107,208 +2609,342 @@
     function createAdventurer() {
       playerGroup = new THREE.Group();
 
-      // Realistic Canvas-Textured PBR Materials for the Explorer Character
+      // Organic High-Detail PBR Materials (Sculpted Explorer — Zero Blocky Primitives)
       const PA = window.ProceduralAssets;
-      const tunicTex = PA ? PA.getFabricTexture('#16a34a', '#4ade80') : null;
-      const pantTex = PA ? PA.getFabricTexture('#14532d', '#22c55e') : null;
-      const hatTex = PA ? PA.getFabricTexture('#ea580c', '#fdba74') : null;
-      const leatherTex = PA ? PA.getLeatherTexture('#5c2d16') : null;
-      const bootTex = PA ? PA.getLeatherTexture('#3f200c') : null;
-      const scarfTex = PA ? PA.getFabricTexture('#dc2626', '#f87171') : null;
+      const tunicTex = PA ? PA.getFabricTexture('#1e6b45', '#4ade80') : null;
+      const pantTex = PA ? PA.getFabricTexture('#1d3549', '#3b5c78') : null;
+      const hatTex = PA ? PA.getFabricTexture('#9a4318', '#e58e4c') : null;
+      const leatherTex = PA ? PA.getLeatherTexture('#5a2c14') : null;
+      const bootTex = PA ? PA.getLeatherTexture('#381c0c') : null;
+      const scarfTex = PA ? PA.getFabricTexture('#b91c1c', '#ef4444') : null;
 
-      const tunicMat = new THREE.MeshStandardMaterial({ map: tunicTex, color: 0xffffff, roughness: 0.65, metalness: 0.05 });
-      const tunicDarkMat = new THREE.MeshStandardMaterial({ map: pantTex, color: 0xffffff, roughness: 0.72, metalness: 0.05 });
-      const scarfMat = new THREE.MeshStandardMaterial({ map: scarfTex, color: 0xffffff, roughness: 0.58, metalness: 0.04, side: THREE.DoubleSide });
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xfed7aa, roughness: 0.62, metalness: 0.0 });
-      const noseMat = new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.60, metalness: 0.0 });
-      const cheekMat = new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.50 });
-      const eyeWhiteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
-      const pupilGlintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const hairMat = new THREE.MeshStandardMaterial({ color: 0x6b2f0b, roughness: 0.80, metalness: 0.0 });
-      const hatMat = new THREE.MeshStandardMaterial({ map: hatTex, color: 0xffffff, roughness: 0.62, metalness: 0.05 });
-      const hatBandMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xffffff, roughness: 0.72, metalness: 0.06 });
-      const featherMat = new THREE.MeshStandardMaterial({ color: 0xfde047, roughness: 0.35, metalness: 0.15 });
-      const beltMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xffffff, roughness: 0.72, metalness: 0.12 });
-      const buckleMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.92, roughness: 0.18 });
-      const bootMat = new THREE.MeshStandardMaterial({ map: bootTex, color: 0xffffff, roughness: 0.70, metalness: 0.12 });
-      const soleMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.85, metalness: 0.05 });
-      const gloveMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xfde047, roughness: 0.60, metalness: 0.1 });
-      const satchelMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xc2410c, roughness: 0.68, metalness: 0.08 });
-      const collarMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.75 });
+      const tunicMat = new THREE.MeshStandardMaterial({ map: tunicTex, color: 0xffffff, roughness: 0.68, metalness: 0.04 });
+      const pantMat = new THREE.MeshStandardMaterial({ map: pantTex, color: 0xffffff, roughness: 0.76, metalness: 0.04 });
+      const scarfMat = new THREE.MeshStandardMaterial({ map: scarfTex, color: 0xffffff, roughness: 0.62, metalness: 0.03, side: THREE.DoubleSide });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf6c99f, roughness: 0.56, metalness: 0.02 });
+      const noseMat = new THREE.MeshStandardMaterial({ color: 0xe9a982, roughness: 0.58, metalness: 0.0 });
+      const browMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
+      const eyeWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.20, metalness: 0.05 });
+      const irisMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.15, metalness: 0.15 });
+      const pupilMat = new THREE.MeshBasicMaterial({ color: 0x090d16 });
+      const glintMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x4c2008, roughness: 0.82, metalness: 0.04 });
+      const hatMat = new THREE.MeshStandardMaterial({ map: hatTex, color: 0xffffff, roughness: 0.64, metalness: 0.04 });
+      const leatherMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xffffff, roughness: 0.66, metalness: 0.10 });
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.88, roughness: 0.22 });
+      const bootMat = new THREE.MeshStandardMaterial({ map: bootTex, color: 0xffffff, roughness: 0.62, metalness: 0.10 });
+      const soleMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.90, metalness: 0.04 });
+      const gloveMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0x92400e, roughness: 0.62, metalness: 0.08 });
+      const packMat = new THREE.MeshStandardMaterial({ map: leatherTex, color: 0xa14217, roughness: 0.70, metalness: 0.08 });
+      const rollMat = new THREE.MeshStandardMaterial({ map: tunicTex, color: 0xcbd5e1, roughness: 0.78 });
+      const featherMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x713f12, emissiveIntensity: 0.22, roughness: 0.35, metalness: 0.12 });
 
       const bodyRig = new THREE.Group();
       playerGroup.add(bodyRig);
 
-      // 1. Torso + Flowing Explorer Scarf
+      // 1. Sculpted Athletic Torso, Shoulder Pauldrons, Pack & 3-Segment Flowing Scarf
       const torsoGroup = new THREE.Group();
       bodyRig.add(torsoGroup);
 
-      const tunic = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.35, 0.44, 12), tunicMat);
-      tunic.position.y = 0.54;
-      torsoGroup.add(tunic);
+      // Tapered curved chest + waist
+      const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.20, 0.30, 16), tunicMat);
+      chest.position.y = 0.63;
+      chest.scale.set(1.06, 1.0, 0.86);
+      torsoGroup.add(chest);
 
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.10, 10), scarfMat);
-      collar.position.y = 0.76;
-      torsoGroup.add(collar);
+      const upperChestCap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 10), tunicMat);
+      upperChestCap.position.y = 0.74;
+      upperChestCap.scale.set(1.05, 0.52, 0.84);
+      torsoGroup.add(upperChestCap);
 
-      // Flowing dynamic scarf tail behind neck
-      const scarfPivot = new THREE.Group();
-      scarfPivot.position.set(0, 0.76, -0.22);
-      const scarfTail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.05, 0.48), scarfMat);
-      scarfTail.position.set(0, -0.06, -0.22);
-      scarfTail.rotation.x = -0.35;
-      scarfPivot.add(scarfTail);
-      torsoGroup.add(scarfPivot);
+      // Flared tunic skirt over hips
+      const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.28, 0.20, 16), tunicMat);
+      skirt.position.y = 0.41;
+      skirt.scale.set(1.04, 1.0, 0.88);
+      torsoGroup.add(skirt);
 
-      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.355, 0.355, 0.08, 12), beltMat);
-      belt.position.y = 0.38;
+      // Leather belt & rounded brass buckle
+      const belt = new THREE.Mesh(new THREE.TorusGeometry(0.225, 0.036, 10, 20), leatherMat);
+      belt.rotation.x = Math.PI / 2;
+      belt.position.y = 0.49;
+      belt.scale.set(1.03, 0.88, 1.0);
       torsoGroup.add(belt);
 
-      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.06), buckleMat);
-      buckle.position.set(0, 0.38, 0.34);
+      const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.014, 8, 12), brassMat);
+      buckle.position.set(0, 0.49, 0.22);
       torsoGroup.add(buckle);
 
-      const satchel = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.32, 0.22), satchelMat);
-      satchel.position.set(0, 0.58, -0.24);
-      torsoGroup.add(satchel);
+      // Diagonal adventurer bandolier strap
+      const strap = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.024, 8, 20), leatherMat);
+      strap.position.set(0, 0.62, 0.01);
+      strap.rotation.set(0.35, 0.25, 0.68);
+      strap.scale.set(1.0, 1.2, 0.9);
+      torsoGroup.add(strap);
 
-      const satchelLatch = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.05), buckleMat);
-      satchelLatch.position.set(0, 0.58, -0.36);
-      torsoGroup.add(satchelLatch);
-
-      // 2. Head Group (Pivoted at neck y = 0.82)
-      const headGroup = new THREE.Group();
-      headGroup.position.set(0, 0.82, 0);
-      bodyRig.add(headGroup);
-
-      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.29, 14, 12), skinMat);
-      headMesh.position.set(0, 0.22, 0);
-      headGroup.add(headMesh);
-
-      const hairBack = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.32, 0.18, 12, 1, false, 0, Math.PI), hairMat);
-      hairBack.rotation.y = Math.PI / 2;
-      hairBack.position.set(0, 0.22, -0.06);
-      headGroup.add(hairBack);
-
-      const bangs = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.12), hairMat);
-      bangs.position.set(0, 0.36, 0.24);
-      headGroup.add(bangs);
-
-      // Expressive Eyes Group (for smooth natural blinking!)
-      const eyesGroup = new THREE.Group();
-      headGroup.add(eyesGroup);
-      const eyeGeo = new THREE.BoxGeometry(0.09, 0.12, 0.04);
-      const pupilGeo = new THREE.BoxGeometry(0.05, 0.07, 0.05);
-      const glintGeo = new THREE.BoxGeometry(0.02, 0.02, 0.06);
-
+      // Curved leather shoulder pauldrons
       [-1, 1].forEach(side => {
-        const eye = new THREE.Mesh(eyeGeo, eyeWhiteMat);
-        eye.position.set(side * 0.11, 0.25, 0.27);
-        eyesGroup.add(eye);
-        const pupil = new THREE.Mesh(pupilGeo, pupilMat);
-        pupil.position.set(side * 0.10, 0.25, 0.28);
-        eyesGroup.add(pupil);
-        const glint = new THREE.Mesh(glintGeo, pupilGlintMat);
-        glint.position.set(side * 0.11, 0.27, 0.29);
-        eyesGroup.add(glint);
+        const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), leatherMat);
+        pauldron.position.set(side * 0.27, 0.74, 0);
+        pauldron.scale.set(1.0, 0.72, 0.95);
+        torsoGroup.add(pauldron);
       });
 
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), noseMat);
-      nose.position.set(0, 0.19, 0.30);
+      // Rounded scarf collar & 3-segment flowing scarf ribbon
+      const collar = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.055, 10, 18), scarfMat);
+      collar.rotation.x = Math.PI / 2;
+      collar.position.y = 0.81;
+      torsoGroup.add(collar);
+
+      const scarfSeg1 = new THREE.Group();
+      scarfSeg1.position.set(0, 0.80, -0.17);
+      const scMesh1 = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.075, 0.22, 10), scarfMat);
+      scMesh1.rotation.x = Math.PI / 2;
+      scMesh1.scale.set(1.35, 1.0, 0.28);
+      scMesh1.position.set(0, -0.02, -0.11);
+      scarfSeg1.add(scMesh1);
+      torsoGroup.add(scarfSeg1);
+
+      const scarfSeg2 = new THREE.Group();
+      scarfSeg2.position.set(0, -0.04, -0.21);
+      const scMesh2 = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.062, 0.22, 10), scarfMat);
+      scMesh2.rotation.x = Math.PI / 2;
+      scMesh2.scale.set(1.3, 1.0, 0.24);
+      scMesh2.position.set(0, -0.01, -0.10);
+      scarfSeg2.add(scMesh2);
+      scarfSeg1.add(scarfSeg2);
+
+      const scarfSeg3 = new THREE.Group();
+      scarfSeg3.position.set(0, -0.02, -0.20);
+      const scMesh3 = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.20, 8), scarfMat);
+      scMesh3.rotation.x = -Math.PI / 2;
+      scMesh3.scale.set(1.15, 1.0, 0.22);
+      scMesh3.position.set(0, 0, -0.09);
+      scarfSeg3.add(scMesh3);
+      scarfSeg2.add(scarfSeg3);
+
+      // Rounded Explorer Backpack + Rolled Canvas Bedroll
+      const satchel = new THREE.Group();
+      satchel.position.set(0, 0.62, -0.22);
+      const packBody = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), packMat);
+      packBody.scale.set(1.02, 1.12, 0.68);
+      satchel.add(packBody);
+      const bedroll = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.34, 12), rollMat);
+      bedroll.rotation.z = Math.PI / 2;
+      bedroll.position.set(0, 0.17, 0.02);
+      satchel.add(bedroll);
+      const packClasp = new THREE.Mesh(new THREE.SphereGeometry(0.036, 8, 8), brassMat);
+      packClasp.position.set(0, 0.02, -0.12);
+      satchel.add(packClasp);
+      torsoGroup.add(satchel);
+
+      // 2. Sculpted Head & Organic Explorer Hat
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.86, 0);
+      bodyRig.add(headGroup);
+
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 0.12, 12), skinMat);
+      neck.position.y = 0.03;
+      headGroup.add(neck);
+
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 16), skinMat);
+      headMesh.position.set(0, 0.21, 0.01);
+      headMesh.scale.set(0.96, 1.06, 0.98);
+      headGroup.add(headMesh);
+
+      // Sculpted ears
+      [-1, 1].forEach(side => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 8), skinMat);
+        ear.position.set(side * 0.225, 0.20, -0.01);
+        ear.scale.set(0.55, 1.0, 0.85);
+        headGroup.add(ear);
+      });
+
+      // Layered organic hair locks (swept back + sideburns + forehead fringe)
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.248, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.64), hairMat);
+      hairCap.position.set(0, 0.23, -0.02);
+      hairCap.rotation.x = -0.35;
+      headGroup.add(hairCap);
+
+      for (let h = -2; h <= 2; h++) {
+        const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.14, 8), hairMat);
+        tuft.position.set(h * 0.075, 0.34 - Math.abs(h) * 0.015, 0.17 - Math.abs(h) * 0.03);
+        tuft.rotation.set(0.95, h * 0.15, h * 0.22);
+        headGroup.add(tuft);
+      }
+
+      // Expressive Rounded Eyes (sclera + colored iris + pupil + specular catchlight + brows)
+      const eyesGroup = new THREE.Group();
+      headGroup.add(eyesGroup);
+      [-1, 1].forEach(side => {
+        const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 10), eyeWhiteMat);
+        sclera.position.set(side * 0.09, 0.23, 0.205);
+        sclera.scale.set(0.95, 1.12, 0.55);
+        eyesGroup.add(sclera);
+
+        const iris = new THREE.Mesh(new THREE.SphereGeometry(0.033, 10, 8), irisMat);
+        iris.position.set(side * 0.088, 0.23, 0.228);
+        iris.scale.set(1.0, 1.08, 0.5);
+        eyesGroup.add(iris);
+
+        const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), pupilMat);
+        pupil.position.set(side * 0.088, 0.23, 0.242);
+        pupil.scale.set(1.0, 1.05, 0.4);
+        eyesGroup.add(pupil);
+
+        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.011, 6, 6), glintMat);
+        glint.position.set(side * 0.098, 0.246, 0.248);
+        eyesGroup.add(glint);
+
+        const brow = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.012, 0.095, 8), browMat);
+        brow.rotation.z = Math.PI / 2 + side * 0.12;
+        brow.position.set(side * 0.092, 0.30, 0.22);
+        headGroup.add(brow);
+      });
+
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), noseMat);
+      nose.position.set(0, 0.18, 0.242);
+      nose.scale.set(0.95, 0.85, 1.15);
       headGroup.add(nose);
 
-      const cheekGeo = new THREE.CircleGeometry(0.05, 8);
-      const leftCheek = new THREE.Mesh(cheekGeo, cheekMat);
-      leftCheek.position.set(-0.18, 0.16, 0.24);
-      leftCheek.rotation.y = -0.4;
-      headGroup.add(leftCheek);
-
-      const rightCheek = new THREE.Mesh(cheekGeo, cheekMat);
-      rightCheek.position.set(0.18, 0.16, 0.24);
-      rightCheek.rotation.y = 0.4;
-      headGroup.add(rightCheek);
-
-      // Explorer Hat
+      // Curved Sculpted Explorer Hat + Arched Plume Feather
       const hatGroup = new THREE.Group();
-      hatGroup.position.set(0, 0.40, 0);
+      hatGroup.position.set(0, 0.38, -0.01);
+      hatGroup.rotation.x = -0.08;
       headGroup.add(hatGroup);
 
-      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.045, 16), hatMat);
+      const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.50, 0.038, 22), hatMat);
+      hatBrim.scale.set(1.02, 1.0, 1.12);
       hatGroup.add(hatBrim);
 
-      const hatDome = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.26, 14), hatMat);
-      hatDome.position.y = 0.14;
-      hatGroup.add(hatDome);
+      const hatCrown = new THREE.Mesh(new THREE.SphereGeometry(0.27, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), hatMat);
+      hatCrown.position.y = 0.01;
+      hatCrown.scale.set(0.96, 1.05, 1.08);
+      hatGroup.add(hatCrown);
 
-      const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.055, 14), hatBandMat);
-      hatBand.position.y = 0.04;
+      const hatBand = new THREE.Mesh(new THREE.TorusGeometry(0.255, 0.028, 8, 22), leatherMat);
+      hatBand.rotation.x = Math.PI / 2;
+      hatBand.position.y = 0.038;
+      hatBand.scale.set(0.96, 1.08, 1.0);
       hatGroup.add(hatBand);
 
-      const feather = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.15, 0.025), featherMat);
-      feather.position.set(-0.35, 0.12, 0);
-      feather.rotation.z = -0.25;
+      const feather = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.26, 8), featherMat);
+      feather.scale.set(0.35, 1.0, 1.1);
+      feather.position.set(-0.26, 0.14, -0.04);
+      feather.rotation.set(-0.25, 0.2, 0.42);
       hatGroup.add(feather);
 
-      // 3. Arms
-      const leftArmGroup = new THREE.Group();
-      leftArmGroup.position.set(-0.38, 0.70, 0);
-      bodyRig.add(leftArmGroup);
-      const leftSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.19, 10), tunicMat);
-      leftSleeve.position.y = -0.09;
-      leftArmGroup.add(leftSleeve);
-      const leftHand = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), gloveMat);
-      leftHand.position.y = -0.23;
-      leftArmGroup.add(leftHand);
+      // 3. Articulated 2-Segment Arms (Upper Sleeve + Elbow + Forearm Bracer + Sculpted Glove Hand)
+      function buildArticulatedArm(side) {
+        const shoulder = new THREE.Group();
+        shoulder.position.set(side * 0.29, 0.72, 0);
+        const upper = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.062, 0.19, 12), tunicMat);
+        upper.position.y = -0.095;
+        shoulder.add(upper);
 
-      const rightArmGroup = new THREE.Group();
-      rightArmGroup.position.set(0.38, 0.70, 0);
-      bodyRig.add(rightArmGroup);
-      const rightSleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.19, 10), tunicMat);
-      rightSleeve.position.y = -0.09;
-      rightArmGroup.add(rightSleeve);
-      const rightHand = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), gloveMat);
-      rightHand.position.y = -0.23;
-      rightArmGroup.add(rightHand);
+        const elbow = new THREE.Group();
+        elbow.position.set(0, -0.19, 0);
+        const elbowCap = new THREE.Mesh(new THREE.SphereGeometry(0.060, 10, 8), tunicMat);
+        elbow.add(elbowCap);
+        const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.050, 0.16, 12), leatherMat);
+        forearm.position.y = -0.085;
+        elbow.add(forearm);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 8), gloveMat);
+        hand.position.y = -0.18;
+        hand.scale.set(0.92, 1.08, 0.95);
+        elbow.add(hand);
+        const thumb = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 6), gloveMat);
+        thumb.position.set(-side * 0.048, -0.165, 0.032);
+        elbow.add(thumb);
 
-      // 4. Legs & Stitched Leather Boots
-      const leftLegGroup = new THREE.Group();
-      leftLegGroup.position.set(-0.16, 0.34, 0);
-      bodyRig.add(leftLegGroup);
-      const leftPant = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.16, 10), tunicDarkMat);
-      leftPant.position.y = -0.08;
-      leftLegGroup.add(leftPant);
-      const leftBoot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.25), bootMat);
-      leftBoot.position.set(0, -0.24, 0.04);
-      leftLegGroup.add(leftBoot);
-      const leftSole = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.04, 0.26), soleMat);
-      leftSole.position.set(0, -0.32, 0.04);
-      leftLegGroup.add(leftSole);
+        shoulder.add(elbow);
+        bodyRig.add(shoulder);
+        return { shoulder, elbow };
+      }
+      const leftArmRig = buildArticulatedArm(-1);
+      const rightArmRig = buildArticulatedArm(1);
 
-      const rightLegGroup = new THREE.Group();
-      rightLegGroup.position.set(0.16, 0.34, 0);
-      bodyRig.add(rightLegGroup);
-      const rightPant = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.09, 0.16, 10), tunicDarkMat);
-      rightPant.position.y = -0.08;
-      rightLegGroup.add(rightPant);
-      const rightBoot = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.18, 0.25), bootMat);
-      rightBoot.position.set(0, -0.24, 0.04);
-      rightLegGroup.add(rightBoot);
-      const rightSole = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.04, 0.26), soleMat);
-      rightSole.position.set(0, -0.32, 0.04);
-      rightLegGroup.add(rightSole);
+      // 4. Articulated 2-Segment Legs & Rounded Sculpted Leather Boots
+      function buildArticulatedLeg(side) {
+        const hip = new THREE.Group();
+        hip.position.set(side * 0.125, 0.36, 0);
+        const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.072, 0.18, 12), pantMat);
+        thigh.position.y = -0.09;
+        hip.add(thigh);
+
+        const knee = new THREE.Group();
+        knee.position.set(0, -0.18, 0);
+        const kneeJoint = new THREE.Mesh(new THREE.SphereGeometry(0.070, 10, 8), pantMat);
+        knee.add(kneeJoint);
+        const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.070, 0.064, 0.14, 12), bootMat);
+        shin.position.y = -0.07;
+        knee.add(shin);
+
+        // Rounded explorer boot foot (zero cubes!)
+        const bootFoot = new THREE.Mesh(new THREE.SphereGeometry(0.082, 12, 10), bootMat);
+        bootFoot.position.set(0, -0.155, 0.055);
+        bootFoot.scale.set(0.92, 0.72, 1.48);
+        knee.add(bootFoot);
+
+        const sole = new THREE.Mesh(new THREE.CylinderGeometry(0.078, 0.084, 0.028, 12), soleMat);
+        sole.position.set(0, -0.195, 0.055);
+        sole.scale.set(0.95, 1.0, 1.45);
+        knee.add(sole);
+
+        hip.add(knee);
+        bodyRig.add(hip);
+        return { hip, knee };
+      }
+      const leftLegRig = buildArticulatedLeg(-1);
+      const rightLegRig = buildArticulatedLeg(1);
+
+      // 5. Golden Trap-Immunity Shield Aura (visible when SHIELD potion is active)
+      const shieldAuraGroup = new THREE.Group();
+      shieldAuraGroup.position.set(0, 0.68, 0);
+      shieldAuraGroup.visible = false;
+      const shieldDomeMat = new THREE.MeshStandardMaterial({
+        color: 0xfde047,
+        emissive: 0xf59e0b,
+        emissiveIntensity: 0.65,
+        roughness: 0.15,
+        metalness: 0.3,
+        transparent: true,
+        opacity: 0.24,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const shieldDome = new THREE.Mesh(new THREE.SphereGeometry(0.76, 20, 16), shieldDomeMat);
+      shieldAuraGroup.add(shieldDome);
+      const shieldRingMat = new THREE.MeshBasicMaterial({
+        color: 0xfef08a,
+        transparent: true,
+        opacity: 0.75,
+        blending: THREE.AdditiveBlending
+      });
+      const shieldRing1 = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.022, 8, 28), shieldRingMat);
+      shieldRing1.rotation.x = Math.PI * 0.45;
+      shieldAuraGroup.add(shieldRing1);
+      const shieldRing2 = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.018, 8, 24), shieldRingMat);
+      shieldRing2.rotation.y = Math.PI * 0.35;
+      shieldAuraGroup.add(shieldRing2);
+      playerGroup.add(shieldAuraGroup);
 
       heroRig = {
         root: playerGroup,
         bodyRig, torso: torsoGroup, head: headGroup, headMesh,
-        hat: hatGroup, scarf: scarfPivot, eyes: eyesGroup,
-        leftArm: leftArmGroup, rightArm: rightArmGroup,
-        leftLeg: leftLegGroup, rightLeg: rightLegGroup,
-        satchel
+        hat: hatGroup, scarf: scarfSeg1, scarfSeg2, scarfSeg3, eyes: eyesGroup,
+        leftArm: leftArmRig.shoulder, leftForearm: leftArmRig.elbow,
+        rightArm: rightArmRig.shoulder, rightForearm: rightArmRig.elbow,
+        leftLeg: leftLegRig.hip, leftShin: leftLegRig.knee,
+        rightLeg: rightLegRig.hip, rightShin: rightLegRig.knee,
+        satchel,
+        shieldAura: shieldAuraGroup,
+        shieldDomeMat,
+        shieldRing1,
+        shieldRing2
       };
 
       playerGroup.traverse(child => {
-        if (child.isMesh) {
+        if (child.isMesh && child !== shieldDome && child !== shieldRing1 && child !== shieldRing2) {
           child.castShadow = true;
           child.receiveShadow = false;
         }
@@ -2323,6 +2959,28 @@
       player.animTimer = (player.animTimer || 0) + dt;
       const smooth = (rate) => 1 - Math.exp(-rate * dt);
 
+      // Golden Aegis Shield Aura visual pulse
+      if (heroRig.shieldAura) {
+        const hasShield = (player.shieldTimer || 0) > 0;
+        heroRig.shieldAura.visible = hasShield;
+        if (hasShield) {
+          const warnBlink = (player.shieldTimer < 4.5) ? (Math.sin(player.animTimer * 22) * 0.5 + 0.5) : 1.0;
+          const pulse = 1.0 + Math.sin(player.animTimer * 6.5) * 0.04;
+          heroRig.shieldAura.scale.setScalar(pulse);
+          if (heroRig.shieldDomeMat) {
+            heroRig.shieldDomeMat.opacity = (cameraState.fpsBlend > 0.6 ? 0.09 : 0.22) * (0.45 + warnBlink * 0.55);
+          }
+          if (heroRig.shieldRing1) {
+            heroRig.shieldRing1.rotation.z += 2.2 * dt;
+            heroRig.shieldRing1.rotation.x = Math.PI * 0.42 + Math.sin(player.animTimer * 2.5) * 0.28;
+          }
+          if (heroRig.shieldRing2) {
+            heroRig.shieldRing2.rotation.x -= 2.8 * dt;
+            heroRig.shieldRing2.rotation.y += 1.6 * dt;
+          }
+        }
+      }
+
       // Natural Eye Blink every ~3.4 seconds
       if (heroRig.eyes) {
         const blinkPhase = player.animTimer % 3.4;
@@ -2330,88 +2988,110 @@
         heroRig.eyes.scale.y += (blinkScaleY - heroRig.eyes.scale.y) * smooth(28);
       }
 
-      // 1. SMASH Mode: Smooth rapid somersault cannonball dive
+      // 1. SMASH Mode: Rapid cannonball somersault dive
       if (player.isSmashing) {
         heroRig.bodyRig.rotation.x += 22 * dt;
-        heroRig.leftArm.rotation.x += (-2.5 - heroRig.leftArm.rotation.x) * smooth(20);
-        heroRig.rightArm.rotation.x += (-2.5 - heroRig.rightArm.rotation.x) * smooth(20);
-        heroRig.leftLeg.rotation.x += (1.2 - heroRig.leftLeg.rotation.x) * smooth(20);
-        heroRig.rightLeg.rotation.x += (1.2 - heroRig.rightLeg.rotation.x) * smooth(20);
+        heroRig.leftArm.rotation.x += (-2.2 - heroRig.leftArm.rotation.x) * smooth(20);
+        heroRig.rightArm.rotation.x += (-2.2 - heroRig.rightArm.rotation.x) * smooth(20);
+        if (heroRig.leftForearm) heroRig.leftForearm.rotation.x = -1.1;
+        if (heroRig.rightForearm) heroRig.rightForearm.rotation.x = -1.1;
+        heroRig.leftLeg.rotation.x += (1.15 - heroRig.leftLeg.rotation.x) * smooth(20);
+        heroRig.rightLeg.rotation.x += (1.15 - heroRig.rightLeg.rotation.x) * smooth(20);
+        if (heroRig.leftShin) heroRig.leftShin.rotation.x = 1.25;
+        if (heroRig.rightShin) heroRig.rightShin.rotation.x = 1.25;
         if (heroRig.scarf) heroRig.scarf.rotation.x = 0.85;
         return;
       }
 
-      // Smoothly compute target poses for every limb (zero snapping!)
       const speedMag = Math.abs(player.angularVel || 0) * 5.2;
-      const isMoving = speedMag > 0.65;
+      const isMoving = speedMag > 0.55;
       const vy = player.vy || 0;
       const grounded = !!player.isGrounded;
       const onIce = !!player.onIce;
       const windDir = player.activeWindDir || 0;
 
-      let tBodyX = 0, tBodyZ = 0, tTorsoY = 0;
-      let tLArmX = 0, tRArmX = 0, tLArmZ = 0.10, tRArmZ = -0.10;
-      let tLLegX = 0, tRLegX = 0;
-      let tHeadX = 0, tHeadY = 0, tHatX = 0;
+      let tBodyX = 0, tBodyY = 0, tBodyZ = 0, tTorsoY = 0;
+      let tLArmX = 0, tRArmX = 0, tLArmZ = 0.09, tRArmZ = -0.09;
+      let tLForeX = -0.25, tRForeX = -0.25;
+      let tLLegX = 0, tRLegX = 0, tLShinX = 0.08, tRShinX = 0.08;
+      let tHeadX = 0, tHeadY = 0, tHatX = -0.08;
 
       if (player.collectTimer > 0) {
         player.collectTimer -= dt;
         tLArmX = -2.35; tRArmX = -2.35;
-        tLArmZ = 0.45; tRArmZ = -0.45;
-        tHeadX = -0.28; tHeadY = Math.sin(player.animTimer * 16) * 0.22;
-      } else if (!grounded && vy > 1.6) {
-        // Ascending Jump Pose
-        tLArmX = -1.45; tRArmX = -1.25;
-        tLArmZ = 0.35; tRArmZ = -0.35;
-        tLLegX = 0.55; tRLegX = -0.25;
-        tHeadX = -0.22; tHatX = -0.16;
-        tBodyX = 0.08;
-      } else if (!grounded && vy < -1.6) {
-        // Descending Fall Pose with fluttering boots
-        const flutter = Math.sin(player.animTimer * 14) * 0.18;
-        tLArmX = -0.25; tRArmX = -0.25;
-        tLArmZ = 0.92; tRArmZ = -0.92;
-        tLLegX = -0.22 + flutter; tRLegX = -0.22 - flutter;
-        tHeadX = 0.24; tHatX = 0.16;
+        tLArmZ = 0.42; tRArmZ = -0.42;
+        tLForeX = -0.35; tRForeX = -0.35;
+        tHeadX = -0.25; tHeadY = Math.sin(player.animTimer * 16) * 0.22;
+      } else if (!grounded && vy > 1.4) {
+        // Athletic Ascending Jump Pose (bent knee tuck + reaching arms)
+        tLArmX = -1.55; tRArmX = -1.15;
+        tLArmZ = 0.28; tRArmZ = -0.28;
+        tLForeX = -0.65; tRForeX = -0.55;
+        tLLegX = -0.78; tRLegX = 0.35;
+        tLShinX = 1.12; tRShinX = 0.42;
+        tHeadX = -0.20; tHatX = -0.22;
+        tBodyX = 0.12;
+      } else if (!grounded && vy < -1.4) {
+        // Dynamic Air Descent Pose
+        const flutter = Math.sin(player.animTimer * 13) * 0.16;
+        tLArmX = -0.35; tRArmX = -0.35;
+        tLArmZ = 0.96; tRArmZ = -0.96;
+        tLForeX = -0.42; tRForeX = -0.42;
+        tLLegX = -0.28 + flutter; tRLegX = -0.28 - flutter;
+        tLShinX = 0.65; tRShinX = 0.65;
+        tHeadX = 0.22; tHatX = 0.10;
       } else if (grounded && onIce && isMoving) {
-        // Ice Skating / Slippery Balance Animation
+        // Ice Skating / Slippery Balance Pose
         const wob = Math.sin(player.animTimer * 10.5);
-        tLArmZ = 0.72 + wob * 0.22;
-        tRArmZ = -0.72 + wob * 0.22;
-        tBodyZ = wob * 0.14;
-        tLLegX = 0.22; tRLegX = -0.22;
-        tBodyX = 0.14;
+        tLArmZ = 0.78 + wob * 0.22;
+        tRArmZ = -0.78 + wob * 0.22;
+        tLForeX = -0.35; tRForeX = -0.35;
+        tBodyZ = wob * 0.15;
+        tLLegX = -0.28; tRLegX = 0.32;
+        tLShinX = 0.38; tRShinX = 0.45;
+        tBodyX = 0.16;
       } else if (grounded && isMoving) {
-        // Silky-smooth Sprint Cycle scaled to actual run speed
-        const cycleRate = Math.min(18, 9.5 + speedMag * 0.9);
+        // Organic Sprint Cycle with Knee/Elbow Articulation & Torso Twist
+        const cycleRate = Math.min(18.5, 10.0 + speedMag * 0.95);
         player.runCycle = (player.runCycle || 0) + dt * cycleRate;
         const swing = Math.sin(player.runCycle);
-        const strideBounce = Math.abs(Math.cos(player.runCycle)) * 0.065;
-        tLArmX = swing * 0.85;
-        tRArmX = -swing * 0.85;
-        tLLegX = -swing * 0.92;
-        tRLegX = swing * 0.92;
-        tBodyX = 0.16;
+        const cosSwing = Math.cos(player.runCycle);
+        const strideBounce = Math.abs(cosSwing) * 0.072;
+
+        tLArmX = swing * 0.92;
+        tRArmX = -swing * 0.92;
+        tLForeX = -0.68 - Math.max(0, -swing) * 0.55;
+        tRForeX = -0.68 - Math.max(0, swing) * 0.55;
+
+        tLLegX = -swing * 0.95;
+        tRLegX = swing * 0.95;
+        tLShinX = Math.max(0.08, cosSwing * 0.95 + 0.35);
+        tRShinX = Math.max(0.08, -cosSwing * 0.95 + 0.35);
+
+        tBodyX = 0.18 + Math.min(0.10, speedMag * 0.01);
+        tBodyY = -swing * 0.12;
         tTorsoY = strideBounce;
-        tHatX = -strideBounce * 1.4;
+        tHatX = -0.08 - strideBounce * 1.4;
       } else {
-        // Relaxed Idle Breathing & Curious Glance
-        tTorsoY = Math.sin(player.animTimer * 3.2) * 0.025;
-        tHeadY = Math.sin(player.animTimer * 1.3) * 0.18;
-        tLArmX = Math.sin(player.animTimer * 3.2) * 0.06;
-        tRArmX = -Math.sin(player.animTimer * 3.2) * 0.06;
+        // Organic Idle Breathing & Alert Glance
+        const breath = Math.sin(player.animTimer * 2.8);
+        tTorsoY = breath * 0.022;
+        tHeadY = Math.sin(player.animTimer * 1.2) * 0.18;
+        tLArmX = breath * 0.05;
+        tRArmX = -breath * 0.05;
+        tLForeX = -0.22; tRForeX = -0.22;
       }
 
-      // Wind bracing lean
       if (windDir !== 0) {
-        tBodyZ += windDir * 0.16;
+        tBodyZ += windDir * 0.18;
       }
 
-      const k = smooth(15);
+      const k = smooth(16);
       heroRig.bodyRig.rotation.x += (tBodyX - heroRig.bodyRig.rotation.x) * k;
+      heroRig.bodyRig.rotation.y += (tBodyY - heroRig.bodyRig.rotation.y) * k;
       heroRig.bodyRig.rotation.z += (tBodyZ - heroRig.bodyRig.rotation.z) * k;
       heroRig.torso.position.y += (tTorsoY - heroRig.torso.position.y) * k;
-      heroRig.head.position.y = 0.82 + heroRig.torso.position.y * 1.3;
+      heroRig.head.position.y = 0.86 + heroRig.torso.position.y * 1.25;
       heroRig.head.rotation.x += (tHeadX - heroRig.head.rotation.x) * smooth(12);
       heroRig.head.rotation.y += (tHeadY - heroRig.head.rotation.y) * smooth(10);
       heroRig.hat.rotation.x += (tHatX - heroRig.hat.rotation.x) * smooth(12);
@@ -2420,17 +3100,31 @@
       heroRig.rightArm.rotation.x += (tRArmX - heroRig.rightArm.rotation.x) * k;
       heroRig.leftArm.rotation.z += (tLArmZ - heroRig.leftArm.rotation.z) * k;
       heroRig.rightArm.rotation.z += (tRArmZ - heroRig.rightArm.rotation.z) * k;
+      if (heroRig.leftForearm) heroRig.leftForearm.rotation.x += (tLForeX - heroRig.leftForearm.rotation.x) * k;
+      if (heroRig.rightForearm) heroRig.rightForearm.rotation.x += (tRForeX - heroRig.rightForearm.rotation.x) * k;
+
       heroRig.leftLeg.rotation.x += (tLLegX - heroRig.leftLeg.rotation.x) * k;
       heroRig.rightLeg.rotation.x += (tRLegX - heroRig.rightLeg.rotation.x) * k;
+      if (heroRig.leftShin) heroRig.leftShin.rotation.x += (tLShinX - heroRig.leftShin.rotation.x) * k;
+      if (heroRig.rightShin) heroRig.rightShin.rotation.x += (tRShinX - heroRig.rightShin.rotation.x) * k;
 
-      // Flowing dynamic scarf trail reacts to running, jumping & wind!
+      // Multi-segment wave propagation down the flowing scarf!
       if (heroRig.scarf) {
         const flutterSpeed = (windDir !== 0 ? 22 : (isMoving ? 15 : 5));
-        const targetScarfX = (isMoving || !grounded || windDir !== 0)
-          ? (0.45 + Math.sin(player.animTimer * flutterSpeed) * 0.22)
-          : (0.08 + Math.sin(player.animTimer * 3.5) * 0.06);
-        heroRig.scarf.rotation.x += (targetScarfX - heroRig.scarf.rotation.x) * smooth(14);
-        heroRig.scarf.rotation.y = Math.cos(player.animTimer * (flutterSpeed * 0.7)) * (windDir !== 0 ? 0.35 : 0.14);
+        const activeLift = (isMoving || !grounded || windDir !== 0) ? 0.34 : 0.04;
+        const w1 = Math.sin(player.animTimer * flutterSpeed);
+        const w2 = Math.sin(player.animTimer * flutterSpeed - 1.1);
+        const w3 = Math.sin(player.animTimer * flutterSpeed - 2.2);
+        heroRig.scarf.rotation.x += ((activeLift + w1 * 0.16) - heroRig.scarf.rotation.x) * smooth(14);
+        heroRig.scarf.rotation.y = Math.cos(player.animTimer * (flutterSpeed * 0.65)) * (windDir !== 0 ? 0.34 : 0.14);
+        if (heroRig.scarfSeg2) {
+          heroRig.scarfSeg2.rotation.x = w2 * 0.24;
+          heroRig.scarfSeg2.rotation.y = w1 * 0.18;
+        }
+        if (heroRig.scarfSeg3) {
+          heroRig.scarfSeg3.rotation.x = w3 * 0.32;
+          heroRig.scarfSeg3.rotation.y = w2 * 0.22;
+        }
       }
     }
 
@@ -2479,6 +3173,76 @@
     /* ==========================================================================
        BUILD TOWER DENGAN SISTEM VARIATIF
        ========================================================================== */
+    function onPotionCollected(type, wx, wy, wz) {
+      player.collectTimer = 0.55;
+      if (type === 'FPS') {
+        player.fpsTimer = 60.0;
+        sound.playPotion('FPS');
+        spawnParticleBurst(wx, wy + 0.3, wz, 0x38bdf8, 16, 3.2);
+        spawnFloatingText(wx, wy + 1.0, wz, 'RAMUAN FPS: 60 DETIK!', '#38bdf8');
+        showChestToast('MODE KAMERA FPS AKTIF (1 MENIT)!');
+      } else if (type === 'SHIELD') {
+        player.shieldTimer = 30.0;
+        sound.playPotion('SHIELD');
+        spawnParticleBurst(wx, wy + 0.3, wz, 0xfacc15, 16, 3.2);
+        spawnFloatingText(wx, wy + 1.0, wz, 'KEBAL SEMUA JEBAKAN 30s!', '#fde047');
+        showChestToast('PERISAI KEBAL JEBAKAN AKTIF (30 DETIK)!');
+      } else if (type === 'HP') {
+        sound.playPotion('HP');
+        spawnParticleBurst(wx, wy + 0.3, wz, 0xf43f5e, 16, 3.2);
+        if (player.lives < 5) {
+          player.lives = Math.min(5, player.lives + 1);
+          if (player.lives > player.maxLives) player.maxLives = player.lives;
+          spawnFloatingText(wx, wy + 1.0, wz, '+1 HP DARAH!', '#fb7185');
+          showChestToast('RAMUAN DARAH: +1 NYAWA DIPULIHKAN!');
+        } else {
+          player.score += 1200;
+          spawnFloatingText(wx, wy + 1.0, wz, 'HP PENUH! +1200', '#fb7185');
+          showChestToast('NYAWA PENUH! BONUS +1200 SKOR!');
+        }
+      }
+      updateHUD();
+    }
+
+    function enterNextTowerPortal(nextBiome, nextTowerNum) {
+      if (isTransitioning || !isGameRunning) return;
+      sound.playPortalWarp();
+      player.score += 2000;
+      const targetLevel = LEVELS.find(l => l.id === nextBiome.id) || LEVELS[(nextTowerNum - 1) % LEVELS.length];
+      const nextNum = nextTowerNum || ((player.towerNumber || 1) + 1);
+      const floorsPer = (window.EndlessTower && EndlessTower.floorsPerTower) ? EndlessTower.floorsPerTower : 15;
+
+      // Pause simulation cleanly while the portal vortex transition plays
+      isPaused = true;
+      steerState.leftPointers.clear();
+      steerState.rightPointers.clear();
+      updateSteering();
+
+      SceneTransition.play(
+        {
+          mode: 'portal',
+          kicker: `PORTAL DIMENSI • MENARA ${nextNum}`,
+          title: targetLevel.name.toUpperCase(),
+          sub: `Memasuki area baru • Jebakan lebih padat & menantang! (+2000 SKOR)`,
+          holdMs: 760
+        },
+        () => {
+          player.towerNumber = nextNum;
+          player.totalFloorOffset = (nextNum - 1) * floorsPer;
+          buildLevel(targetLevel, nextNum, true);
+          player.invulnerableTimer = 2.0;
+          lastFrameTime = performance.now();
+          if (clock) clock.getDelta();
+        },
+        () => {
+          isPaused = false;
+          lastFrameTime = performance.now();
+          if (clock) clock.getDelta();
+          showCheckpointToast(`SELAMAT DATANG DI ${targetLevel.name.toUpperCase()}!`);
+        }
+      );
+    }
+
     function getTowerContext() {
       return {
         scene, camera, towerRadius, platforms, treasures, chests, traps, checkpoints, torches, towerExtras,
@@ -2487,19 +3251,26 @@
         addPlatform, addCoin, addGem, addChest, addCheckpointAltar, addTorch, addSpikeTrap, addPatrolTrap,
         spawnParticleBurst, spawnFloatingText, showChestToast, showCheckpointToast,
         handleTrapDamage, normalizeAngle, angularDistance,
+        onPotionCollected, enterNextTowerPortal,
+        isPlayerTrapImmune: () => (player.invulnerableTimer > 0 || player.shieldTimer > 0),
         getGraphicsQuality: () => graphicsQuality
       };
     }
 
-    function buildLevel(lvl) {
+    function buildLevel(lvl, towerNum = 1, preserveRun = false) {
       currentLevel = lvl || LEVELS[0];
       clearAllGameObjects();
 
-      if (window.EndlessTower) {
-        EndlessTower.init(currentLevel, getTowerContext());
+      if (!preserveRun) {
+        player.towerNumber = towerNum || 1;
+        player.totalFloorOffset = ((towerNum || 1) - 1) * ((window.EndlessTower && EndlessTower.floorsPerTower) ? EndlessTower.floorsPerTower : 15);
       }
 
-      resetPlayer();
+      if (window.EndlessTower) {
+        EndlessTower.init(currentLevel, getTowerContext(), player.towerNumber || 1);
+      }
+
+      resetPlayer(preserveRun);
       cameraState.anchorY = 0.17;
       cameraState.currentY = 3.67;
       cameraState.lookTargetY = 1.45;
@@ -2826,58 +3597,78 @@
       });
     }
 
-    // Peti Harta Karun 3D yang dapat dibuka
+    // Peti Harta Karun 3D di Dalam Lubang Goa Dinding Menara
     function addChest(angle, y) {
-      const radius = towerRadius + 0.65;
+      const PA = window.ProceduralAssets;
+      if (PA && PA.createCaveChestGroup) {
+        const cave = PA.createCaveChestGroup(towerRadius);
+        cave.group.position.y = y;
+        cave.group.rotation.y = -angle;
+        scene.add(cave.group);
+
+        chests.push({
+          angle: angle,
+          y: y,
+          mesh: cave.group,
+          lidGroup: cave.lidGroup,
+          auraPool: cave.auraPool,
+          caveLight: cave.caveLight,
+          opened: false,
+          targetLidRot: 0
+        });
+        return;
+      }
+
+      const radius = towerRadius + 0.15;
       const group = new THREE.Group();
-
-      const chestMat = new THREE.MeshLambertMaterial({ color: 0x854d0e });
-      const goldTrimMat = new THREE.MeshLambertMaterial({ color: 0xfacc15, emissive: 0x713f12 });
-
-      // Kotak Bawah
-      const baseGeo = new THREE.BoxGeometry(0.5, 0.32, 0.4);
-      const base = new THREE.Mesh(baseGeo, chestMat);
-      base.position.set(radius, y + 0.16, 0);
+      const chestMat = new THREE.MeshStandardMaterial({ color: 0x7c4318, roughness: 0.72 });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.28, 0.34, 10), chestMat);
+      base.position.set(radius, y + 0.17, 0);
       group.add(base);
-
-      // Pita Emas
-      const bandGeo = new THREE.BoxGeometry(0.52, 0.06, 0.42);
-      const band = new THREE.Mesh(bandGeo, goldTrimMat);
-      band.position.set(radius, y + 0.2, 0);
-      group.add(band);
-
-      // Tutup Peti (Lid) yang berputar saat dibuka
       const lidGroup = new THREE.Group();
-      lidGroup.position.set(radius, y + 0.32, -0.2); // engsel belakang
-
-      const lidGeo = new THREE.CylinderGeometry(0.2, 0.2, 0.5, 8, 1, false, 0, Math.PI);
-      const lid = new THREE.Mesh(lidGeo, chestMat);
-      lid.rotation.z = Math.PI / 2;
-      lid.position.set(0, 0, 0.2);
-      lidGroup.add(lid);
+      lidGroup.position.set(radius, y + 0.34, 0);
       group.add(lidGroup);
-
       group.rotation.y = -angle;
       scene.add(group);
-
-      chests.push({
-        angle: angle,
-        y: y,
-        mesh: group,
-        lidGroup: lidGroup,
-        opened: false
-      });
+      chests.push({ angle, y, mesh: group, lidGroup, opened: false, targetLidRot: 0 });
     }
 
     function addSpikeTrap(angle, y) {
       const radius = towerRadius + 0.6;
-      const spikeGeo = new THREE.ConeGeometry(0.18, 0.45, 6);
-      const spikeMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
-      const mesh = new THREE.Mesh(spikeGeo, spikeMat);
-
+      const PA = window.ProceduralAssets;
+      const steelTex = (PA && PA.getSteelTexture) ? PA.getSteelTexture() : null;
       const group = new THREE.Group();
-      mesh.position.set(radius, y, 0);
-      group.add(mesh);
+      const cluster = new THREE.Group();
+
+      const plateMat = new THREE.MeshStandardMaterial({ map: steelTex, color: 0x334155, roughness: 0.45, metalness: 0.78 });
+      const spikeMat = new THREE.MeshStandardMaterial({
+        map: steelTex,
+        color: 0xe2e8f0,
+        emissive: 0x991b1b,
+        emissiveIntensity: 0.38,
+        roughness: 0.28,
+        metalness: 0.85
+      });
+
+      const baseDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.08, 12), plateMat);
+      baseDisk.position.y = -0.18;
+      cluster.add(baseDisk);
+
+      // Central main forged spike + 3 angled side thorns
+      const mainSpike = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.46, 10), spikeMat);
+      mainSpike.position.y = 0.04;
+      cluster.add(mainSpike);
+      for (let i = 0; i < 3; i++) {
+        const a = (i / 3) * Math.PI * 2;
+        const sideSpike = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.32, 8), spikeMat);
+        sideSpike.position.set(Math.cos(a) * 0.11, -0.02, Math.sin(a) * 0.11);
+        sideSpike.rotation.z = -Math.cos(a) * 0.25;
+        sideSpike.rotation.x = Math.sin(a) * 0.25;
+        cluster.add(sideSpike);
+      }
+
+      cluster.position.set(radius, y, 0);
+      group.add(cluster);
       group.rotation.y = -angle;
 
       scene.add(group);
@@ -2889,43 +3680,52 @@
         y: y,
         mesh: group,
         radius: radius,
-        coneRadius: 0.18,
+        coneRadius: 0.20,
         height: 0.45,
         cooldown: 0
       });
     }
 
-    // Jebakan Berpatroli dengan pola harmonik terprediksi
+    // Jebakan Berpatroli Baja Berduri (PBR Metallic Mace)
     function addPatrolTrap(angle, y, range = 0.35, speed = 1.3) {
       const radius = towerRadius + 0.65;
+      const PA = window.ProceduralAssets;
+      const steelTex = (PA && PA.getSteelTexture) ? PA.getSteelTexture() : null;
       const group = new THREE.Group();
       const ballAssembly = new THREE.Group();
 
-      const ballGeo = new THREE.SphereGeometry(0.24, 8, 8);
-      const ballMat = new THREE.MeshLambertMaterial({ color: 0x1f2937, emissive: 0x991b1b });
-      const ball = new THREE.Mesh(ballGeo, ballMat);
+      const ballMat = new THREE.MeshStandardMaterial({
+        map: steelTex,
+        color: 0x334155,
+        emissive: 0x7f1d1d,
+        emissiveIntensity: 0.45,
+        roughness: 0.32,
+        metalness: 0.85
+      });
+      const spikeMat = new THREE.MeshStandardMaterial({
+        color: 0xfca5a5,
+        emissive: 0xdc2626,
+        emissiveIntensity: 0.55,
+        roughness: 0.22,
+        metalness: 0.80
+      });
+
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), ballMat);
       ballAssembly.add(ball);
 
-      // Spikes terpasang langsung pada bola berduri (menghadap ke 4 arah luar)
-      for (let s = 0; s < 4; s++) {
-        const spikeGeo = new THREE.ConeGeometry(0.08, 0.22, 4);
-        const spikeMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
-        const spike = new THREE.Mesh(spikeGeo, spikeMat);
-        if (s === 0) {
-          spike.position.set(0, 0.28, 0);
-          spike.rotation.z = 0;
-        } else if (s === 1) {
-          spike.position.set(0.28, 0, 0);
-          spike.rotation.z = -Math.PI / 2;
-        } else if (s === 2) {
-          spike.position.set(0, -0.28, 0);
-          spike.rotation.z = Math.PI;
-        } else {
-          spike.position.set(-0.28, 0, 0);
-          spike.rotation.z = Math.PI / 2;
-        }
-        ballAssembly.add(spike);
-      }
+      // 6 forged metallic spikes radiating in 3D
+      const dirs = [
+        [0, 1, 0, 0, 0], [0, -1, 0, Math.PI, 0],
+        [1, 0, 0, 0, -Math.PI / 2], [-1, 0, 0, 0, Math.PI / 2],
+        [0, 0, 1, Math.PI / 2, 0], [0, 0, -1, -Math.PI / 2, 0]
+      ];
+      dirs.forEach(d => {
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.072, 0.22, 8), spikeMat);
+        sp.position.set(d[0] * 0.26, d[1] * 0.26, d[2] * 0.26);
+        sp.rotation.x = d[3];
+        sp.rotation.z = d[4];
+        ballAssembly.add(sp);
+      });
 
       ballAssembly.position.set(radius, y, 0);
       group.add(ballAssembly);
@@ -2942,6 +3742,7 @@
         speed: speed,
         time: Math.random() * 5,
         mesh: group,
+        ballAssembly: ballAssembly,
         radius: radius,
         ballRadius: 0.35,
         cooldown: 0
@@ -3168,7 +3969,7 @@
       }
     }
 
-    function resetPlayer() {
+    function resetPlayer(preserveRun = false) {
       activeCheckpoint = { ...defaultStartCheckpoint };
       player.checkpoint = activeCheckpoint;
       player.angle = 0;
@@ -3179,27 +3980,41 @@
       player.lastGroundedY = 0.17;
       player.vy = 0;
       player.steer = 0;
+      player.lastMoveDir = -1;
+      player.jumpHeld = false;
       player.isSmashing = false;
       player.smashCooldown = 0;
       player.jumpCooldown = 0.1;
-      player.lives = 3;
-      player.score = 0;
-      player.coins = 0;
-      player.chestsFound = 0;
-      player.combo = 0;
       player.lastPlatformId = 0;
       player.currentFloor = 1;
-      player.highestFloor = 1;
-      player.invulnerableTimer = 0;
+      player.invulnerableTimer = preserveRun ? 1.8 : 0;
       player.isRespawning = false;
       player.isGrounded = true;
+      player.onIce = false;
+      player.activeWindDir = 0;
       player.squash = 1.0;
       player.collectTimer = 0;
       player.animTimer = 0;
       player.runCycle = 0;
       player.coyoteTimer = 0;
       player.jumpBufferTimer = 0;
-      gameTime = 0;
+
+      if (!preserveRun) {
+        player.lives = 3;
+        player.maxLives = 3;
+        player.score = 0;
+        player.coins = 0;
+        player.chestsFound = 0;
+        player.combo = 0;
+        player.highestFloor = 1;
+        player.towerNumber = 1;
+        player.totalFloorOffset = 0;
+        player.fpsTimer = 0;
+        player.shieldTimer = 0;
+        cameraState.fpsBlend = 0;
+        cameraState.fpsLookDir = -1;
+        gameTime = 0;
+      }
 
       steerState.leftPointers.clear();
       steerState.rightPointers.clear();
@@ -3211,95 +4026,108 @@
       cameraState.currentY = 3.2;
       cameraState.lookTargetY = 1.25;
       cameraState.shake = 0;
+      if (elFpsOverlay && player.fpsTimer <= 0) {
+        elFpsOverlay.classList.remove('active');
+      }
     }
 
     function respawnAtCheckpoint() {
-      // 1. Dapatkan platform checkpoint yang sah dan valid
-      let targetPlat = null;
-      if (activeCheckpoint && activeCheckpoint.platformId !== undefined) {
-        targetPlat = platforms.find(p => p.id === activeCheckpoint.platformId && !p.isDestroyed && !p.isVanished && p.respawnTimer <= 0);
-      }
-      if (!targetPlat && activeCheckpoint && activeCheckpoint.floor) {
-        targetPlat = platforms.find(p => p.floor === activeCheckpoint.floor && !p.isDestroyed && !p.isVanished && p.respawnTimer <= 0);
-      }
-      // Jika platform checkpoint tidak ditemukan atau hancur, gunakan platform 0 yang terverifikasi aman
-      if (!targetPlat) {
-        targetPlat = platforms.find(p => p.id === 0) || platforms[0];
-      }
+      const doSnapRespawn = () => {
+        // 1. Dapatkan platform checkpoint yang sah dan valid
+        let targetPlat = null;
+        if (activeCheckpoint && activeCheckpoint.platformId !== undefined) {
+          targetPlat = platforms.find(p => p.id === activeCheckpoint.platformId && !p.isDestroyed && !p.isVanished && p.respawnTimer <= 0);
+        }
+        if (!targetPlat && activeCheckpoint && activeCheckpoint.floor) {
+          targetPlat = platforms.find(p => p.floor === activeCheckpoint.floor && !p.isDestroyed && !p.isVanished && p.respawnTimer <= 0);
+        }
+        if (!targetPlat) {
+          targetPlat = platforms.find(p => p.id === 0) || platforms[0];
+        }
 
-      const safeAngle = targetPlat ? targetPlat.angle : (activeCheckpoint.angle || 0);
-      const safeY = targetPlat ? (targetPlat.y + 0.17) : (activeCheckpoint.y || 0.17);
-      const safeFloor = targetPlat ? targetPlat.floor : (activeCheckpoint.floor || 1);
+        const safeAngle = targetPlat ? targetPlat.angle : (activeCheckpoint.angle || 0);
+        const safeY = targetPlat ? (targetPlat.y + 0.17) : (activeCheckpoint.y || 0.17);
+        const safeFloor = targetPlat ? targetPlat.floor : (activeCheckpoint.floor || 1);
 
-      // 2. Hentikan status jatuh, hapus seluruh momentum, dan posisikan karakter dengan aman
-      player.angle = safeAngle;
-      player.prevAngle = safeAngle;
-      player.angularVel = 0;
-      player.steer = 0;
-      player.y = safeY;
-      player.prevY = safeY;
-      player.lastGroundedY = safeY;
-      player.vy = 0;
-      player.isSmashing = false;
-      player.isGrounded = true;   // Karakter berpijak kokoh di atas platform
-      player.onIce = false;
-      player.activeWindDir = 0;
-      player.jumpCooldown = 0.35; // Cegah lompatan tak sengaja saat respawn
-      player.coyoteTimer = 0.1;
-      player.jumpBufferTimer = 0;
-      player.currentFloor = safeFloor;
+        // 2. Hentikan status jatuh, hapus momentum, posisikan aman di atas batu menara
+        player.angle = safeAngle;
+        player.prevAngle = safeAngle;
+        player.angularVel = 0;
+        player.steer = 0;
+        player.y = safeY;
+        player.prevY = safeY;
+        player.lastGroundedY = safeY;
+        player.vy = 0;
+        player.isSmashing = false;
+        player.isGrounded = true;
+        player.onIce = false;
+        player.activeWindDir = 0;
+        player.jumpCooldown = 0.25;
+        player.coyoteTimer = 0.13;
+        player.jumpBufferTimer = 0;
+        player.currentFloor = safeFloor;
 
-      // 3. Update mesh karakter dan rotasi pandang
-      const pR = towerRadius + 0.6;
-      playerMesh.position.set(pR * Math.cos(player.angle), player.y, pR * Math.sin(player.angle));
-      player.facingAngle = -player.angle;
-      playerMesh.rotation.y = player.facingAngle;
-      playerMesh.rotation.x = 0;
+        const pR = towerRadius + 0.6;
+        playerMesh.position.set(pR * Math.cos(player.angle), player.y, pR * Math.sin(player.angle));
+        player.facingAngle = -player.angle;
+        playerMesh.rotation.y = player.facingAngle;
+        playerMesh.rotation.x = 0;
 
-      // 4. Update kamera agar langsung mengunci pada titik aman respawn
-      cameraState.angle = player.angle;
-      cameraState.anchorY = safeY;
-      cameraState.currentY = safeY + 3.2;
-      cameraState.lookTargetY = safeY + 1.25;
-      cameraState.shake = 0.10;
+        cameraState.angle = player.angle;
+        cameraState.anchorY = safeY;
+        cameraState.currentY = safeY + 3.2;
+        cameraState.lookTargetY = safeY + 1.25;
+        cameraState.shake = 0.10;
 
-      // 5. Pastikan status arah kontrol tetap sinkron dan responsif
-      updateSteering();
+        updateSteering();
+        sound.playHurt();
+        const px = pR * Math.cos(player.angle);
+        const pz = pR * Math.sin(player.angle);
+        spawnParticleBurst(px, player.y + 0.4, pz, 0x38bdf8, 14, 2.5);
+        spawnParticleBurst(px, player.y + 0.4, pz, 0xffffff, 8, 1.8);
 
-      // 6. Efek visual dan audio respawn
-      sound.playHurt();
-      const px = pR * Math.cos(player.angle);
-      const pz = pR * Math.sin(player.angle);
-      spawnParticleBurst(px, player.y + 0.4, pz, 0x38bdf8, 14, 2.5);
-      spawnParticleBurst(px, player.y + 0.4, pz, 0xffffff, 8, 1.8);
+        player.invulnerableTimer = 2.5;
+        player.isRespawning = false;
+        updateHUD();
+      };
 
-      // 7. Berikan waktu kebal (2.5 detik) dan aktifkan kembali kontrol pemain
-      player.invulnerableTimer = 2.5;
-      player.isRespawning = false;
-      updateHUD();
+      // Quick smooth respawn transition flash so returning to checkpoint feels intentional
+      SceneTransition.play(
+        {
+          mode: 'respawn',
+          kicker: 'BANGKIT KEMBALI',
+          title: `CHECKPOINT LANTAI ${activeCheckpoint.floor || 1}`,
+          sub: '',
+          holdMs: 120
+        },
+        doSnapRespawn
+      );
     }
 
     function updateHUD() {
       elScore.textContent = player.score;
       elCoins.textContent = player.coins;
 
+      const floorsPer = (window.EndlessTower && EndlessTower.floorsPerTower) ? EndlessTower.floorsPerTower : 15;
       const progLabel = document.getElementById('hud-progress-label');
-      if (progLabel) progLabel.textContent = 'LANTAI ∞';
-      const calcFloor = Math.max(1, Math.floor((player.y + 0.6) / 1.95) + 1);
+      if (progLabel) progLabel.textContent = `MENARA ${player.towerNumber || 1}`;
+      const calcFloor = Math.max(1, Math.min(floorsPer, Math.floor((player.y + 0.6) / 1.95) + 1));
       if (calcFloor > player.currentFloor) {
         player.currentFloor = calcFloor;
       }
-      if (player.currentFloor > player.highestFloor) {
-        player.highestFloor = player.currentFloor;
+      const totalReached = (player.totalFloorOffset || 0) + player.currentFloor;
+      if (totalReached > player.highestFloor) {
+        player.highestFloor = totalReached;
       }
-      elFloor.textContent = `${player.currentFloor}F (MAX ${Math.max(player.highestFloor, window.EndlessTower ? EndlessTower.bestFloor : 1)}F)`;
+      elFloor.textContent = `${player.currentFloor}/${floorsPer}F`;
       if (elProgressFill) {
-        const pct = (((player.currentFloor - 1) % 15) / 15) * 100;
+        const pct = Math.min(100, Math.max(0, ((player.currentFloor - 1) / (floorsPer - 1)) * 100));
         elProgressFill.style.width = `${pct.toFixed(1)}%`;
       }
 
+      const maxHearts = Math.max(3, Math.min(5, player.maxLives || 3));
       let heartsHtml = '';
-      for (let i = 0; i < player.maxLives; i++) {
+      for (let i = 0; i < maxHearts; i++) {
         if (i < player.lives) {
           heartsHtml += `<span class="heart-icon">❤️</span>`;
         } else {
@@ -3317,6 +4145,39 @@
       const mins = Math.floor(validTime / 60);
       const secs = Math.floor(validTime % 60);
       elTimer.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+      // Active Potion Countdown Pills
+      if (elPillFps) {
+        if (player.fpsTimer > 0) {
+          elPillFps.classList.add('active');
+          const fm = Math.floor(player.fpsTimer / 60);
+          const fs = Math.ceil(player.fpsTimer % 60);
+          if (elPillFpsTime) elPillFpsTime.textContent = `${fm.toString().padStart(2, '0')}:${(fs === 60 ? 0 : fs).toString().padStart(2, '0')}`;
+          if (elPillFpsBar) elPillFpsBar.style.width = `${Math.min(100, (player.fpsTimer / 60.0) * 100).toFixed(1)}%`;
+        } else {
+          elPillFps.classList.remove('active');
+        }
+      }
+
+      if (elPillShield) {
+        if (player.shieldTimer > 0) {
+          elPillShield.classList.add('active');
+          if (elPillShieldTime) elPillShieldTime.textContent = `${Math.ceil(player.shieldTimer)}s`;
+          if (elPillShieldBar) elPillShieldBar.style.width = `${Math.min(100, (player.shieldTimer / 30.0) * 100).toFixed(1)}%`;
+        } else {
+          elPillShield.classList.remove('active');
+        }
+      }
+
+      // Sync Main Menu personal best badges
+      if (elMenuBestFloor) {
+        const bf = Math.max(player.highestFloor || 1, window.EndlessTower ? EndlessTower.bestFloor : 1);
+        elMenuBestFloor.textContent = `${bf}F`;
+      }
+      if (elMenuBestScore) {
+        const bs = Math.max(player.score || 0, window.EndlessTower ? EndlessTower.bestScore : 0);
+        elMenuBestScore.textContent = bs.toLocaleString();
+      }
     }
 
     function showCombo(multiplier) {
@@ -5163,23 +6024,45 @@
       if (clock) clock.start();
     }
 
-    function startTowerClimbMode() {
+    function startTowerClimbMode(useTransition = true) {
+      if (isTransitioning) return;
       currentGameMode = 'TOWER_CLIMB';
-      menuMain.classList.remove('active');
-      menuPause.classList.remove('active');
-      menuGameOver.classList.remove('active');
-      menuVictory.classList.remove('active');
       sound.init();
       sound.startBGM();
-      buildLevel(currentLevel);
-      gameTime = 0;
-      lastFrameTime = performance.now();
-      isGameRunning = true;
-      isPaused = false;
-      player.steer = 0;
-      updateSteering();
-      updateHUD();
-      if (clock) clock.start();
+
+      const beginRun = () => {
+        menuMain.classList.remove('active');
+        menuLevels.classList.remove('active');
+        menuInstructions.classList.remove('active');
+        menuPause.classList.remove('active');
+        menuGameOver.classList.remove('active');
+        menuVictory.classList.remove('active');
+        syncPlayfieldVisibility(true);
+        buildLevel(currentLevel, 1, false);
+        gameTime = 0;
+        lastFrameTime = performance.now();
+        isGameRunning = true;
+        isPaused = false;
+        player.steer = 0;
+        updateSteering();
+        updateHUD();
+        if (clock) clock.start();
+      };
+
+      if (useTransition) {
+        SceneTransition.play(
+          {
+            mode: 'curtain',
+            kicker: 'EKSPEDISI MENARA 1',
+            title: (currentLevel ? currentLevel.name : 'MENARA PURBA').toUpperCase(),
+            sub: 'Capai Lantai 15 untuk membuka Portal ke Menara Berikutnya',
+            holdMs: 360
+          },
+          beginRun
+        );
+      } else {
+        beginRun();
+      }
     }
 
     /* ==========================================================================
@@ -5187,6 +6070,27 @@
        ========================================================================== */
     function updateGame(dt) {
       if (!isGameRunning || isPaused) return;
+
+      // Active Potion Timers (FPS 60s & Trap Immunity Shield 30s)
+      if (player.fpsTimer > 0) {
+        player.fpsTimer -= dt;
+        if (elFpsOverlay) elFpsOverlay.classList.add('active');
+        if (player.fpsTimer <= 0) {
+          player.fpsTimer = 0;
+          if (elFpsOverlay) elFpsOverlay.classList.remove('active');
+          showChestToast('KAMERA KEMBALI KE MODE NORMAL');
+        }
+      } else if (elFpsOverlay) {
+        elFpsOverlay.classList.remove('active');
+      }
+
+      if (player.shieldTimer > 0) {
+        player.shieldTimer -= dt;
+        if (player.shieldTimer <= 0) {
+          player.shieldTimer = 0;
+          showChestToast('PERISAI KEBAL JEBAKAN BERAKHIR');
+        }
+      }
 
       if (player.smashCooldown > 0) {
         player.smashCooldown -= dt;
@@ -5208,14 +6112,24 @@
         playerMesh.visible = true;
       }
 
-      // 1. Horizontal Steering Physics (with Slippery ICE Floor support!):
-      // - Clockwise (angularVel < 0) moves the character to the RIGHT of the camera view
-      // - Counter-clockwise (angularVel > 0) moves the character to the LEFT of the camera view
-      const maxSteerSpeed = 1.65 * (currentLevel ? currentLevel.speed : 1.0);
+      // 1. Responsive, Non-Stiff Horizontal Steering Physics (with Slippery ICE support!)
+      const maxSteerSpeed = 1.82 * (currentLevel ? currentLevel.speed : 1.0);
       const targetSteerVel = -player.steer * maxSteerSpeed;
-      const steerRate = player.onIce ? (player.steer === 0 ? 1.6 : 3.8) : 16.0;
+      const isReversing = (targetSteerVel !== 0 && player.angularVel !== 0 && Math.sign(targetSteerVel) !== Math.sign(player.angularVel));
+      let steerRate;
+      if (player.onIce) {
+        steerRate = player.steer === 0 ? 2.0 : (isReversing ? 6.2 : 4.8);
+      } else {
+        steerRate = player.steer === 0 ? 18.0 : (isReversing ? 34.0 : 24.0);
+      }
       const steerDamp = 1 - Math.exp(-steerRate * dt);
       player.angularVel += (targetSteerVel - player.angularVel) * steerDamp;
+      if (Math.abs(player.angularVel) < 0.015 && player.steer === 0) player.angularVel = 0;
+      if (player.steer !== 0) {
+        player.lastMoveDir = -player.steer;
+      } else if (Math.abs(player.angularVel) > 0.12) {
+        player.lastMoveDir = player.angularVel > 0 ? 1 : -1;
+      }
       player.prevAngle = player.angle;
       player.angle += player.angularVel * dt;
 
@@ -5348,6 +6262,10 @@
           tr.time += dt;
           tr.angle = tr.baseAngle + Math.sin(tr.time * tr.speed) * tr.range;
           tr.mesh.rotation.y = -tr.angle;
+          if (tr.ballAssembly) {
+            tr.ballAssembly.rotation.x += 4.2 * dt;
+            tr.ballAssembly.rotation.z += 2.8 * dt;
+          }
         }
       });
 
@@ -5394,14 +6312,14 @@
         }
 
         if (!supported) {
-          // Walked off the edge! Start falling, grant brief coyote time
+          // Walked off the edge! Start falling, grant generous coyote time
           player.isGrounded = false;
           player.onIce = false;
           player.vy = 0;
-          player.coyoteTimer = 0.09;
+          player.coyoteTimer = 0.13;
         } else {
           player.vy = 0;
-          player.coyoteTimer = 0.1;
+          player.coyoteTimer = 0.13;
         }
       }
 
@@ -5412,11 +6330,11 @@
 
       // Execute buffered manual jump if eligible
       if (player.jumpBufferTimer > 0 && (player.isGrounded || player.coyoteTimer > 0) && player.jumpCooldown <= 0) {
-        player.vy = 15.2;
+        player.vy = 15.4;
         player.isGrounded = false;
         player.coyoteTimer = 0;
         player.jumpBufferTimer = 0;
-        player.jumpCooldown = 0.14;
+        player.jumpCooldown = 0.12;
         player.squash = 0.80;
         sound.playJump();
 
@@ -5425,8 +6343,11 @@
         spawnParticleBurst(px, player.y, pz, 0x94a3b8, 6, 2.0);
       }
 
-      // If in the air (jumping, falling, smashing)
+      // If in the air (jumping, falling, smashing) + responsive variable jump cut
       if (!player.isGrounded) {
+        if (!player.jumpHeld && !player.isSmashing && player.vy > 6.4) {
+          player.vy *= Math.exp(-6.5 * dt);
+        }
         const gravity = 28.0;
         player.vy -= gravity * dt;
         player.y += player.vy * dt;
@@ -5603,25 +6524,35 @@
         }
       }
 
-      // Check Treasure Chests Collision
+      // Check Cave Treasure Chests Collision & Smooth Lid Opening Animation
       chests.forEach(ch => {
+        if (ch.lidGroup && ch.targetLidRot !== undefined) {
+          ch.lidGroup.rotation.x += (ch.targetLidRot - ch.lidGroup.rotation.x) * (1 - Math.exp(-9.0 * dt));
+        }
+        if (ch.auraPool && ch.auraPool.material) {
+          if (ch.opened) {
+            ch.auraPool.material.opacity = Math.max(0.06, ch.auraPool.material.opacity - 0.5 * dt);
+          } else {
+            ch.auraPool.material.opacity = 0.24 + Math.sin(gameTime * 3.2 + ch.angle) * 0.10;
+          }
+        }
         if (ch.opened) return;
         const dy = Math.abs(player.y - ch.y);
         const da = Math.abs(angularDistance(playerAngleNorm, normalizeAngle(ch.angle)));
-        if (dy < 1.0 && da < 0.28) {
+        if (dy < 1.25 && da < 0.34) {
           ch.opened = true;
-          ch.lidGroup.rotation.x = -Math.PI * 0.55;
+          ch.targetLidRot = -Math.PI * 0.60;
 
-          player.coins += 10;
+          player.coins += 12;
           player.score += 1500;
           player.chestsFound++;
           player.collectTimer = 0.6;
-          showChestToast();
+          showChestToast('PETI GOA DIBUKA! +1500');
 
-          const px = playerRadius * Math.cos(ch.angle);
-          const pz = playerRadius * Math.sin(ch.angle);
-          spawnParticleBurst(px, ch.y + 0.5, pz, 0xfacc15, 14, 3.2);
-          spawnFloatingText(px, ch.y + 1.25, pz, '👑 +1500', '#fde047');
+          const px = (towerRadius + 0.15) * Math.cos(ch.angle);
+          const pz = (towerRadius + 0.15) * Math.sin(ch.angle);
+          spawnParticleBurst(px, ch.y + 0.5, pz, 0xfacc15, 16, 3.2);
+          spawnFloatingText(px, ch.y + 1.25, pz, '+1500 HARTA GOA!', '#fde047');
           updateHUD();
         }
       });
@@ -5818,14 +6749,24 @@
           }
 
           if (isColliding) {
-            handleTrapDamage(tr, { distArc, distY, da });
+            if (player.shieldTimer > 0) {
+              tr.cooldown = 1.2;
+              sound.playShieldDeflect();
+              const tx = (towerRadius + 0.6) * Math.cos(player.angle);
+              const tz = (towerRadius + 0.6) * Math.sin(player.angle);
+              spawnParticleBurst(tx, player.y + 0.5, tz, 0xfde047, 10, 2.8);
+              spawnFloatingText(tx, player.y + 1.2, tz, 'KEBAL!', '#fde047');
+            } else {
+              handleTrapDamage(tr, { distArc, distY, da });
+            }
             break;
           }
         }
       }
 
-      // Fall Damage & Checkpoint System: if player misses platforms and falls into depth
-      const lowestAllowedY = Math.min((activeCheckpoint.y || 0.17) - 3.8, -2.5);
+      // FIXED Fall Damage & Checkpoint System (Tower Never Vanishes at High Altitude!)
+      const safeBaseY = Math.min(player.lastGroundedY || 0.17, activeCheckpoint.y || 0.17);
+      const lowestAllowedY = Math.max(-3.2, safeBaseY - 7.2);
       if (!player.isRespawning && player.y < lowestAllowedY && isGameRunning && !isPaused) {
         handleFallDamage();
       }
@@ -5847,9 +6788,26 @@
       // Synchronize full articulated adventurer animations
       animateAdventurer(dt);
 
-      // 4. Update Camera: Wider Rock-Steady Tower Follow (shows full curved tower & side giant face clearly!)
-      // Anchors vertically to settled platform height with a generous deadzone so normal
-      // jumps never bounce the camera up and down, while smoothly gliding as you climb floors.
+      // 4. Update Camera: Seamless 3rd-Person <-> 1-Minute FPS Potion Blend!
+      // Gameplay & controls stay 100% identical; ONLY the camera shifts to eye-level in FPS mode.
+      const fpsTarget = (player.fpsTimer > 0) ? 1 : 0;
+      cameraState.fpsBlend += (fpsTarget - cameraState.fpsBlend) * (1 - Math.exp(-5.5 * dt));
+      if (Math.abs(cameraState.fpsBlend - fpsTarget) < 0.002) cameraState.fpsBlend = fpsTarget;
+      const b = cameraState.fpsBlend;
+
+      // Hide explorer body rig when fully in first-person so head/hat never clips camera
+      if (heroRig.bodyRig) {
+        heroRig.bodyRig.visible = (b < 0.72);
+      }
+
+      // Smoothly adjust camera FOV (46° third-person -> 68° immersive first-person)
+      const desiredFov = 46 + b * 22;
+      if (Math.abs(camera.fov - desiredFov) > 0.05) {
+        camera.fov = desiredFov;
+        camera.updateProjectionMatrix();
+      }
+
+      // --- Third-Person Pose ---
       const camDist = 9.6;
       const camHeight = 3.5;
       if (cameraState.anchorY === undefined) cameraState.anchorY = player.lastGroundedY || 0.17;
@@ -5857,7 +6815,6 @@
       if (player.isGrounded) {
         cameraState.anchorY = player.y;
       } else {
-        // Only shift anchor mid-air if player climbs high (e.g. bounce pad) or falls below floor
         if (player.y > cameraState.anchorY + 2.8) {
           cameraState.anchorY = player.y - 2.8;
         } else if (player.y < cameraState.anchorY - 1.5) {
@@ -5869,30 +6826,58 @@
       const targetCamAngle = player.angle - (player.angularVel * 0.06);
       const angleDiff = angularDistance(cameraState.angle, targetCamAngle);
       cameraState.angle += angleDiff * (1 - Math.exp(-5.5 * dt));
-
-      // Calm damped vertical tracking
       cameraState.currentY += (targetCamY - cameraState.currentY) * (1 - Math.exp(-3.4 * dt));
 
-      const camX = (towerRadius + camDist) * Math.cos(cameraState.angle);
-      const camZ = (towerRadius + camDist) * Math.sin(cameraState.angle);
-      camera.position.set(camX, cameraState.currentY, camZ);
+      const tpCamX = (towerRadius + camDist) * Math.cos(cameraState.angle);
+      const tpCamY = cameraState.currentY;
+      const tpCamZ = (towerRadius + camDist) * Math.sin(cameraState.angle);
+
+      const targetLookY = cameraState.anchorY + 1.35;
+      cameraState.lookTargetY += (targetLookY - cameraState.lookTargetY) * (1 - Math.exp(-3.6 * dt));
+      const targetLookAngle = player.angle + (player.angularVel * 0.03);
+      const tpLookX = (towerRadius + 0.25) * Math.cos(targetLookAngle);
+      const tpLookY = cameraState.lookTargetY;
+      const tpLookZ = (towerRadius + 0.25) * Math.sin(targetLookAngle);
+
+      // --- First-Person Pose (Eye-Level along Curved Tower Balcony) ---
+      const desiredDir = player.lastMoveDir || -1;
+      cameraState.fpsLookDir += (desiredDir - cameraState.fpsLookDir) * (1 - Math.exp(-8.0 * dt));
+      const fpHeadBob = (player.isGrounded && Math.abs(player.angularVel) > 0.2)
+        ? Math.sin(player.runCycle * 2.0) * 0.045
+        : Math.sin(player.animTimer * 2.5) * 0.012;
+      const fpEyeR = towerRadius + 0.72;
+      const fpCamX = fpEyeR * Math.cos(player.angle);
+      const fpCamY = player.y + 1.16 + fpHeadBob;
+      const fpCamZ = fpEyeR * Math.sin(player.angle);
+
+      const fpLookAng = player.angle + cameraState.fpsLookDir * 0.44;
+      const fpLookR = towerRadius + 0.62;
+      const fpLookX = fpLookR * Math.cos(fpLookAng);
+      const fpLookY = player.y + 1.06 + Math.max(-0.45, Math.min(0.65, player.vy * 0.032));
+      const fpLookZ = fpLookR * Math.sin(fpLookAng);
+
+      // Blend final camera position & look target
+      camera.position.set(
+        tpCamX + (fpCamX - tpCamX) * b,
+        tpCamY + (fpCamY - tpCamY) * b,
+        tpCamZ + (fpCamZ - tpCamZ) * b
+      );
 
       // Micro screen shake for tactile impact feedback
       if (cameraState.shake > 0.002) {
-        camera.position.x += (Math.random() - 0.5) * cameraState.shake;
-        camera.position.y += (Math.random() - 0.5) * cameraState.shake;
+        const shakeScale = 1 - b * 0.45;
+        camera.position.x += (Math.random() - 0.5) * cameraState.shake * shakeScale;
+        camera.position.y += (Math.random() - 0.5) * cameraState.shake * shakeScale;
         cameraState.shake *= Math.max(0, 1.0 - 9.0 * dt);
       } else {
         cameraState.shake = 0;
       }
 
-      const targetLookY = cameraState.anchorY + 1.35;
-      cameraState.lookTargetY += (targetLookY - cameraState.lookTargetY) * (1 - Math.exp(-3.6 * dt));
-
-      const targetLookAngle = player.angle + (player.angularVel * 0.03);
-      const targetLookX = (towerRadius + 0.25) * Math.cos(targetLookAngle);
-      const targetLookZ = (towerRadius + 0.25) * Math.sin(targetLookAngle);
-      camera.lookAt(targetLookX, cameraState.lookTargetY, targetLookZ);
+      camera.lookAt(
+        tpLookX + (fpLookX - tpLookX) * b,
+        tpLookY + (fpLookY - tpLookY) * b,
+        tpLookZ + (fpLookZ - tpLookZ) * b
+      );
 
       // Focused sun/moon shadow light tracking player's active floor
       if (dirLight) {
@@ -5983,8 +6968,16 @@
     }
 
     function handleTrapDamage(tr, diagInfo = {}) {
-      // 1. Guard against duplicate damage during invulnerability, respawn, or pause
+      // 1. Guard against duplicate damage during invulnerability, respawn, shield immunity, or pause
       if (player.invulnerableTimer > 0 || player.isRespawning || !isGameRunning || isPaused) return;
+      if (player.shieldTimer > 0) {
+        sound.playShieldDeflect();
+        const px = (towerRadius + 0.6) * Math.cos(player.angle);
+        const pz = (towerRadius + 0.6) * Math.sin(player.angle);
+        spawnParticleBurst(px, player.y + 0.5, pz, 0xfde047, 10, 2.8);
+        spawnFloatingText(px, player.y + 1.2, pz, 'KEBAL!', '#fde047');
+        return;
+      }
 
       const livesBefore = player.lives;
 
@@ -6080,6 +7073,11 @@
     function triggerGameOver() {
       if (!isGameRunning) return;
       isGameRunning = false;
+      player.fpsTimer = 0;
+      player.shieldTimer = 0;
+      if (heroRig.bodyRig) heroRig.bodyRig.visible = true;
+      if (elFpsOverlay) elFpsOverlay.classList.remove('active');
+      syncPlayfieldVisibility(false);
 
       // Ensure win and loss are strictly mutually exclusive
       menuVictory.classList.remove('active');
@@ -6090,7 +7088,7 @@
       document.getElementById('go-score').textContent = player.score;
       document.getElementById('go-coins').textContent = player.coins;
       const bestF = window.EndlessTower ? Math.max(finalFloor, EndlessTower.bestFloor) : finalFloor;
-      document.getElementById('go-floor').textContent = `${finalFloor}F (Rekor ${bestF}F)`;
+      document.getElementById('go-floor').textContent = `M${player.towerNumber || 1} • ${finalFloor}F (Rekor ${bestF}F)`;
       document.getElementById('go-time').textContent = elTimer.textContent;
 
       menuGameOver.classList.add('active');
@@ -6174,19 +7172,26 @@
 
       if (!isGameRunning) {
         const t = clock ? clock.getElapsedTime() : 0;
-        const camT = t * 0.22;
-        camera.position.x = (towerRadius + 13.5) * Math.cos(camT);
-        camera.position.z = (towerRadius + 13.5) * Math.sin(camT);
-        camera.position.y = 5.2 + Math.sin(camT * 0.5) * 1.2;
-        camera.lookAt(0, 3.2, 0);
+        const camT = t * 0.20;
+        const dist = towerRadius + 13.8;
+        camera.position.x = dist * Math.cos(camT);
+        camera.position.z = dist * Math.sin(camT);
+        camera.position.y = 6.2 + Math.sin(camT * 0.6) * 1.4;
+        // Slight left-tangent offset so the live 3D tower sits majestically on the right side of the asymmetric menu
+        const tanX = -Math.sin(camT) * 3.4;
+        const tanZ = Math.cos(camT) * 3.4;
+        camera.lookAt(tanX, 4.0, tanZ);
 
-        // Character gentle idle breathing & looking around on menu
+        // Character gentle idle breathing, scarf flutter & alert gaze on menu
         if (heroRig.head) {
-          heroRig.head.rotation.y = Math.sin(t * 1.5) * 0.35;
-          heroRig.head.rotation.x = Math.sin(t * 2.0) * 0.1;
-          heroRig.torso.position.y = Math.sin(t * 3.5) * 0.02;
-          heroRig.leftArm.rotation.x = Math.sin(t * 2.5) * 0.15;
-          heroRig.rightArm.rotation.x = -Math.sin(t * 2.5) * 0.15;
+          heroRig.head.rotation.y = Math.sin(t * 1.4) * 0.35;
+          heroRig.head.rotation.x = Math.sin(t * 2.0) * 0.08;
+          heroRig.torso.position.y = Math.sin(t * 3.2) * 0.022;
+          heroRig.leftArm.rotation.x = Math.sin(t * 2.4) * 0.12;
+          heroRig.rightArm.rotation.x = -Math.sin(t * 2.4) * 0.12;
+          if (heroRig.scarf) heroRig.scarf.rotation.x = 0.24 + Math.sin(t * 5.2) * 0.12;
+          if (heroRig.scarfSeg2) heroRig.scarfSeg2.rotation.x = Math.sin(t * 5.2 - 1.1) * 0.18;
+          if (heroRig.scarfSeg3) heroRig.scarfSeg3.rotation.x = Math.sin(t * 5.2 - 2.2) * 0.24;
         }
 
         // Gentle backdrop parallax, flickering torches & drifting clouds on live menu background
@@ -6219,7 +7224,7 @@
     }
 
     /* ==========================================================================
-       TOUCH CONTROLS & KEYBOARD INPUT SYSTEM
+       UNIFIED SLIDE-RESPONSIVE TOUCH CONTROLS & KEYBOARD INPUT SYSTEM
        ========================================================================== */
     const btnLeft = document.getElementById('btn-left');
     const btnRight = document.getElementById('btn-right');
@@ -6235,6 +7240,11 @@
       keyRight: false
     };
 
+    function pulseHaptic(ms = 6) {
+      try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+    }
+
+    let lastSteerVisual = 0;
     function updateSteering() {
       const isLeft = steerState.keyLeft || steerState.leftPointers.size > 0;
       const isRight = steerState.keyRight || steerState.rightPointers.size > 0;
@@ -6252,89 +7262,98 @@
         if (btnLeft) btnLeft.classList.remove('pressed');
         if (btnRight) btnRight.classList.remove('pressed');
       }
+      if (player.steer !== 0 && player.steer !== lastSteerVisual) {
+        pulseHaptic(6);
+      }
+      lastSteerVisual = player.steer;
     }
 
-    function setupDirectionBtn(btn, pointerSet, otherPointerSet) {
-      if (!btn) return;
+    // Unified Zero-Gap Thumb-Slide D-Pad on #dpad-zone
+    // Sliding thumb left/right switches direction smoothly without lifting!
+    if (elDpadZone) {
+      const assignDpadPointer = (id, clientX) => {
+        const rect = elDpadZone.getBoundingClientRect();
+        const midX = rect.left + rect.width * 0.5;
+        if (clientX < midX) {
+          steerState.rightPointers.delete(id);
+          steerState.leftPointers.add(id);
+        } else {
+          steerState.leftPointers.delete(id);
+          steerState.rightPointers.add(id);
+        }
+        updateSteering();
+      };
 
-      const onDown = (id, e) => {
-        if (e && e.cancelable) e.preventDefault();
+      const releaseDpadPointer = (id) => {
+        steerState.leftPointers.delete(id);
+        steerState.rightPointers.delete(id);
+        updateSteering();
+      };
+
+      elDpadZone.addEventListener('pointerdown', (e) => {
+        if (e.cancelable) e.preventDefault();
         sound.init();
-        try {
-          if (btn.setPointerCapture && e && e.pointerId !== undefined) {
-            btn.setPointerCapture(e.pointerId);
+        try { if (elDpadZone.setPointerCapture && e.pointerId !== undefined) elDpadZone.setPointerCapture(e.pointerId); } catch (err) {}
+        assignDpadPointer(e.pointerId !== undefined ? e.pointerId : 'p_dpad', e.clientX);
+      });
+
+      elDpadZone.addEventListener('pointermove', (e) => {
+        const id = e.pointerId !== undefined ? e.pointerId : 'p_dpad';
+        if (steerState.leftPointers.has(id) || steerState.rightPointers.has(id) || e.buttons > 0) {
+          if (e.cancelable) e.preventDefault();
+          assignDpadPointer(id, e.clientX);
+        }
+      });
+
+      const onPtrEnd = (e) => releaseDpadPointer(e.pointerId !== undefined ? e.pointerId : 'p_dpad');
+      elDpadZone.addEventListener('pointerup', onPtrEnd);
+      elDpadZone.addEventListener('pointercancel', onPtrEnd);
+      elDpadZone.addEventListener('lostpointercapture', onPtrEnd);
+
+      // Touch fallback for older WebViews (supports smooth finger sliding!)
+      elDpadZone.addEventListener('touchstart', (e) => {
+        if (e.cancelable) e.preventDefault();
+        sound.init();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          assignDpadPointer(`t_${t.identifier}`, t.clientX);
+        }
+      }, { passive: false });
+
+      elDpadZone.addEventListener('touchmove', (e) => {
+        if (e.cancelable) e.preventDefault();
+        for (let i = 0; i < e.changedTouches.length; i++) {
+          const t = e.changedTouches[i];
+          const id = `t_${t.identifier}`;
+          if (steerState.leftPointers.has(id) || steerState.rightPointers.has(id)) {
+            assignDpadPointer(id, t.clientX);
           }
-        } catch(err) {}
-        if (otherPointerSet.has(id)) {
-          otherPointerSet.delete(id);
-        }
-        pointerSet.add(id);
-        updateSteering();
-      };
-
-      const onUp = (id, e) => {
-        pointerSet.delete(id);
-        updateSteering();
-      };
-
-      // Pointer Events (modern touch devices)
-      btn.addEventListener('pointerdown', (e) => {
-        onDown(e.pointerId !== undefined ? e.pointerId : 'touch', e);
-      });
-      btn.addEventListener('pointerup', (e) => {
-        onUp(e.pointerId !== undefined ? e.pointerId : 'touch', e);
-      });
-      btn.addEventListener('pointercancel', (e) => {
-        onUp(e.pointerId !== undefined ? e.pointerId : 'touch', e);
-      });
-      btn.addEventListener('lostpointercapture', (e) => {
-        onUp(e.pointerId !== undefined ? e.pointerId : 'touch', e);
-      });
-      btn.addEventListener('pointerleave', (e) => {
-        if (e.buttons === 0) {
-          onUp(e.pointerId !== undefined ? e.pointerId : 'touch', e);
-        }
-      });
-
-      // Touch Events (older WebViews fallback)
-      btn.addEventListener('touchstart', (e) => {
-        if (e.cancelable) e.preventDefault();
-        sound.init();
-        for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          onDown(`t_${t.identifier}`, e);
         }
       }, { passive: false });
 
-      btn.addEventListener('touchend', (e) => {
+      const onTouchEnd = (e) => {
         if (e.cancelable) e.preventDefault();
         for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          onUp(`t_${t.identifier}`, e);
+          releaseDpadPointer(`t_${e.changedTouches[i].identifier}`);
         }
-      }, { passive: false });
-
-      btn.addEventListener('touchcancel', (e) => {
-        for (let i = 0; i < e.changedTouches.length; i++) {
-          const t = e.changedTouches[i];
-          onUp(`t_${t.identifier}`, e);
-        }
-      }, { passive: false });
+      };
+      elDpadZone.addEventListener('touchend', onTouchEnd, { passive: false });
+      elDpadZone.addEventListener('touchcancel', onTouchEnd, { passive: false });
     }
 
-    setupDirectionBtn(btnLeft, steerState.leftPointers, steerState.rightPointers);
-    setupDirectionBtn(btnRight, steerState.rightPointers, steerState.leftPointers);
-
-    // JUMP Button: Responsive jump with 200ms input buffer
+    // JUMP Button: Responsive jump with 220ms input buffer + variable hold height
     const triggerJump = (e) => {
       if (e && e.cancelable) e.preventDefault();
       sound.init();
+      player.jumpHeld = true;
       if (btnJump) btnJump.classList.add('pressed');
       if (isGameRunning && !isPaused) {
-        player.jumpBufferTimer = 0.20;
+        player.jumpBufferTimer = 0.22;
+        pulseHaptic(8);
       }
     };
     const releaseJump = () => {
+      player.jumpHeld = false;
       if (btnJump) btnJump.classList.remove('pressed');
     };
 
@@ -6361,13 +7380,12 @@
       player.isSmashing = true;
       player.smashCooldown = 1.2;
       sound.playSmash();
+      pulseHaptic(14);
 
       if (player.isGrounded) {
-        // Ground slam: slight jump launch to ground-pound downward
         player.vy = 6.5;
         player.isGrounded = false;
       } else {
-        // Air dive
         player.vy = -26.0;
       }
     };
@@ -6481,10 +7499,10 @@
     });
 
     /* ==========================================================================
-       MENU FLOW & BUTTON HANDLERS
+       MENU FLOW, TRANSITIONS & BUTTON HANDLERS
        ========================================================================== */
     function togglePause() {
-      if (!isGameRunning) return;
+      if (!isGameRunning || isTransitioning) return;
       isPaused = !isPaused;
       if (isPaused) {
         menuPause.classList.add('active');
@@ -6514,7 +7532,7 @@
     bindTapAction(btnResume, togglePause);
 
     document.getElementById('btn-start-game').addEventListener('click', () => {
-      startTowerClimbMode();
+      startTowerClimbMode(true);
     });
 
     document.getElementById('btn-open-levels').addEventListener('click', () => {
@@ -6531,15 +7549,16 @@
     let selectedLevelId = 1;
     function renderLevelGrid() {
       const grid = document.getElementById('level-selection-grid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       LEVELS.forEach(lvl => {
         const card = document.createElement('div');
         card.className = `level-card ${lvl.unlocked ? '' : 'locked'} ${lvl.id === selectedLevelId ? 'selected' : ''}`;
         card.innerHTML = `
-          <div class="level-num">LVL ${lvl.id}</div>
+          <div class="level-num">AREA ${lvl.id}</div>
           <div class="level-name">${lvl.name}</div>
-          <div class="level-stars">${lvl.unlocked ? ('⭐'.repeat(lvl.stars) || '☆☆☆') : '🔒 TERKUNCI'}</div>
+          <div class="level-stars">15 Lantai • Portal</div>
         `;
         if (lvl.unlocked) {
           card.onclick = () => {
@@ -6555,7 +7574,7 @@
       const targetLvl = LEVELS.find(l => l.id === selectedLevelId) || LEVELS[0];
       currentLevel = targetLvl;
       menuLevels.classList.remove('active');
-      startTowerClimbMode();
+      startTowerClimbMode(true);
     });
 
     document.getElementById('btn-open-instructions').addEventListener('click', () => {
@@ -6570,9 +7589,10 @@
 
     function toggleSoundBtn() {
       const state = sound.toggle();
-      const text = state ? '🔊 SUARA: NYALA' : '🔇 SUARA: MATI';
-      document.getElementById('btn-toggle-sound').textContent = text;
-      document.getElementById('btn-pause-sound-toggle').textContent = text;
+      const txtMain = document.getElementById('txt-main-sound');
+      const btnPauseSound = document.getElementById('btn-pause-sound-toggle');
+      if (txtMain) txtMain.textContent = state ? 'Suara: Nyala' : 'Suara: Mati';
+      if (btnPauseSound) btnPauseSound.textContent = state ? 'Suara: Nyala' : 'Suara: Mati';
     }
 
     document.getElementById('btn-toggle-sound').addEventListener('click', toggleSoundBtn);
@@ -6591,19 +7611,38 @@
       menuPause.classList.remove('active');
       menuGameOver.classList.remove('active');
       menuVictory.classList.remove('active');
-      startTowerClimbMode();
+      startTowerClimbMode(true);
     }
 
     function returnToMainMenu() {
-      menuPause.classList.remove('active');
-      menuGameOver.classList.remove('active');
-      menuVictory.classList.remove('active');
-      menuMain.classList.add('active');
-      isGameRunning = false;
-      isPaused = false;
-      currentGameMode = 'TOWER_CLIMB';
-      buildLevel(currentLevel);
-      isGameRunning = false;
+      if (isTransitioning) return;
+      SceneTransition.play(
+        {
+          mode: 'curtain',
+          kicker: 'TREASURE TOWER 3D',
+          title: 'KEMBALI KE GERBANG UTAMA',
+          sub: '',
+          holdMs: 220
+        },
+        () => {
+          menuPause.classList.remove('active');
+          menuGameOver.classList.remove('active');
+          menuVictory.classList.remove('active');
+          menuMain.classList.add('active');
+          syncPlayfieldVisibility(false);
+          isGameRunning = false;
+          isPaused = false;
+          currentGameMode = 'TOWER_CLIMB';
+          if (heroRig.bodyRig) heroRig.bodyRig.visible = true;
+          if (camera) {
+            camera.fov = 46;
+            camera.updateProjectionMatrix();
+          }
+          buildLevel(currentLevel, 1, false);
+          isGameRunning = false;
+          updateHUD();
+        }
+      );
     }
 
     document.getElementById('btn-restart-level').addEventListener('click', restartActiveGameMode);
@@ -6617,21 +7656,16 @@
     document.getElementById('btn-next-level').addEventListener('click', () => {
       menuVictory.classList.remove('active');
       menuGameOver.classList.remove('active');
-      const nextIdx = LEVELS.findIndex(l => l.id === currentLevel.id) + 1;
-      if (nextIdx < LEVELS.length && LEVELS[nextIdx].unlocked) {
-        currentLevel = LEVELS[nextIdx];
-      }
-      sound.init();
-      sound.startBGM();
-      buildLevel(currentLevel);
-      isGameRunning = true;
-      isPaused = false;
-      clock.start();
+      const nextIdx = (LEVELS.findIndex(l => l.id === currentLevel.id) + 1) % LEVELS.length;
+      currentLevel = LEVELS[nextIdx];
+      startTowerClimbMode(true);
     });
 
     function launchGame() {
       initThree();
-      buildLevel(currentLevel);
+      syncPlayfieldVisibility(false);
+      buildLevel(currentLevel, 1, false);
+      updateHUD();
       lastFrameTime = performance.now();
       animate();
     }
