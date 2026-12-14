@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -69,6 +70,7 @@ import com.example.multiplayer.MultiplayerViewModel
 import com.example.multiplayer.WebMultiplayerBridge
 import com.example.ui.AuthScreen
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
 import org.json.JSONObject
@@ -107,6 +109,20 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun AppNavigation() {
+  val context = LocalContext.current
+  val isFirebaseReady = remember(context) {
+    try {
+      FirebaseApp.getApps(context).isNotEmpty() || FirebaseApp.initializeApp(context) != null
+    } catch (_: Exception) {
+      false
+    }
+  }
+
+  if (!isFirebaseReady) {
+    MissingFirebaseConfigScreen()
+    return
+  }
+
   val auth = Firebase.auth
   val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
   val user = currentUser
@@ -120,6 +136,42 @@ fun AppNavigation() {
       GameScreen(
         currentUserId = uid,
         initialDisplayName = displayName
+      )
+    }
+  }
+}
+
+@Composable
+private fun MissingFirebaseConfigScreen() {
+  Box(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(Color(0xFF0B1120))
+      .padding(24.dp)
+      .testTag("missing_firebase_config_screen"),
+    contentAlignment = Alignment.Center
+  ) {
+    Column(
+      horizontalAlignment = Alignment.CenterHorizontally,
+      modifier = Modifier
+        .clip(RoundedCornerShape(16.dp))
+        .background(Color(0xFF1E293B))
+        .padding(horizontal = 28.dp, vertical = 22.dp)
+    ) {
+      Text(
+        text = "Konfigurasi Firebase Belum Tersedia",
+        color = Color(0xFFFFE57F),
+        fontSize = 18.sp,
+        fontWeight = FontWeight.Bold,
+        fontFamily = FontFamily.Serif,
+        textAlign = TextAlign.Center
+      )
+      Spacer(modifier = Modifier.height(8.dp))
+      Text(
+        text = "File app/google-services.json tidak disertakan saat build APK ini. Tambahkan secret GOOGLE_SERVICES_JSON di GitHub Actions lalu build ulang untuk mengaktifkan login Google dan Multiplayer.",
+        color = Color(0xFFCBD5E1),
+        fontSize = 13.sp,
+        textAlign = TextAlign.Center
       )
     }
   }

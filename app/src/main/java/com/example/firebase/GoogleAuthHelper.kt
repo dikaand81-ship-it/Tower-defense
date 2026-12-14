@@ -1,5 +1,6 @@
 package com.example.firebase
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -9,12 +10,12 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
-import com.example.R
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential.Companion.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
@@ -43,6 +44,21 @@ fun FirebaseAuth.authStateFlow(): Flow<FirebaseUser?> = callbackFlow {
   awaitClose { removeAuthStateListener(listener) }
 }
 
+@SuppressLint("DiscouragedApi")
+private fun resolveWebClientId(context: Context): String? {
+  val resId = context.resources.getIdentifier(
+    "default_web_client_id",
+    "string",
+    context.packageName
+  )
+  if (resId == 0) return null
+  return try {
+    context.getString(resId).takeIf { it.isNotBlank() }
+  } catch (_: Exception) {
+    null
+  }
+}
+
 fun attemptAutoSignIn(
   context: Context,
   credentialManager: CredentialManager,
@@ -50,6 +66,10 @@ fun attemptAutoSignIn(
   onUnauthenticated: () -> Unit,
   scope: CoroutineScope
 ) {
+  if (FirebaseApp.getApps(context).isEmpty()) {
+    onUnauthenticated()
+    return
+  }
   if (Firebase.auth.currentUser != null) {
     onAuthSuccess()
     return
@@ -58,9 +78,7 @@ fun attemptAutoSignIn(
     onUnauthenticated()
     return
   }
-  val clientId = try {
-    context.getString(R.string.default_web_client_id)
-  } catch (_: Exception) {
+  val clientId = resolveWebClientId(context) ?: run {
     onUnauthenticated()
     return
   }
@@ -104,9 +122,11 @@ fun onGoogleSignInClicked(
     onAuthError("Tidak dapat membuka login Google tanpa konteks Activity.")
     return
   }
-  val clientId = try {
-    context.getString(R.string.default_web_client_id)
-  } catch (_: Exception) {
+  if (FirebaseApp.getApps(context).isEmpty()) {
+    onAuthError("Konfigurasi Firebase (google-services.json) belum tersedia pada build ini.")
+    return
+  }
+  val clientId = resolveWebClientId(context) ?: run {
     onAuthError("Konfigurasi Google Sign-In belum tersedia.")
     return
   }
