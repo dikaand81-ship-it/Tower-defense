@@ -425,11 +425,15 @@
 
       // Check lava contact with player
       if (player.y <= this.lavaY + 0.55) {
-        player.vy = 21.0;
-        player.onGround = false;
-        player.isBouncing = true;
-        if (player.invuln <= 0) {
+        if ((player.invulnerableTimer || 0) <= 0) {
           if (ctx.onLavaBurn) ctx.onLavaBurn();
+        }
+        // Launch surviving player cleanly upward out of lava AFTER handleTrapDamage recoil
+        if (player.lives > 0 && !player.isRespawning) {
+          player.vy = 19.5;
+          player.isGrounded = false;
+          player.groundPlatformId = null;
+          player.isBouncing = true;
         }
       }
 
@@ -533,7 +537,7 @@
       const vaultPlat = pickPlatformNearFloor(9.5);
       if (vaultPlat) {
         const vAngle = vaultPlat.angle;
-        const vY = vaultPlat.y + 0.12;
+        const vY = vaultPlat.y + 0.17;
         const vaultGroup = new THREE.Group();
 
         // Embedded stone alcove arch inside tower wall
@@ -589,7 +593,7 @@
         lockGroup.position.set(0, 1.38, 0.52);
         vaultGroup.add(lockGroup);
 
-        const radialDist = TR + 0.85;
+        const radialDist = TR - 0.05;
         vaultGroup.position.set(Math.cos(vAngle) * radialDist, vY, Math.sin(vAngle) * radialDist);
         vaultGroup.rotation.y = Math.atan2(Math.cos(vAngle), Math.sin(vAngle));
         g.add(vaultGroup);
@@ -608,7 +612,7 @@
       const leverPlat = pickPlatformNearFloor(6.8);
       if (leverPlat) {
         const lAngle = leverPlat.angle;
-        const lY = leverPlat.y;
+        const lY = leverPlat.y + 0.17;
         const leverGroup = new THREE.Group();
 
         const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
@@ -661,11 +665,11 @@
           roughness: 0.3
         });
 
-        // Curved glowing 3-slab runic bridge
+        // Curved glowing 3-slab runic bridge (top surface matches plat.y + 0.17 collision height)
         for (let s = -1; s <= 1; s++) {
           const sa = bAng + s * 0.16;
-          const slab = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.24, 1.55), bridgeMat);
-          slab.position.set(Math.cos(sa) * R, bY - 0.12, Math.sin(sa) * R);
+          const slab = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.34, 1.45), bridgeMat);
+          slab.position.set(Math.cos(sa) * R, bY, Math.sin(sa) * R);
           slab.rotation.y = -sa;
           bridgeGroup.add(slab);
         }
@@ -676,7 +680,7 @@
           group: bridgeGroup,
           angle: bAng,
           y: bY,
-          width: 0.44,
+          width: 0.54,
           active: false,
           platformRef: null
         };
@@ -706,8 +710,8 @@
         const brAng = brPlat.angle + 0.42;
         const brY = brPlat.y + 1.25;
         const ledgeMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.65, metalness: 0.2 });
-        const ledge = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.32, 1.65), ledgeMat);
-        ledge.position.set(Math.cos(brAng) * R, brY - 0.16, Math.sin(brAng) * R);
+        const ledge = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.34, 2.50), ledgeMat);
+        ledge.position.set(Math.cos(brAng) * R, brY, Math.sin(brAng) * R);
         ledge.rotation.y = -brAng;
         g.add(ledge);
 
@@ -718,7 +722,7 @@
           baseAngle: brAng,
           angle: brAng,
           y: brY,
-          arcWidth: 0.48,
+          arcWidth: 0.38,
           type: 'STONE',
           mesh: ledge,
           moveSpeed: 0,
@@ -810,7 +814,7 @@
                 baseAngle: this.secretBridge.angle,
                 angle: this.secretBridge.angle,
                 y: this.secretBridge.y,
-                arcWidth: 0.62,
+                arcWidth: 0.54,
                 type: 'STONE',
                 mesh: this.secretBridge.group,
                 moveSpeed: 0,
@@ -936,6 +940,7 @@
       this.hp = 4;
       this.summitY = summitY;
       this.walkRadius = walkRadius || 10.2;
+      this.portalAngle = portalAngle;
       this.angle = portalAngle + 0.55;
       this.state = 'DORMANT';
       this.stateTimer = 0;
@@ -1121,7 +1126,7 @@
       cg.add(lid);
       cg.add(makeGlowHalo(1.1, 0xfef08a, 0.25));
 
-      cg.position.set(Math.cos(this.angle) * this.walkRadius, this.summitY, Math.sin(this.angle) * this.walkRadius);
+      cg.position.set(Math.cos(this.angle) * this.walkRadius, this.summitY + 0.17, Math.sin(this.angle) * this.walkRadius);
       cg.rotation.y = Math.atan2(Math.cos(this.angle), Math.sin(this.angle));
       this.bossChest = cg;
       scene.add(cg);
@@ -1194,16 +1199,29 @@
         return;
       }
 
+      // Disengage boss if player falls far below summit (e.g. respawned at checkpoint)
+      if (this.engaged && player.y < this.summitY - 6.5) {
+        this.engaged = false;
+        this.state = 'DORMANT';
+        this.stateTimer = 0;
+        if (this.targetRing) this.targetRing.visible = false;
+        return;
+      }
+
       const phase2 = this.hp <= 2;
       this.stateTimer -= dt;
       if (this.hurtFlash > 0) this.hurtFlash -= dt;
 
-      // Gently orbit boss near player while keeping a fair fighting arc
+      // Gently orbit boss near player while keeping boss strictly over Summit Floor 15 platform
       const diffToPlayer = angleDiff(player.angle, this.angle);
       if (this.state === 'IDLE' || this.state === 'TELEGRAPH') {
         const desiredOffset = diffToPlayer > 0 ? -0.42 : 0.42;
         const targetAngle = player.angle + desiredOffset;
         this.angle += angleDiff(targetAngle, this.angle) * Math.min(1, dt * (phase2 ? 1.8 : 1.25));
+        const offFromPortal = angleDiff(this.angle, this.portalAngle);
+        const maxBossArc = 0.92;
+        if (offFromPortal > maxBossArc) this.angle = this.portalAngle + maxBossArc;
+        else if (offFromPortal < -maxBossArc) this.angle = this.portalAngle - maxBossArc;
       }
 
       // Visual animations per state
@@ -1257,9 +1275,11 @@
           this.hp -= 1;
           this.hurtFlash = 0.55;
           player.vy = 13.8;
+          player.isGrounded = false;
+          player.groundPlatformId = null;
           player.isSmashing = false;
           player.recentSmashTimer = 0;
-          player.invuln = Math.max(player.invuln, 1.0);
+          player.invulnerableTimer = Math.max(player.invulnerableTimer || 0, 1.2);
 
           if (this.hp <= 0) {
             this.defeated = true;

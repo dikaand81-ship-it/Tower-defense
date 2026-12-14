@@ -3,12 +3,9 @@ package com.example
 import android.annotation.SuppressLint
 import android.content.pm.ActivityInfo
 import android.graphics.Bitmap
-import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebSettings
@@ -31,12 +28,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
@@ -54,6 +56,22 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.credentials.CredentialManager
+import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.firebase.authStateFlow
+import com.example.firebase.signOutFromGoogle
+import com.example.multiplayer.MultiplayerRepository
+import com.example.multiplayer.MultiplayerViewModel
+import com.example.multiplayer.WebMultiplayerBridge
+import com.example.ui.AuthScreen
+import com.google.firebase.Firebase
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import org.json.JSONObject
 
 class MainActivity : ComponentActivity() {
 
@@ -72,7 +90,9 @@ class MainActivity : ComponentActivity() {
       WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
 
     setContent {
-      GameScreen()
+      MaterialTheme {
+        AppNavigation()
+      }
     }
   }
 
@@ -85,11 +105,89 @@ class MainActivity : ComponentActivity() {
   }
 }
 
+@Composable
+fun AppNavigation() {
+  val auth = Firebase.auth
+  val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
+  val user = currentUser
+
+  if (user == null) {
+    AuthScreen(onAuthSuccess = { /* AuthStateListener updates currentUser automatically */ })
+  } else {
+    val uid = user.uid
+    val displayName = user.displayName?.takeIf { it.isNotBlank() } ?: "Petualang"
+    key(uid) {
+      GameScreen(
+        currentUserId = uid,
+        initialDisplayName = displayName
+      )
+    }
+  }
+}
+
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun GameScreen() {
+fun GameScreen(
+  currentUserId: String,
+  initialDisplayName: String
+) {
+  val context = LocalContext.current
+  val scope = rememberCoroutineScope()
+  val credentialManager = remember(context) { CredentialManager.create(context) }
+
+  val mpViewModel: MultiplayerViewModel = viewModel(
+    key = currentUserId,
+    factory = viewModelFactory {
+      initializer {
+        val app = checkNotNull(this[APPLICATION_KEY]) {
+          "APPLICATION_KEY missing from CreationExtras"
+        }
+        val databaseId = app.getString(R.string.firestore_database_id)
+        val db = FirebaseFirestore.getInstance(databaseId)
+        MultiplayerViewModel(
+          repository = MultiplayerRepository(db),
+          currentUserId = currentUserId,
+          initialDisplayName = initialDisplayName
+        )
+      }
+    }
+  )
+
+  // Observe profile & multiplayer session state cleanly with lifecycle
+  mpViewModel.profileState.collectAsStateWithLifecycle()
+  val sessionState by mpViewModel.session.collectAsStateWithLifecycle()
+
   var isWebViewLoading by remember { mutableStateOf(true) }
+  var isPageReady by remember { mutableStateOf(false) }
   var webViewRef by remember { mutableStateOf<WebView?>(null) }
+
+  val bridge = remember(mpViewModel) {
+    WebMultiplayerBridge(
+      viewModel = mpViewModel,
+      onRequestSignOut = {
+        signOutFromGoogle(
+          credentialManager = credentialManager,
+          scope = scope,
+          onBeforeSignOut = { mpViewModel.cleanupBeforeSignOut() }
+        )
+      }
+    )
+  }
+
+  // Push live Firestore session snapshots to WebView whenever state changes
+  LaunchedEffect(sessionState, isPageReady, webViewRef) {
+    val wv = webViewRef
+    if (wv != null && isPageReady) {
+      val payloadJson = WebMultiplayerBridge.serializeSessionState(sessionState)
+      val safeJsArg = JSONObject.quote(payloadJson)
+      wv.post {
+        wv.evaluateJavascript(
+          "if(window.MultiplayerSystem && window.MultiplayerSystem.onNativeState){window.MultiplayerSystem.onNativeState(JSON.parse($safeJsArg));}",
+          null
+        )
+      }
+    }
+  }
 
   Box(
     modifier = Modifier
@@ -101,8 +199,8 @@ fun GameScreen() {
       modifier = Modifier
         .fillMaxSize()
         .testTag("game_webview"),
-      factory = { context ->
-        WebView(context).apply {
+      factory = { ctx ->
+        WebView(ctx).apply {
           layoutParams = ViewGroup.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.MATCH_PARENT
@@ -124,18 +222,20 @@ fun GameScreen() {
             mediaPlaybackRequiresUserGesture = false
           }
 
-          // Hardware acceleration
           setLayerType(View.LAYER_TYPE_HARDWARE, null)
+          addJavascriptInterface(bridge, "AndroidMultiplayer")
 
           webViewClient = object : WebViewClient() {
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
               super.onPageStarted(view, url, favicon)
               isWebViewLoading = true
+              isPageReady = false
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
               super.onPageFinished(view, url)
               isWebViewLoading = false
+              isPageReady = true
             }
 
             override fun shouldOverrideUrlLoading(
@@ -203,15 +303,15 @@ fun GameScreen() {
           )
           Spacer(modifier = Modifier.height(16.dp))
           Text(
-            text = "TREASURE TOWER 3D",
+            text = "MENARA HARTA 3D",
             color = Color(0xFFFFE57F),
             fontSize = 22.sp,
             fontWeight = FontWeight.ExtraBold,
-            fontFamily = FontFamily.Monospace
+            fontFamily = FontFamily.Serif
           )
           Spacer(modifier = Modifier.height(6.dp))
           Text(
-            text = "Memuat dunia kuno & menara harta karun...",
+            text = "Menyiapkan menara & ruang multiplayer...",
             color = Color(0xFFCBD5E1),
             fontSize = 13.sp,
             fontFamily = FontFamily.SansSerif
@@ -223,6 +323,7 @@ fun GameScreen() {
 
   DisposableEffect(Unit) {
     onDispose {
+      webViewRef?.removeJavascriptInterface("AndroidMultiplayer")
       webViewRef?.destroy()
     }
   }

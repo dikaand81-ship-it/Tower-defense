@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated player profile and multiplayer statistics (no PII stored).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player display name shown in lobbies and above 3D avatars (1-40 chars)."
+        },
+        "charId": {
+          "type": "string",
+          "description": "Equipped 3D adventurer character ID (explorer, knight, ninja, wizard)."
+        },
+        "hatId": {
+          "type": "string",
+          "description": "Equipped cosmetic hat ID."
+        },
+        "capeId": {
+          "type": "string",
+          "description": "Equipped cosmetic cape ID."
+        },
+        "mpWins": {
+          "type": "integer",
+          "description": "Total multiplayer victories."
+        },
+        "mpRaces": {
+          "type": "integer",
+          "description": "Total multiplayer races played."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "charId",
+        "hatId",
+        "capeId",
+        "mpWins",
+        "mpRaces",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Real-time multiplayer tower climb room for 2 to 4 players.",
+      "type": "object",
+      "properties": {
+        "hostId": {
+          "type": "string",
+          "description": "UID of the room host who created the room."
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Display name of the host (1-40 chars)."
+        },
+        "roomCode": {
+          "type": "string",
+          "description": "Uppercase alphanumeric room code matching document ID (4-12 chars)."
+        },
+        "kingdomId": {
+          "type": "integer",
+          "description": "Selected kingdom biome ID (1-5)."
+        },
+        "gameMode": {
+          "type": "string",
+          "enum": ["RACE", "LAVA_RACE"],
+          "description": "Multiplayer mode: RACE (Summit Race) or LAVA_RACE (Rising Lava Race)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["WAITING", "PLAYING", "FINISHED"],
+          "description": "Lifecycle state of the multiplayer room."
+        },
+        "towerSeed": {
+          "type": "integer",
+          "description": "Shared random seed so all players climb the exact same tower layout."
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "description": "Maximum players allowed in room (2-4)."
+        },
+        "publicRoom": {
+          "type": "boolean",
+          "description": "Whether the room appears in the public lobby browser while WAITING."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of 1 to 4 participant UIDs."
+        },
+        "winnerId": {
+          "type": "string",
+          "description": "Optional UID of the player who reached the summit portal first."
+        },
+        "winnerName": {
+          "type": "string",
+          "description": "Optional display name of the match winner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "hostId",
+        "hostName",
+        "roomCode",
+        "kingdomId",
+        "gameMode",
+        "status",
+        "towerSeed",
+        "maxPlayers",
+        "publicRoom",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoomPlayerState": {
+      "title": "RoomPlayerState",
+      "description": "Real-time 3D position, cosmetics, floor, and finish status of a player inside a room.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Player Firebase Auth UID matching the document ID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player name shown above 3D character (1-40 chars)."
+        },
+        "charId": {
+          "type": "string",
+          "description": "Equipped 3D character ID."
+        },
+        "hatId": {
+          "type": "string",
+          "description": "Equipped cosmetic hat ID."
+        },
+        "capeId": {
+          "type": "string",
+          "description": "Equipped cosmetic cape ID."
+        },
+        "ready": {
+          "type": "boolean",
+          "description": "Whether player is ready in lobby."
+        },
+        "angle": {
+          "type": "number",
+          "description": "Current angular position around the tower in radians."
+        },
+        "posY": {
+          "type": "number",
+          "description": "Current vertical elevation in meters."
+        },
+        "facingAngle": {
+          "type": "number",
+          "description": "Current character facing rotation in radians."
+        },
+        "floor": {
+          "type": "integer",
+          "description": "Current tower floor reached (1-999)."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Coins collected during this match."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Score accumulated during this match."
+        },
+        "grounded": {
+          "type": "boolean",
+          "description": "Whether the player is standing on a platform."
+        },
+        "finished": {
+          "type": "boolean",
+          "description": "Whether the player reached the summit portal."
+        },
+        "emote": {
+          "type": "string",
+          "description": "Optional short emote tag (<= 16 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp written via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "charId",
+        "hatId",
+        "capeId",
+        "ready",
+        "angle",
+        "posY",
+        "facingAngle",
+        "floor",
+        "coins",
+        "score",
+        "grounded",
+        "finished",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile and multiplayer statistics."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Multiplayer tower rooms keyed by uppercase room code."
+    },
+    "/rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "#/entities/RoomPlayerState" },
+      "description": "Live 3D transform and match state for each member inside a multiplayer room."
+    }
+  }
+}
