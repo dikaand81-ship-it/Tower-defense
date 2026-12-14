@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Person
@@ -106,7 +108,7 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
 
     Card(
       modifier = Modifier
-        .padding(24.dp)
+        .padding(horizontal = 24.dp, vertical = 14.dp)
         .widthIn(max = 520.dp)
         .fillMaxWidth(),
       shape = RoundedCornerShape(16.dp),
@@ -115,7 +117,9 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
       elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
     ) {
       Column(
-        modifier = Modifier.padding(horizontal = 28.dp, vertical = 22.dp),
+        modifier = Modifier
+          .verticalScroll(rememberScrollState())
+          .padding(horizontal = 24.dp, vertical = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
       ) {
         Row(
@@ -186,8 +190,11 @@ fun AuthScreen(onAuthSuccess: () -> Unit) {
                   errorMessage = msg
                 },
                 scope = scope,
-                onAuthCancelled = {
+                onAuthCancelled = { diagnosticMsg ->
                   isSigningIn = false
+                  if (!diagnosticMsg.isNullOrBlank()) {
+                    errorMessage = diagnosticMsg
+                  }
                 }
               )
             },

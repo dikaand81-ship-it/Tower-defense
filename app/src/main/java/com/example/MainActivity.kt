@@ -63,7 +63,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.example.firebase.authStateFlow
 import com.example.firebase.signOutFromGoogle
 import com.example.multiplayer.MultiplayerRepository
 import com.example.multiplayer.MultiplayerViewModel
@@ -71,6 +70,7 @@ import com.example.multiplayer.WebMultiplayerBridge
 import com.example.ui.AuthScreen
 import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
 import org.json.JSONObject
@@ -123,12 +123,26 @@ fun AppNavigation() {
     return
   }
 
-  val auth = Firebase.auth
-  val currentUser by auth.authStateFlow().collectAsStateWithLifecycle(initialValue = auth.currentUser)
-  val user = currentUser
+  val auth = remember { Firebase.auth }
+  var currentUser by remember { mutableStateOf(auth.currentUser) }
 
+  DisposableEffect(auth) {
+    val listener = FirebaseAuth.AuthStateListener { firebaseAuth ->
+      currentUser = firebaseAuth.currentUser
+    }
+    auth.addAuthStateListener(listener)
+    onDispose {
+      auth.removeAuthStateListener(listener)
+    }
+  }
+
+  val user = currentUser
   if (user == null) {
-    AuthScreen(onAuthSuccess = { /* AuthStateListener updates currentUser automatically */ })
+    AuthScreen(
+      onAuthSuccess = {
+        currentUser = auth.currentUser
+      }
+    )
   } else {
     val uid = user.uid
     val displayName = user.displayName?.takeIf { it.isNotBlank() } ?: "Petualang"
